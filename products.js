@@ -41,4 +41,3 @@ window.HHP_PRODUCTS = [
     art: "squeegee"
   }
 ];
-
