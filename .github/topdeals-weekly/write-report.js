@@ -22,17 +22,30 @@ const queue = JSON.parse(fs.readFileSync(path.resolve(arg('queue', '.github/topd
 const products = readCatalogue(path.resolve(arg('catalog', 'products.js')));
 const logPath = path.resolve(arg('log', '.github/topdeals-weekly/publication-log.json'));
 const summaryPath = path.resolve(arg('summary', '.github/topdeals-weekly/weekly-summary.md'));
+let records = [];
+if (fs.existsSync(logPath)) records = JSON.parse(fs.readFileSync(logPath, 'utf8'));
+if (!Array.isArray(records)) throw new Error('Publication log must be a JSON array.');
 const dryRun = arg('dry-run', 'false') === 'true';
 const due = queue.products.filter(item => item.publishDate === date);
-const present = new Set(products.map(item => item.id));
-const published = dryRun ? [] : due.filter(item => present.has(item.id));
+const catalogued = new Set(products.map(item => item.id));
 const stepNames = ['checkout', 'publish', 'catalogueCommit', 'pagesBuild', 'deployment', 'liveVerification', 'browserInstall', 'visualReview', 'screenshots'];
 const outcomes = Object.fromEntries(stepNames.map(name => [name, arg(name, 'skipped')]));
 const errors = stepNames.filter(name => ['failure', 'cancelled'].includes(outcomes[name])).map(name => `${name}: ${outcomes[name]}`);
+const sameRun = records.findIndex(item => item.runId === arg('run-id', 'local-test') && item.runAttempt === Number(arg('run-attempt', '1')));
+const priorRecords = sameRun >= 0 ? records.filter((_, index) => index !== sameRun) : records;
+const priorPubliclyConfirmed = new Set(priorRecords
+  .filter(item => item.mode === 'scheduled-publication' && item.stepOutcomes?.deployment === 'success' && item.stepOutcomes?.liveVerification === 'success')
+  .flatMap(item => item.publishedProducts.map(product => product.id)));
+const publiclyConfirmed = new Set(priorPubliclyConfirmed);
+const liveVerificationPassed = !dryRun && outcomes.deployment === 'success' && outcomes.liveVerification === 'success';
+if (liveVerificationPassed) {
+  for (const item of queue.products.filter(item => item.publishDate <= date && catalogued.has(item.id))) publiclyConfirmed.add(item.id);
+}
+const published = liveVerificationPassed ? due.filter(item => publiclyConfirmed.has(item.id) && !priorPubliclyConfirmed.has(item.id)) : [];
 const publicationAndLivePass = !dryRun && due.length === 2 && published.length === 2 && outcomes.publish === 'success' && outcomes.deployment === 'success' && outcomes.liveVerification === 'success';
 const firstDayVisualIncomplete = date === '2026-12-11' && !dryRun && outcomes.visualReview !== 'success';
 const result = dryRun ? 'dry_run_only' : publicationAndLivePass && firstDayVisualIncomplete ? 'published_live_verified_visual_review_incomplete' : publicationAndLivePass ? 'published_and_live_verified' : published.length === 2 ? 'pair_present_but_run_incomplete' : 'publication_incomplete';
-const remainingCount = queue.products.filter(item => !present.has(item.id)).length;
+const remainingCount = queue.products.filter(item => !publiclyConfirmed.has(item.id)).length;
 const record = {
   runId: arg('run-id', 'local-test'),
   runAttempt: Number(arg('run-attempt', '1')),
@@ -40,6 +53,7 @@ const record = {
   date,
   mode: dryRun ? 'dry-run' : 'scheduled-publication',
   plannedProducts: due.map(({ id, name, asin }) => ({ id, name, asin })),
+  catalogueProducts: due.filter(item => catalogued.has(item.id)).map(({ id, name, asin }) => ({ id, name, asin })),
   publishedProducts: published.map(({ id, name, asin }) => ({ id, name, asin })),
   deploymentResult: result,
   stepOutcomes: outcomes,
@@ -49,10 +63,6 @@ const record = {
 };
 
 fs.mkdirSync(path.dirname(logPath), { recursive: true });
-let records = [];
-if (fs.existsSync(logPath)) records = JSON.parse(fs.readFileSync(logPath, 'utf8'));
-if (!Array.isArray(records)) throw new Error('Publication log must be a JSON array.');
-const sameRun = records.findIndex(item => item.runId === record.runId && item.runAttempt === record.runAttempt);
 if (sameRun >= 0) records[sameRun] = record;
 else records.push(record);
 fs.writeFileSync(logPath, `${JSON.stringify(records, null, 2)}\n`, 'utf8');
@@ -62,7 +72,8 @@ if (date === queue.window.end) {
   const byDate = new Map();
   for (const item of dated) {
     const previous = byDate.get(item.date);
-    if (!previous || item.deploymentResult === 'published_and_live_verified') byDate.set(item.date, item);
+    const liveVerified = item.stepOutcomes?.deployment === 'success' && item.stepOutcomes?.liveVerification === 'success';
+    if (!previous || liveVerified) byDate.set(item.date, item);
   }
   const daily = [];
   for (const day of Array.from(new Set(queue.products.map(item => item.publishDate))).sort()) {
