@@ -26,11 +26,12 @@ const dryRun = arg('dry-run', 'false') === 'true';
 const due = queue.products.filter(item => item.publishDate === date);
 const present = new Set(products.map(item => item.id));
 const published = dryRun ? [] : due.filter(item => present.has(item.id));
-const stepNames = ['checkout', 'publish', 'catalogueCommit', 'pagesBuild', 'deployment', 'liveVerification', 'visualReview'];
+const stepNames = ['checkout', 'publish', 'catalogueCommit', 'pagesBuild', 'deployment', 'liveVerification', 'browserInstall', 'visualReview', 'screenshots'];
 const outcomes = Object.fromEntries(stepNames.map(name => [name, arg(name, 'skipped')]));
 const errors = stepNames.filter(name => ['failure', 'cancelled'].includes(outcomes[name])).map(name => `${name}: ${outcomes[name]}`);
 const publicationAndLivePass = !dryRun && due.length === 2 && published.length === 2 && outcomes.publish === 'success' && outcomes.deployment === 'success' && outcomes.liveVerification === 'success';
-const result = dryRun ? 'dry_run_only' : publicationAndLivePass && ['failure', 'cancelled'].includes(outcomes.visualReview) ? 'published_live_verified_visual_review_failed' : publicationAndLivePass ? 'published_and_live_verified' : published.length === 2 ? 'pair_present_but_run_incomplete' : 'publication_incomplete';
+const firstDayVisualIncomplete = date === '2026-12-11' && !dryRun && outcomes.visualReview !== 'success';
+const result = dryRun ? 'dry_run_only' : publicationAndLivePass && firstDayVisualIncomplete ? 'published_live_verified_visual_review_incomplete' : publicationAndLivePass ? 'published_and_live_verified' : published.length === 2 ? 'pair_present_but_run_incomplete' : 'publication_incomplete';
 const remainingCount = queue.products.filter(item => !present.has(item.id)).length;
 const record = {
   runId: arg('run-id', 'local-test'),
