@@ -123,6 +123,7 @@ jobs:
         run: node .github/topdeals-weekly/verify-live.js "${{ steps.publish.outputs.date }}" "${{ steps.publish.outputs.dry_run }}"
 
       - name: Install browser for first-publish visual review
+        id: browserInstall
         if: steps.window.outputs.active == 'true' && steps.publish.outputs.dry_run == 'false' && steps.publish.outputs.date == '2026-12-11'
         shell: bash
         run: |
@@ -138,6 +139,7 @@ jobs:
         run: node .github/topdeals-weekly/visual-check.cjs "${{ steps.publish.outputs.date }}"
 
       - name: Save first-publish screenshots
+        id: screenshots
         if: always() && steps.window.outputs.active == 'true' && steps.publish.outputs.dry_run == 'false' && steps.publish.outputs.date == '2026-12-11'
         uses: actions/upload-artifact@v4
         with:
@@ -159,6 +161,8 @@ jobs:
           DEPLOYMENT_OUTCOME: ${{ steps.deployment.outcome }}
           LIVE_VERIFICATION_OUTCOME: ${{ steps.liveVerification.outcome }}
           VISUAL_REVIEW_OUTCOME: ${{ steps.visualReview.outcome }}
+          BROWSER_INSTALL_OUTCOME: ${{ steps.browserInstall.outcome }}
+          SCREENSHOTS_OUTCOME: ${{ steps.screenshots.outcome }}
         shell: bash
         run: |
           node .github/topdeals-weekly/write-report.js \
@@ -166,7 +170,8 @@ jobs:
             --run-id="$GITHUB_RUN_ID" --run-attempt="$GITHUB_RUN_ATTEMPT" --run-url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --checkout="$CHECKOUT_OUTCOME" --publish="$PUBLISH_OUTCOME" --catalogueCommit="$CATALOGUE_COMMIT_OUTCOME" \
             --pagesBuild="$PAGES_BUILD_OUTCOME" --deployment="$DEPLOYMENT_OUTCOME" \
-            --liveVerification="$LIVE_VERIFICATION_OUTCOME" --visualReview="$VISUAL_REVIEW_OUTCOME"
+            --liveVerification="$LIVE_VERIFICATION_OUTCOME" --browserInstall="$BROWSER_INSTALL_OUTCOME" \
+            --visualReview="$VISUAL_REVIEW_OUTCOME" --screenshots="$SCREENSHOTS_OUTCOME"
 
       - name: Commit publication log and weekly summary
         if: always() && steps.window.outputs.active == 'true' && steps.writeReport.outcome == 'success'
