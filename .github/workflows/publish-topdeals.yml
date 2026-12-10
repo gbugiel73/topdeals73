@@ -1,0 +1,88 @@
+name: Publish Top Deals weekly picks
+
+on:
+  schedule:
+    - cron: '0 10 11-17 12 *'
+  workflow_dispatch:
+    inputs:
+      publish_date:
+        description: 'Optional Europe/London date (YYYY-MM-DD); blank uses today.'
+        required: false
+        type: string
+      dry_run:
+        description: 'Validate and deploy without adding queued products.'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: topdeals-weekly-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the existing site
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Publish today's pair or safely validate the queue
+        id: publish
+        shell: bash
+        env:
+          REQUESTED_DATE: ${{ inputs.publish_date }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$REQUESTED_DATE" ]; then
+            REQUESTED_DATE="$(TZ=Europe/London date +%F)"
+          fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then DRY_RUN=false; fi
+          node .github/topdeals-weekly/publish.js --queue=.github/topdeals-weekly/queue.json --catalog=products.js --date="$REQUESTED_DATE" --dry-run="$DRY_RUN"
+          echo "date=$REQUESTED_DATE" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
+
+      - name: Commit the catalogue only when it changed
+        shell: bash
+        run: |
+          if ! git diff --quiet -- products.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add products.js
+            git commit -m "Publish Top Deals picks for ${{ steps.publish.outputs.date }}"
+            git push origin HEAD:main
+          fi
+
+      - name: Prepare GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static site artifact
+        shell: bash
+        run: |
+          mkdir -p _site/assets
+          cp index.html privacy.html products.js site.js styles.css _site/
+          cp assets/* _site/assets/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify the public site and tagged links without clicking them
+        env:
+          TOPDEALS_BASE_URL: https://gbugiel73.github.io/topdeals73/
+        run: node .github/topdeals-weekly/verify-live.js "${{ steps.publish.outputs.date }}" "${{ steps.publish.outputs.dry_run }}"
+
