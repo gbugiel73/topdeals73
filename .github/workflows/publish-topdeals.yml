@@ -177,7 +177,10 @@ jobs:
         if: always() && steps.window.outputs.active == 'true' && steps.writeReport.outcome == 'success'
         shell: bash
         run: |
-          git add .github/topdeals-weekly/publication-log.json .github/topdeals-weekly/weekly-summary.md
+          git add -- .github/topdeals-weekly/publication-log.json
+          if [ -f .github/topdeals-weekly/weekly-summary.md ]; then
+            git add -- .github/topdeals-weekly/weekly-summary.md
+          fi
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
