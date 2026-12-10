@@ -6,16 +6,27 @@
     squeegee: '<svg viewBox="0 0 120 120" fill="none"><path d="M44 73l18-17 16 16-19 18z" fill="#edbd61"/><rect x="54" y="79" width="12" height="32" rx="6" transform="rotate(-42 54 79)" fill="#658a77"/><path d="M30 28h59v27H30z" rx="6" fill="#e7f1f0" stroke="#6d8f88" stroke-width="4"/><path d="M38 38h43" stroke="#b9d5d4" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="88" r="5" fill="#e48169"/></svg>'
   };
   const grid = document.querySelector('#product-grid');
-  const filters = [...document.querySelectorAll('[data-filter]')];
-  const categoryNames = {organising:'Organising',walls:'Walls & hanging',draughts:'Draughts',cleaning:'Cleaning'};
+  let filters = [...document.querySelectorAll('[data-filter]')];
+  const categoryNames = {organising:'Organising',walls:'Walls & hanging',draughts:'Draughts',cleaning:'Cleaning',kitchen:'Kitchen & prep',tools:'Tools & DIY'};
+
+  // Add category filters only when the first product in that category is live.
+  const present = new Set(filters.map(button => button.dataset.filter));
+  [...new Set(window.HHP_PRODUCTS.map(product => product.category))].forEach(category => {
+    if (present.has(category) || !categoryNames[category]) return;
+    const button = document.createElement('button');
+    button.className = 'filter-chip'; button.type = 'button'; button.dataset.filter = category;
+    button.setAttribute('aria-pressed', 'false'); button.textContent = categoryNames[category];
+    document.querySelector('.filters').appendChild(button);
+  });
+  filters = [...document.querySelectorAll('[data-filter]')];
 
   function render(filter = 'all') {
     const products = window.HHP_PRODUCTS.filter(p => filter === 'all' || p.category === filter);
     grid.innerHTML = products.map(p => `
       <article class="product-card" id="${p.id}">
-        <div class="product-art ${p.category}"><span class="art-label">${p.label}</span>${icons[p.art]}</div>
+        <div class="product-art ${p.category}"><span class="art-label">${p.label}</span>${icons[p.art] || icons.organiser}<span class="art-credit">Illustration, not a product photo</span></div>
         <div class="card-body">
-          <span class="card-category">${categoryNames[p.category]}</span>
+          <span class="card-category">${categoryNames[p.category] || 'Home & DIY'}</span>
           <h3>${p.name}</h3>
           <p class="card-desc">${p.description}</p>
           <p class="check-note"><b>Before you buy:</b> ${p.check}</p>
@@ -41,3 +52,4 @@
   document.querySelector('#year').textContent = new Date().getFullYear();
   render();
 })();
+
