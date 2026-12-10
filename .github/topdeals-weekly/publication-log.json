@@ -1,0 +1,39 @@
+[
+  {
+    "runId": "48630067115",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/48630067115",
+    "date": "2026-12-11",
+    "mode": "dry-run",
+    "plannedProducts": [
+      {
+        "id": "td-oxo-kitchen-herb-scissors",
+        "name": "OXO Good Grips Kitchen & Herb Scissors",
+        "asin": "B000KILLXM"
+      },
+      {
+        "id": "td-vileda-petpro-brush",
+        "name": "Vileda PetPro Electrostatic Handheld Brush",
+        "asin": "B0CQ5CDGNC"
+      }
+    ],
+    "publishedProducts": [],
+    "deploymentResult": "dry_run_only",
+    "stepOutcomes": {
+      "checkout": "success",
+      "publish": "success",
+      "catalogueCommit": "success",
+      "pagesBuild": "success",
+      "deployment": "failure",
+      "liveVerification": "skipped",
+      "browserInstall": "skipped",
+      "visualReview": "skipped",
+      "screenshots": "skipped"
+    },
+    "errors": [
+      "deployment: failure"
+    ],
+    "queueRemaining": 14,
+    "affiliateClicks": "not_measured"
+  }
+]
