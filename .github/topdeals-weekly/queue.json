@@ -42,7 +42,7 @@
       "publishDate": "2026-12-11",
       "sourceUrl": "https://www.amazon.co.uk/dp/B0CQ5CDGNC",
       "verifiedAt": "2026-12-10",
-      "availabilityCheck": "Amazon UK listing opened and showed the matching product title; basket-button state was not captured after a transient navigation error. Recheck before its scheduled publication."
+      "availabilityCheck": "Amazon UK direct product page reopened on 10 December; the matching title and In stock status were visible and Add to basket was enabled. No basket action was taken."
     },
     {
       "id": "td-stanley-5m-tape-measure",
@@ -238,4 +238,5 @@
     }
   ]
 }
+
 
