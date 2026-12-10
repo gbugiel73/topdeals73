@@ -44,6 +44,10 @@ jobs:
           elif [ -z "$REQUESTED_DATE" ]; then
             REQUESTED_DATE="$(TZ=Europe/London date +%F)"
           fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then DRY_RUN=false; fi
+          if [ -z "$DRY_RUN" ]; then DRY_RUN=true; fi
+          echo "date=$REQUESTED_DATE" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
           if [[ "$REQUESTED_DATE" =~ ^2026-12-1[1-7]$ ]]; then
             echo "active=true" >> "$GITHUB_OUTPUT"
           else
@@ -56,6 +60,7 @@ jobs:
           fi
 
       - name: Check out the existing site
+        id: checkout
         if: steps.window.outputs.active == 'true'
         uses: actions/checkout@v4
         with:
@@ -66,18 +71,15 @@ jobs:
         id: publish
         shell: bash
         env:
-          REQUESTED_DATE: ${{ inputs.publish_date }}
-          DRY_RUN: ${{ inputs.dry_run }}
+          REQUESTED_DATE: ${{ steps.window.outputs.date }}
+          DRY_RUN: ${{ steps.window.outputs.dry_run }}
         run: |
-          if [ -z "$REQUESTED_DATE" ]; then
-            REQUESTED_DATE="$(TZ=Europe/London date +%F)"
-          fi
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then DRY_RUN=false; fi
           node .github/topdeals-weekly/publish.js --queue=.github/topdeals-weekly/queue.json --catalog=products.js --date="$REQUESTED_DATE" --dry-run="$DRY_RUN"
           echo "date=$REQUESTED_DATE" >> "$GITHUB_OUTPUT"
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
 
       - name: Commit the catalogue only when it changed
+        id: catalogueCommit
         if: steps.window.outputs.active == 'true'
         shell: bash
         run: |
@@ -94,6 +96,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build static site artifact
+        id: pagesBuild
         if: steps.window.outputs.active == 'true'
         shell: bash
         run: |
@@ -113,6 +116,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Verify the public site and tagged links without clicking them
+        id: liveVerification
         if: steps.window.outputs.active == 'true'
         env:
           TOPDEALS_BASE_URL: https://gbugiel73.github.io/topdeals73/
@@ -126,6 +130,7 @@ jobs:
           "$RUNNER_TEMP/topdeals-playwright/node_modules/.bin/playwright" install --with-deps chromium
 
       - name: Check first live pair on desktop and phone
+        id: visualReview
         if: steps.window.outputs.active == 'true' && steps.publish.outputs.dry_run == 'false' && steps.publish.outputs.date == '2026-12-11'
         env:
           NODE_PATH: ${{ runner.temp }}/topdeals-playwright/node_modules
@@ -140,4 +145,38 @@ jobs:
           path: artifacts/topdeals-*.png
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Record publication result and final-week summary
+        id: writeReport
+        if: always() && steps.window.outputs.active == 'true' && steps.checkout.outcome == 'success'
+        env:
+          DATE: ${{ steps.window.outputs.date }}
+          DRY_RUN: ${{ steps.window.outputs.dry_run }}
+          CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+          CATALOGUE_COMMIT_OUTCOME: ${{ steps.catalogueCommit.outcome }}
+          PAGES_BUILD_OUTCOME: ${{ steps.pagesBuild.outcome }}
+          DEPLOYMENT_OUTCOME: ${{ steps.deployment.outcome }}
+          LIVE_VERIFICATION_OUTCOME: ${{ steps.liveVerification.outcome }}
+          VISUAL_REVIEW_OUTCOME: ${{ steps.visualReview.outcome }}
+        shell: bash
+        run: |
+          node .github/topdeals-weekly/write-report.js \
+            --date="$DATE" --dry-run="$DRY_RUN" \
+            --run-id="$GITHUB_RUN_ID" --run-attempt="$GITHUB_RUN_ATTEMPT" --run-url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --checkout="$CHECKOUT_OUTCOME" --publish="$PUBLISH_OUTCOME" --catalogueCommit="$CATALOGUE_COMMIT_OUTCOME" \
+            --pagesBuild="$PAGES_BUILD_OUTCOME" --deployment="$DEPLOYMENT_OUTCOME" \
+            --liveVerification="$LIVE_VERIFICATION_OUTCOME" --visualReview="$VISUAL_REVIEW_OUTCOME"
+
+      - name: Commit publication log and weekly summary
+        if: always() && steps.window.outputs.active == 'true' && steps.writeReport.outcome == 'success'
+        shell: bash
+        run: |
+          if ! git diff --quiet -- .github/topdeals-weekly/publication-log.json .github/topdeals-weekly/weekly-summary.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/topdeals-weekly/publication-log.json .github/topdeals-weekly/weekly-summary.md
+            git commit -m "Record Top Deals weekly publication status for ${{ steps.window.outputs.date }}"
+            git push origin HEAD:main
+          fi
 
