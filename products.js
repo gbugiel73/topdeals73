@@ -32,7 +32,7 @@ window.HHP_PRODUCTS = [
   },
   {
     id: "karcher-wv1",
-    name: "K�rcher WV 1 Window Vac",
+    name: "Karcher WV 1 Window Vac",
     category: "cleaning",
     label: "Cleaning & care",
     description: "A cordless vacuum for collecting surface water from suitable smooth surfaces, including window glass.",
@@ -41,3 +41,4 @@ window.HHP_PRODUCTS = [
     art: "squeegee"
   }
 ];
+
