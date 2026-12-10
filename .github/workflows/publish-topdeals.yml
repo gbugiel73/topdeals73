@@ -27,16 +27,42 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check the authorised seven-day window
+        id: window
+        shell: bash
+        env:
+          REQUESTED_DATE: ${{ inputs.publish_date }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            REQUESTED_DATE="$(TZ=Europe/London date +%F)"
+          elif [ -z "$REQUESTED_DATE" ]; then
+            REQUESTED_DATE="$(TZ=Europe/London date +%F)"
+          fi
+          if [[ "$REQUESTED_DATE" =~ ^2026-12-1[1-7]$ ]]; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "active=false" >> "$GITHUB_OUTPUT"
+            echo "No publishing or deployment outside 11-17 December 2026."
+            if [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "$DRY_RUN" != "true" ]; then
+              echo "Live manual publication must be for today's London date within the authorised week."
+              exit 1
+            fi
+          fi
+
       - name: Check out the existing site
+        if: steps.window.outputs.active == 'true'
         uses: actions/checkout@v4
         with:
           persist-credentials: true
 
       - name: Publish today's pair or safely validate the queue
+        if: steps.window.outputs.active == 'true'
         id: publish
         shell: bash
         env:
@@ -52,6 +78,7 @@ jobs:
           echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
 
       - name: Commit the catalogue only when it changed
+        if: steps.window.outputs.active == 'true'
         shell: bash
         run: |
           if ! git diff --quiet -- products.js; then
@@ -63,9 +90,11 @@ jobs:
           fi
 
       - name: Prepare GitHub Pages
+        if: steps.window.outputs.active == 'true'
         uses: actions/configure-pages@v5
 
       - name: Build static site artifact
+        if: steps.window.outputs.active == 'true'
         shell: bash
         run: |
           mkdir -p _site/assets
@@ -73,16 +102,42 @@ jobs:
           cp assets/* _site/assets/
 
       - name: Upload Pages artifact
+        if: steps.window.outputs.active == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
+        if: steps.window.outputs.active == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
 
       - name: Verify the public site and tagged links without clicking them
+        if: steps.window.outputs.active == 'true'
         env:
           TOPDEALS_BASE_URL: https://gbugiel73.github.io/topdeals73/
         run: node .github/topdeals-weekly/verify-live.js "${{ steps.publish.outputs.date }}" "${{ steps.publish.outputs.dry_run }}"
+
+      - name: Install browser for first-publish visual review
+        if: steps.window.outputs.active == 'true' && steps.publish.outputs.dry_run == 'false' && steps.publish.outputs.date == '2026-12-11'
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/topdeals-playwright" playwright@1.56.1
+          "$RUNNER_TEMP/topdeals-playwright/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Check first live pair on desktop and phone
+        if: steps.window.outputs.active == 'true' && steps.publish.outputs.dry_run == 'false' && steps.publish.outputs.date == '2026-12-11'
+        env:
+          NODE_PATH: ${{ runner.temp }}/topdeals-playwright/node_modules
+          TOPDEALS_BASE_URL: https://gbugiel73.github.io/topdeals73/
+        run: node .github/topdeals-weekly/visual-check.cjs "${{ steps.publish.outputs.date }}"
+
+      - name: Save first-publish screenshots
+        if: always() && steps.window.outputs.active == 'true' && steps.publish.outputs.dry_run == 'false' && steps.publish.outputs.date == '2026-12-11'
+        uses: actions/upload-artifact@v4
+        with:
+          name: topdeals-first-publish-visual-review
+          path: artifacts/topdeals-*.png
+          if-no-files-found: warn
+          retention-days: 30
 
