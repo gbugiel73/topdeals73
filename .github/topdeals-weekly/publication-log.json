@@ -71,5 +71,65 @@
     "errors": [],
     "queueRemaining": 14,
     "affiliateClicks": "not_measured"
+  },
+  {
+    "runId": "48772897478",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/48772897478",
+    "date": "2026-12-11",
+    "mode": "scheduled-publication",
+    "plannedProducts": [
+      {
+        "id": "td-oxo-kitchen-herb-scissors",
+        "name": "OXO Good Grips Kitchen & Herb Scissors",
+        "asin": "B000KILLXM"
+      },
+      {
+        "id": "td-vileda-petpro-brush",
+        "name": "Vileda PetPro Electrostatic Handheld Brush",
+        "asin": "B0CQ5CDGNC"
+      }
+    ],
+    "catalogueProducts": [
+      {
+        "id": "td-oxo-kitchen-herb-scissors",
+        "name": "OXO Good Grips Kitchen & Herb Scissors",
+        "asin": "B000KILLXM"
+      },
+      {
+        "id": "td-vileda-petpro-brush",
+        "name": "Vileda PetPro Electrostatic Handheld Brush",
+        "asin": "B0CQ5CDGNC"
+      }
+    ],
+    "publishedProducts": [
+      {
+        "id": "td-oxo-kitchen-herb-scissors",
+        "name": "OXO Good Grips Kitchen & Herb Scissors",
+        "asin": "B000KILLXM"
+      },
+      {
+        "id": "td-vileda-petpro-brush",
+        "name": "Vileda PetPro Electrostatic Handheld Brush",
+        "asin": "B0CQ5CDGNC"
+      }
+    ],
+    "deploymentResult": "published_live_verified_visual_review_incomplete",
+    "stepOutcomes": {
+      "checkout": "success",
+      "publish": "success",
+      "catalogueCommit": "success",
+      "pagesBuild": "success",
+      "deployment": "success",
+      "liveVerification": "success",
+      "browserInstall": "failure",
+      "visualReview": "skipped",
+      "screenshots": "success"
+    },
+    "errors": [
+      "browserInstall: failure"
+    ],
+    "queueRemaining": 12,
+    "affiliateClicks": "not_measured"
   }
 ]
