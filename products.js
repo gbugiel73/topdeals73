@@ -59,5 +59,25 @@ window.HHP_PRODUCTS = [
     "check": "Check the fabric care label and test a hidden area first. This is a household brush, not a grooming brush for pets.",
     "url": "https://www.amazon.co.uk/dp/B0CQ5CDGNC?tag=handyhomefb-21",
     "art": "pet-brush"
+  },
+  {
+    "id": "td-stanley-5m-tape-measure",
+    "name": "STANLEY 5 m Tape Measure, 1-30-696",
+    "category": "tools",
+    "label": "Measure before you fit",
+    "description": "For DIYers measuring shelves, storage spaces and clearances before buying or fitting. The listed 5 m tape has a 19 mm blade, slide lock and Tru-Zero hook; its listing states Class II accuracy.",
+    "check": "Check whether the blade length and accuracy class suit the job, and retract the blade under control.",
+    "url": "https://www.amazon.co.uk/dp/B000Y8W54C?tag=handyhomefb-21",
+    "art": "tape-measure"
+  },
+  {
+    "id": "td-scrub-daddy-dish-wand",
+    "name": "Scrub Daddy Dish Wand",
+    "category": "cleaning",
+    "label": "Washing-up helper",
+    "description": "For people who prefer a handled tool for washing dishes and pans. The listing describes a soap-dispensing handle and a detachable sponge head with a scraper.",
+    "check": "Check which replacement heads fit and follow the cookware maker's care guidance; test delicate finishes first.",
+    "url": "https://www.amazon.co.uk/dp/B09WW4J6NM?tag=handyhomefb-21",
+    "art": "dish-wand"
   }
 ];
