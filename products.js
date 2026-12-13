@@ -79,5 +79,25 @@ window.HHP_PRODUCTS = [
     "check": "Check which replacement heads fit and follow the cookware maker's care guidance; test delicate finishes first.",
     "url": "https://www.amazon.co.uk/dp/B09WW4J6NM?tag=handyhomefb-21",
     "art": "dish-wand"
+  },
+  {
+    "id": "td-joseph-joseph-lid-holders",
+    "name": "Joseph Joseph Duo Pot and Pan Lid Holders",
+    "category": "organising",
+    "label": "Cupboard organisation",
+    "description": "For kitchens where loose pan lids take up drawer or cupboard space. This three-holder set is listed for lids between 16 and 24 cm and includes adhesive mounting strips.",
+    "check": "Measure the available clearance and check the mounting surface instructions; adhesive removal may affect some finishes.",
+    "url": "https://www.amazon.co.uk/dp/B0C61Y7RPB?tag=handyhomefb-21",
+    "art": "lid-holders"
+  },
+  {
+    "id": "td-oxo-tin-opener",
+    "name": "OXO Good Grips Soft Handled Tin Opener",
+    "category": "kitchen",
+    "label": "Kitchen prep",
+    "description": "For cooks who prefer a broad, cushioned grip when opening cans. The listing describes cushioned handles and a turning mechanism for opening tins.",
+    "check": "Check that the opener suits your usual can style and follow safe-use and cleaning instructions.",
+    "url": "https://www.amazon.co.uk/dp/B00004OCJW?tag=handyhomefb-21",
+    "art": "tin-opener"
   }
 ];
