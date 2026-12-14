@@ -285,5 +285,43 @@
     ],
     "queueRemaining": 8,
     "affiliateClicks": "not_measured"
+  },
+  {
+    "runId": "49278422169",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/49278422169",
+    "date": "2026-12-14",
+    "mode": "dry-run",
+    "plannedProducts": [
+      {
+        "id": "td-vonhaus-92-piece-tool-set",
+        "name": "VonHaus 92-Piece Home DIY Tool Set",
+        "asin": "B01N7HENMW"
+      },
+      {
+        "id": "td-oxo-stainless-squeegee",
+        "name": "OXO Good Grips Stainless Steel Squeegee",
+        "asin": "B000NZKHKU"
+      }
+    ],
+    "catalogueProducts": [],
+    "publishedProducts": [],
+    "deploymentResult": "dry_run_only",
+    "stepOutcomes": {
+      "checkout": "success",
+      "publish": "success",
+      "catalogueCommit": "success",
+      "pagesBuild": "success",
+      "deployment": "success",
+      "liveVerification": "failure",
+      "browserInstall": "skipped",
+      "visualReview": "skipped",
+      "screenshots": "skipped"
+    },
+    "errors": [
+      "liveVerification: failure"
+    ],
+    "queueRemaining": 8,
+    "affiliateClicks": "not_measured"
   }
 ]
