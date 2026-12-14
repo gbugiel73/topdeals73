@@ -16,7 +16,8 @@ async function main() {
   const context = { window: {} };
   vm.runInNewContext(await productsResponse.text(), context, { timeout: 1000 });
   const products = context.window.HHP_PRODUCTS;
-  const original = ['B072R6CLRC', 'B00LW1APOC', 'B000NDKV8U', 'B0CH3JRYX1'];
+  const queue = require('./queue.json');
+  const original = queue.existingAsins;
   const asins = products.map(item => new URL(item.url).pathname.split('/').filter(Boolean).pop());
   if (new Set(products.map(item => item.id)).size !== products.length || new Set(asins).size !== asins.length) {
     throw new Error('The live catalogue contains duplicate product IDs or ASINs.');
@@ -30,7 +31,6 @@ async function main() {
   for (const asin of original) if (!asins.includes(asin)) throw new Error(`An original product ${asin} is missing.`);
 
   if (/^2026-12-(1[1-7])$/.test(date)) {
-    const queue = require('./queue.json');
     const expected = queue.products.filter(item => item.publishDate === date);
     const dueThroughToday = queue.products.filter(item => item.publishDate <= date);
     const published = products.filter(item => expected.some(q => q.id === item.id));
