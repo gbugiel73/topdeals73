@@ -2,12 +2,12 @@
 window.HHP_PRODUCTS = [
   {
     "id": "drawerstore-compact",
-    "name": "Joseph Joseph DrawerStore Compact",
+    "name": "Joseph Joseph DrawerStore Bamboo Compact Cutlery Organiser",
     "category": "organising",
     "label": "Small-space organising",
-    "description": "A compact cutlery tray designed to stack, leaving more room for the odds and ends that collect in a drawer.",
-    "check": "Measure drawer length, width and clearance. This compact model needs at least 8 cm of height.",
-    "url": "https://www.amazon.co.uk/dp/B072R6CLRC?tag=handyhomefb-21",
+    "description": "A space-saving cutlery organiser made from natural bamboo, with stacked compartments for forks, spoons and other cutlery.",
+    "check": "Measure first: the organiser is 39.8 × 12.2 × 6 cm and needs at least 8 cm of drawer height. Wipe clean and dry by hand; do not soak.",
+    "url": "https://www.amazon.co.uk/dp/B08QH3SGTC?tag=handyhomefb-21",
     "art": "organiser"
   },
   {
