@@ -35,8 +35,18 @@ async function main() {
     const dueThroughToday = queue.products.filter(item => item.publishDate <= date);
     const published = products.filter(item => expected.some(q => q.id === item.id));
     if (dryRun) {
-      if (published.length !== 0) throw new Error('Dry-run deployed queued products prematurely.');
-      if (products.length !== original.length) throw new Error('Dry-run changed the existing four-product catalogue.');
+      if (published.length !== 0) throw new Error('Dry-run deployed today\'s queued products prematurely.');
+      const priorQueue = queue.products.filter(item => item.publishDate < date);
+      const priorIds = new Set(priorQueue.map(item => item.id));
+      if (products.length !== original.length + priorQueue.length) {
+        throw new Error(`Dry-run changed the catalogue size; expected ${original.length + priorQueue.length}, found ${products.length}.`);
+      }
+      for (const item of priorQueue) {
+        if (!products.some(product => product.id === item.id)) throw new Error(`A previously scheduled product ${item.id} is missing.`);
+      }
+      if (products.some(item => item.id.startsWith('td-') && !priorIds.has(item.id))) {
+        throw new Error('Dry-run deployed a product from today or a later date.');
+      }
     } else {
       if (expected.length !== 2 || published.length !== 2) throw new Error('The public catalogue does not contain the expected pair.');
       if (products.length !== original.length + dueThroughToday.length) {
