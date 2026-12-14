@@ -99,5 +99,25 @@ window.HHP_PRODUCTS = [
     "check": "Check that the opener suits your usual can style and follow safe-use and cleaning instructions.",
     "url": "https://www.amazon.co.uk/dp/B00004OCJW?tag=handyhomefb-21",
     "art": "tin-opener"
+  },
+  {
+    "id": "td-vonhaus-92-piece-tool-set",
+    "name": "VonHaus 92-Piece Home DIY Tool Set",
+    "category": "tools",
+    "label": "Starter tool kit",
+    "description": "For a household that needs a broad selection of basic hand tools in one carry bag. The listing names a hammer, wrench, sockets, screwdriver and other tools in a 92-piece kit.",
+    "check": "Review the included tool sizes before starting a job; a general household set is not a substitute for specialist or heavy-duty trade tools.",
+    "url": "https://www.amazon.co.uk/dp/B01N7HENMW?tag=handyhomefb-21",
+    "art": "tool-kit"
+  },
+  {
+    "id": "td-oxo-stainless-squeegee",
+    "name": "OXO Good Grips Stainless Steel Squeegee",
+    "category": "cleaning",
+    "label": "Glass and smooth surfaces",
+    "description": "For people who want to clear water from suitable smooth surfaces after cleaning. The listing describes a flexible blade, slim storage profile and a non-slip grip.",
+    "check": "Check the surface and storage method; use care on delicate, damaged or coated materials.",
+    "url": "https://www.amazon.co.uk/dp/B000NZKHKU?tag=handyhomefb-21",
+    "art": "squeegee"
   }
 ];
