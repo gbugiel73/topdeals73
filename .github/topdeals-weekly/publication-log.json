@@ -439,5 +439,32 @@
     "errors": [],
     "queueRemaining": 4,
     "affiliateClicks": "not_measured"
+  },
+  {
+    "runId": "49640961015",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/49640961015",
+    "date": "2026-12-15",
+    "mode": "deploy",
+    "selected": [],
+    "considered": [],
+    "publishedProducts": [],
+    "catalogueCount": 14,
+    "stepOutcomes": {
+      "select": "success",
+      "build": "success",
+      "deployment": "failure",
+      "live": "skipped"
+    },
+    "errors": [
+      "deployment: failure"
+    ],
+    "metrics": {
+      "traffic": null,
+      "affiliateClicks": null,
+      "sales": null,
+      "commission": null
+    },
+    "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
   }
 ]
