@@ -68,7 +68,7 @@ if (mode === 'scheduled' && date >= '2026-12-16') {
       if (asin !== p.asin || !p.name || !p.usefulFor || !p.benefit || !p.limitation ||
           !['organising','walls','draughts','cleaning','kitchen','tools'].includes(p.category)) reason = 'invalid-product';
       else if (ids.has(p.id) || asins.has(asin)) reason = 'duplicate';
-      else if (!listingChecks[p.id]?.reachable) reason = 'uk-listing-unreachable';
+      else if (!listingChecks[p.id] || listingChecks[p.id].invalid) reason = 'uk-listing-missing';
       else if (!s || s.total < 80) reason = 'insufficient-evidence-or-score';
       else if (selected.length + alreadyToday >= 2) reason = 'daily-limit';
       else {
@@ -76,7 +76,8 @@ if (mode === 'scheduled' && date >= '2026-12-16') {
         ids.add(p.id); asins.add(asin);
       }
     } catch { reason = 'invalid-link'; }
-    considered.push({id:p.id, score:s, reason:reason || 'selected', evidenceObservedAt:evidence?.observedAt || null});
+    considered.push({id:p.id, score:s, reason:reason || 'selected',
+      linkCheck:listingChecks[p.id] || null, evidenceObservedAt:evidence?.observedAt || null});
   }
 }
 for (const p of selected) {

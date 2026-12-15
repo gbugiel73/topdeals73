@@ -10,8 +10,9 @@ only today's original queue and eligible entries in
 `selection-evidence.json`, checks the UK URL without an affiliate tag, rejects
 duplicates, and adds at most two products. A successful HTTP HEAD indicates
 URL reachability, not stock or variant confirmation. The dated listing evidence
-must be reviewed separately. Access failures and expired evidence result in a
-skip. There is no automated Amazon scraping or paid API.
+must be reviewed separately. An inaccessible endpoint is recorded as unknown
+and requires unexpired listing evidence. A 404, 410 or expired evidence causes
+a skip. There is no automated Amazon scraping or paid API.
 
 Evidence is editorial and must be refreshed before expiry. The scoring
 components are problem (25), reported rating count as an interest proxy (25),
@@ -23,7 +24,7 @@ evidence file are not displayed on the website. A score below 80 is skipped.
 
 Add further candidates only after verifying the exact UK listing and recording
 dated source links, original artwork rights and editorial reasons. The current
-pool contains only the existing four future queue entries. There is no
+pool contains the original future queue and reviewed additional candidates. There is no
 automatic discovery of new verified candidates. The workflow prepares
 channel drafts in `promotion-library.json`; it does not post to social accounts.
 

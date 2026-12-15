@@ -14,8 +14,8 @@ async function main() {
       try {
         const r=await fetch('https://www.amazon.co.uk/dp/'+p.asin,
           {method:'HEAD',redirect:'manual',signal:AbortSignal.timeout(15000)});
-        results[p.id]={reachable:r.status===200,status:r.status};
-      } catch(e) {results[p.id]={reachable:false,error:e.name};}
+        results[p.id]={reachable:r.status===200,invalid:[404,410].includes(r.status),status:r.status};
+      } catch(e) {results[p.id]={reachable:false,invalid:false,error:e.name};}
     }
   }
   fs.writeFileSync(dir+'/listing-check.json',JSON.stringify(results,null,2)+'\n');
