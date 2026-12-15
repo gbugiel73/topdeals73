@@ -119,5 +119,25 @@ window.HHP_PRODUCTS = [
     "check": "Check the surface and storage method; use care on delicate, damaged or coated materials.",
     "url": "https://www.amazon.co.uk/dp/B000NZKHKU?tag=handyhomefb-21",
     "art": "squeegee"
+  },
+  {
+    "id": "td-oxo-jar-opener",
+    "name": "OXO Good Grips Twisting Jar Opener with Basepad",
+    "category": "kitchen",
+    "label": "Everyday kitchen helper",
+    "description": "For people who find smooth jar lids awkward to grip and turn. The listing describes an adjustable jaw, gripping teeth, a large handle and a non-slip base pad.",
+    "check": "Check the lid size and shape; some tightly sealed or unusually shaped jars may still need another method.",
+    "url": "https://www.amazon.co.uk/dp/B09ZC55TP2?tag=handyhomefb-21",
+    "art": "jar-opener"
+  },
+  {
+    "id": "td-spontex-scrub-wipe-pad",
+    "name": "Spontex Scrub & Wipe Microfibre Cleaning Pad",
+    "category": "cleaning",
+    "label": "Wipe and clean",
+    "description": "For everyday wipe-downs where a compact cleaning pad is more convenient than a large cloth. The Amazon listing identifies this as a microfibre Scrub & Wipe cleaning pad.",
+    "check": "Check the surface-care instructions and the pack's washing guidance before use.",
+    "url": "https://www.amazon.co.uk/dp/B08CBKDVZM?tag=handyhomefb-21",
+    "art": "cleaning-pad"
   }
 ];
