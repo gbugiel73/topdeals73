@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "method": "Editorial prioritisation, not a sales forecast. Ratings and price are sourced observations; review text was not audited.",
+  "evidence": {
+    "td-joseph-joseph-under-sink-caddy": {
+      "observedAt": "2026-12-15",
+      "ukListingCheckedAt": "2026-12-10",
+      "problemPoints": 25,
+      "promotionPoints": 15,
+      "problemReason": "Under-sink access is a specific storage problem.",
+      "promotionReason": "A cupboard layout and measurement storyboard can be written from original editorial illustrations.",
+      "ratingCount": 767,
+      "rating": 4.6,
+      "ukPriceGbp": 19.98,
+      "standardRate": 5,
+      "rights": "Original editorial copy and AI-generated scene illustrations only. No retailer images or video reused.",
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B08QH23M2P",
+        "rating": "https://bahamas.desertcart.com/products/300357618-joseph-joseph-cupboardstore-easy-access-wheeled-storage-caddy-under-sink",
+        "price": "https://www.plasticboxshop.co.uk/products/cupboardstore-easy-storage-caddy",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
+      },
+      "limitations": "Ratings are third-party reported aggregates and may be from another marketplace. No review-text audit or sales data. Price is a third-party UK observation, not a live Amazon quote. 5% is a category estimate subject to Amazon classification."
+    },
+    "td-oxo-compact-dustpan-brush": {
+      "observedAt": "2026-12-15",
+      "ukListingCheckedAt": "2026-12-10",
+      "problemPoints": 25,
+      "promotionPoints": 15,
+      "problemReason": "Small dry spills need a compact cleaning tool.",
+      "promotionReason": "Original small-spill and storage storyboards can illustrate the use case.",
+      "ratingCount": 139,
+      "rating": 4.4,
+      "ukPriceGbp": 6.59,
+      "standardRate": 5,
+      "rights": "Original editorial copy and AI-generated scene illustrations only. No retailer images or video reused.",
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B00940DUEK",
+        "rating": "https://marathonswimstories.com/products/230046240/oxo-good-grips-compact-dustpan-and-brush-set/",
+        "price": "https://trackpin.co/uk/p/B00940DUEK",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
+      },
+      "limitations": "Ratings are third-party reported aggregates and may be from another marketplace. No review-text audit or sales data. Price is a third-party UK observation, not a live Amazon quote. 5% is a category estimate subject to Amazon classification."
+    },
+    "td-scrub-daddy-damp-duster": {
+      "observedAt": "2026-12-15",
+      "ukListingCheckedAt": "2026-12-10",
+      "problemPoints": 25,
+      "promotionPoints": 15,
+      "problemReason": "Dust on blinds and skirting is a specific cleaning problem.",
+      "promotionReason": "Original surface-care and dusting storyboards can be made without product photos.",
+      "ratingCount": 13223,
+      "rating": 4.4,
+      "ukPriceGbp": 2.25,
+      "standardRate": 5,
+      "rights": "Original editorial copy and AI-generated scene illustrations only. No retailer images or video reused.",
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B0B2SD9ZXW",
+        "rating": "https://dropizon.com/compare_item?asin=B0B2SD9ZXW",
+        "price": "https://dropizon.com/compare_item?asin=B0B2SD9ZXW",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
+      },
+      "limitations": "Ratings are third-party reported aggregates and may be from another marketplace. No review-text audit or sales data. Price is a third-party UK observation, not a live Amazon quote. 5% is a category estimate subject to Amazon classification."
+    },
+    "td-joseph-joseph-cupboardstore-spice-rack": {
+      "observedAt": "2026-12-15",
+      "ukListingCheckedAt": "2026-12-10",
+      "problemPoints": 25,
+      "promotionPoints": 15,
+      "problemReason": "Hard-to-reach spice jars are a specific cupboard organisation problem.",
+      "promotionReason": "Original shelf-clearance and jar-layout storyboards can be written.",
+      "ratingCount": 4424,
+      "rating": 4.5,
+      "ukPriceGbp": 12.75,
+      "standardRate": 5,
+      "rights": "Original editorial copy and AI-generated scene illustrations only. No retailer images or video reused.",
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B07R4P8JT6",
+        "rating": "https://price-history.in/product/joseph-joseph-85147-cup-board-store-1I3D7zSj",
+        "price": "https://trackpin.co/uk/p/B07R4P8JT6",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
+      },
+      "limitations": "Ratings are third-party reported aggregates and may be from another marketplace. No review-text audit or sales data. Price is a third-party UK observation, not a live Amazon quote. 5% is a category estimate subject to Amazon classification."
+    }
+  },
+  "additionalCandidates": []
+}

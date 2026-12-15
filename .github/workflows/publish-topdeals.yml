@@ -1,19 +1,21 @@
-name: Publish Top Deals weekly picks
+name: TopDeals73 affiliate factory
 
 on:
   schedule:
-    - cron: '0 10 11-17 12 *'
+    - cron: '0 10 * * *'
+      timezone: 'Europe/London'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'privacy.html'
+      - 'products.js'
+      - 'site.js'
+      - 'styles.css'
+      - 'guides/**'
+      - 'assets/**'
+      - '.github/workflows/publish-topdeals.yml'
   workflow_dispatch:
-    inputs:
-      publish_date:
-        description: 'Optional Europe/London date (YYYY-MM-DD); blank uses today.'
-        required: false
-        type: string
-      dry_run:
-        description: 'Validate and deploy without adding queued products.'
-        required: true
-        default: true
-        type: boolean
 
 permissions:
   actions: read
@@ -33,177 +35,98 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check the authorised seven-day window
-        id: window
-        shell: bash
-        env:
-          REQUESTED_DATE: ${{ inputs.publish_date }}
-          DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
-            REQUESTED_DATE="$(TZ=Europe/London date +%F)"
-          elif [ -z "$REQUESTED_DATE" ]; then
-            REQUESTED_DATE="$(TZ=Europe/London date +%F)"
-          fi
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then DRY_RUN=false; fi
-          if [ -z "$DRY_RUN" ]; then DRY_RUN=true; fi
-          echo "date=$REQUESTED_DATE" >> "$GITHUB_OUTPUT"
-          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
-          if [[ "$REQUESTED_DATE" =~ ^2026-12-1[1-7]$ ]]; then
-            echo "active=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "active=false" >> "$GITHUB_OUTPUT"
-            echo "No publishing or deployment outside 11-17 December 2026."
-            if [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "$DRY_RUN" != "true" ]; then
-              echo "Live manual publication must be for today's London date within the authorised week."
-              exit 1
-            fi
-          fi
-
-      - name: Check out the existing site
-        id: checkout
-        if: steps.window.outputs.active == 'true'
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: true
 
-      - name: Publish today's pair or safely validate the queue
-        if: steps.window.outputs.active == 'true'
-        id: publish
+      - name: Select only on the scheduled London date
+        id: select
         shell: bash
-        env:
-          REQUESTED_DATE: ${{ steps.window.outputs.date }}
-          DRY_RUN: ${{ steps.window.outputs.dry_run }}
         run: |
-          node .github/topdeals-weekly/publish.js --queue=.github/topdeals-weekly/queue.json --catalog=products.js --date="$REQUESTED_DATE" --dry-run="$DRY_RUN"
-          echo "date=$REQUESTED_DATE" >> "$GITHUB_OUTPUT"
-          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
+          mode=deploy
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then mode=scheduled; fi
+          date="$(TZ=Europe/London date +%F)"
+          node .github/topdeals-weekly/check-listings.cjs "$date" "$mode"
+          node .github/topdeals-weekly/select.cjs --mode="$mode" --date="$date"
 
-      - name: Commit the catalogue only when it changed
-        id: catalogueCommit
-        if: steps.window.outputs.active == 'true'
+      - name: Browser review of the V4 deployment
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node .github/topdeals-weekly/qa-browser.cjs . artifacts/visual
+
+      - name: Save desktop and mobile review
+        if: always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: topdeals-v4-visual-review
+          path: artifacts/visual/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Save catalogue and channel drafts if changed
         shell: bash
         run: |
-          if ! git diff --quiet -- products.js; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add products.js
-            git commit -m "Publish Top Deals picks for ${{ steps.publish.outputs.date }}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- products.js .github/topdeals-weekly/promotion-library.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update TopDeals73 catalogue and channel drafts"
             git push origin HEAD:main
           fi
 
-      - name: Prepare GitHub Pages
-        if: steps.window.outputs.active == 'true'
-        uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v5
 
-      - name: Build static site artifact
-        id: pagesBuild
-        if: steps.window.outputs.active == 'true'
+      - name: Build V4 site
+        id: build
         shell: bash
         run: |
-          mkdir -p _site/assets
+          mkdir -p _site
           cp index.html privacy.html products.js site.js styles.css _site/
-          cp assets/* _site/assets/
+          cp -R assets guides _site/
 
-      - name: Upload Pages artifact
-        if: steps.window.outputs.active == 'true'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       - name: Wait for Pages artifact metadata
-        if: steps.window.outputs.active == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for attempt in {1..10}; do
-            artifact_count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages")] | length')"
-            if [ "$artifact_count" -ge 1 ]; then
-              echo "GitHub Pages artifact is visible to the Actions API."
-              exit 0
-            fi
-            echo "Pages artifact metadata is not visible yet (attempt $attempt/10)."
+          for attempt in {1..15}; do
+            count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages")] | length')"
+            if [ "$count" -ge 1 ]; then exit 0; fi
             sleep 2
           done
-          echo "GitHub Pages artifact metadata did not become visible within 20 seconds."
+          echo 'Pages artifact metadata did not become visible.'
           exit 1
 
-      - name: Deploy to GitHub Pages
-        if: steps.window.outputs.active == 'true'
+      - name: Deploy existing GitHub Pages site
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Verify the public site and tagged links without clicking them
-        id: liveVerification
-        if: steps.window.outputs.active == 'true'
+      - name: Verify public site
+        id: live
         env:
           TOPDEALS_BASE_URL: https://gbugiel73.github.io/topdeals73/
-        run: node .github/topdeals-weekly/verify-live.js "${{ steps.publish.outputs.date }}" "${{ steps.publish.outputs.dry_run }}"
+        run: node .github/topdeals-weekly/verify.cjs
 
-      - name: Install browser for first-publish visual review
-        id: browserInstall
-        if: steps.window.outputs.active == 'true' && steps.publish.outputs.dry_run == 'false' && steps.publish.outputs.date == '2026-12-11'
-        shell: bash
-        run: |
-          npm install --prefix "$RUNNER_TEMP/topdeals-playwright" playwright@1.56.1
-          "$RUNNER_TEMP/topdeals-playwright/node_modules/.bin/playwright" install --with-deps chromium
-
-      - name: Check first live pair on desktop and phone
-        id: visualReview
-        if: steps.window.outputs.active == 'true' && steps.publish.outputs.dry_run == 'false' && steps.publish.outputs.date == '2026-12-11'
+      - name: Record results and weekly summary
+        if: always() && steps.select.outcome == 'success'
         env:
-          NODE_PATH: ${{ runner.temp }}/topdeals-playwright/node_modules
-          TOPDEALS_BASE_URL: https://gbugiel73.github.io/topdeals73/
-        run: node .github/topdeals-weekly/visual-check.cjs "${{ steps.publish.outputs.date }}"
+          STEP_OUTCOMES: '{"select":"${{ steps.select.outcome }}","build":"${{ steps.build.outcome }}","deployment":"${{ steps.deployment.outcome }}","live":"${{ steps.live.outcome }}"}'
+        run: node .github/topdeals-weekly/report.cjs
 
-      - name: Save first-publish screenshots
-        id: screenshots
-        if: always() && steps.window.outputs.active == 'true' && steps.publish.outputs.dry_run == 'false' && steps.publish.outputs.date == '2026-12-11'
-        uses: actions/upload-artifact@v4
-        with:
-          name: topdeals-first-publish-visual-review
-          path: artifacts/topdeals-*.png
-          if-no-files-found: warn
-          retention-days: 30
-
-      - name: Record publication result and final-week summary
-        id: writeReport
-        if: always() && steps.window.outputs.active == 'true' && steps.checkout.outcome == 'success'
-        env:
-          DATE: ${{ steps.window.outputs.date }}
-          DRY_RUN: ${{ steps.window.outputs.dry_run }}
-          CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
-          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
-          CATALOGUE_COMMIT_OUTCOME: ${{ steps.catalogueCommit.outcome }}
-          PAGES_BUILD_OUTCOME: ${{ steps.pagesBuild.outcome }}
-          DEPLOYMENT_OUTCOME: ${{ steps.deployment.outcome }}
-          LIVE_VERIFICATION_OUTCOME: ${{ steps.liveVerification.outcome }}
-          VISUAL_REVIEW_OUTCOME: ${{ steps.visualReview.outcome }}
-          BROWSER_INSTALL_OUTCOME: ${{ steps.browserInstall.outcome }}
-          SCREENSHOTS_OUTCOME: ${{ steps.screenshots.outcome }}
+      - name: Save report
+        if: always() && steps.select.outcome == 'success'
         shell: bash
         run: |
-          node .github/topdeals-weekly/write-report.js \
-            --date="$DATE" --dry-run="$DRY_RUN" \
-            --run-id="$GITHUB_RUN_ID" --run-attempt="$GITHUB_RUN_ATTEMPT" --run-url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --checkout="$CHECKOUT_OUTCOME" --publish="$PUBLISH_OUTCOME" --catalogueCommit="$CATALOGUE_COMMIT_OUTCOME" \
-            --pagesBuild="$PAGES_BUILD_OUTCOME" --deployment="$DEPLOYMENT_OUTCOME" \
-            --liveVerification="$LIVE_VERIFICATION_OUTCOME" --browserInstall="$BROWSER_INSTALL_OUTCOME" \
-            --visualReview="$VISUAL_REVIEW_OUTCOME" --screenshots="$SCREENSHOTS_OUTCOME"
-
-      - name: Commit publication log and weekly summary
-        if: always() && steps.window.outputs.active == 'true' && steps.writeReport.outcome == 'success'
-        shell: bash
-        run: |
-          git add -- .github/topdeals-weekly/publication-log.json
-          if [ -f .github/topdeals-weekly/weekly-summary.md ]; then
-            git add -- .github/topdeals-weekly/weekly-summary.md
-          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- .github/topdeals-weekly/publication-log.json .github/topdeals-weekly/weekly-summary.md
           if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Record Top Deals weekly publication status for ${{ steps.window.outputs.date }}"
+            git commit -m 'Record TopDeals73 factory results'
             git push origin HEAD:main
           fi
-
