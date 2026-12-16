@@ -1,4 +1,4 @@
-/* Existing catalogue plus dated, idempotently published weekly picks. */
+/* Top Deals catalogue. */
 window.HHP_PRODUCTS = [
   {
     "id": "drawerstore-compact",
@@ -139,5 +139,25 @@ window.HHP_PRODUCTS = [
     "check": "Check the surface-care instructions and the pack's washing guidance before use.",
     "url": "https://www.amazon.co.uk/dp/B08CBKDVZM?tag=handyhomefb-21",
     "art": "cleaning-pad"
+  },
+  {
+    "id": "td-joseph-joseph-under-sink-caddy",
+    "name": "Joseph Joseph CupboardStore Under-Sink Caddy",
+    "category": "organising",
+    "label": "Under-sink storage",
+    "description": "For cupboards where cleaning products and small bottles are difficult to reach. The listing describes a wheeled caddy intended for under-sink kitchen storage.",
+    "check": "Measure cupboard height and depth, including pipes, hinges and the wheel path, before choosing it.",
+    "url": "https://www.amazon.co.uk/dp/B08QH23M2P?tag=handyhomefb-21",
+    "factoryPublishedOn": "2026-12-16"
+  },
+  {
+    "id": "td-oxo-compact-dustpan-brush",
+    "name": "OXO Good Grips Compact Dustpan & Brush Set",
+    "category": "cleaning",
+    "label": "Quick clean-up",
+    "description": "For small dry spills around a kitchen, utility room or workbench. The listing describes firm bristles, a comfortable non-slip handle and a compact design for storage.",
+    "check": "Its compact size is better suited to small clean-ups than large floor areas; empty and clean it after use.",
+    "url": "https://www.amazon.co.uk/dp/B00940DUEK?tag=handyhomefb-21",
+    "factoryPublishedOn": "2026-12-16"
   }
 ];
