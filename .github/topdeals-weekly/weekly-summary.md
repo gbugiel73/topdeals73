@@ -1,8 +1,8 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-15.
+Rolling seven days ending 2026-12-16.
 
-New products confirmed live: 10.
+New products confirmed live: 12.
 - OXO Good Grips Kitchen & Herb Scissors (td-oxo-kitchen-herb-scissors)
 - Vileda PetPro Electrostatic Handheld Brush (td-vileda-petpro-brush)
 - STANLEY 5 m Tape Measure, 1-30-696 (td-stanley-5m-tape-measure)
@@ -13,6 +13,8 @@ New products confirmed live: 10.
 - OXO Good Grips Stainless Steel Squeegee (td-oxo-stainless-squeegee)
 - OXO Good Grips Twisting Jar Opener with Basepad (td-oxo-jar-opener)
 - Spontex Scrub & Wipe Microfibre Cleaning Pad (td-spontex-scrub-wipe-pad)
+- Joseph Joseph CupboardStore Under-Sink Caddy (td-joseph-joseph-under-sink-caddy)
+- OXO Good Grips Compact Dustpan & Brush Set (td-oxo-compact-dustpan-brush)
 
 Traffic, affiliate clicks, sales and commission: unavailable until reporting is connected.
 Best-performing products: unavailable without per-product metrics.
