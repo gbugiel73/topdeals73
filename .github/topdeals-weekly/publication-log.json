@@ -625,5 +625,139 @@
       "commission": null
     },
     "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
+  },
+  {
+    "runId": "50033006524",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/50033006524",
+    "date": "2026-12-17",
+    "mode": "scheduled",
+    "selected": [
+      {
+        "id": "td-joseph-joseph-cupboardstore-spice-rack",
+        "asin": "B07R4P8JT6",
+        "name": "Joseph Joseph CupboardStore Under-Shelf Spice Rack",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        }
+      },
+      {
+        "id": "td-scrub-daddy-damp-duster",
+        "asin": "B0B2SD9ZXW",
+        "name": "Scrub Daddy Damp Duster",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        }
+      }
+    ],
+    "considered": [
+      {
+        "id": "td-joseph-joseph-cupboardstore-spice-rack",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        },
+        "reason": "selected",
+        "linkCheck": {
+          "reachable": true,
+          "invalid": false,
+          "status": 200
+        },
+        "evidenceObservedAt": "2026-12-15"
+      },
+      {
+        "id": "td-scrub-daddy-damp-duster",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        },
+        "reason": "selected",
+        "linkCheck": {
+          "reachable": true,
+          "invalid": false,
+          "status": 200
+        },
+        "evidenceObservedAt": "2026-12-15"
+      }
+    ],
+    "publishedProducts": [
+      {
+        "id": "td-joseph-joseph-cupboardstore-spice-rack",
+        "asin": "B07R4P8JT6",
+        "name": "Joseph Joseph CupboardStore Under-Shelf Spice Rack",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        }
+      },
+      {
+        "id": "td-scrub-daddy-damp-duster",
+        "asin": "B0B2SD9ZXW",
+        "name": "Scrub Daddy Damp Duster",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        }
+      }
+    ],
+    "catalogueCount": 18,
+    "stepOutcomes": {
+      "select": "success",
+      "build": "success",
+      "deployment": "success",
+      "live": "success"
+    },
+    "errors": [],
+    "metrics": {
+      "traffic": null,
+      "affiliateClicks": null,
+      "sales": null,
+      "commission": null
+    },
+    "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
   }
 ]
