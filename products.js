@@ -159,5 +159,25 @@ window.HHP_PRODUCTS = [
     "check": "Its compact size is better suited to small clean-ups than large floor areas; empty and clean it after use.",
     "url": "https://www.amazon.co.uk/dp/B00940DUEK?tag=handyhomefb-21",
     "factoryPublishedOn": "2026-12-16"
+  },
+  {
+    "id": "td-joseph-joseph-cupboardstore-spice-rack",
+    "name": "Joseph Joseph CupboardStore Under-Shelf Spice Rack",
+    "category": "organising",
+    "label": "Make cupboard space work harder",
+    "description": "For kitchens where small spice jars get lost at the back of a cupboard. The listing describes an under-shelf spice rack for in-cupboard storage.",
+    "check": "Check the shelf thickness, clearance and jar sizes against the current product details before ordering.",
+    "url": "https://www.amazon.co.uk/dp/B07R4P8JT6?tag=handyhomefb-21",
+    "factoryPublishedOn": "2026-12-17"
+  },
+  {
+    "id": "td-scrub-daddy-damp-duster",
+    "name": "Scrub Daddy Damp Duster",
+    "category": "cleaning",
+    "label": "Dusting helper",
+    "description": "For dusting suitable blinds, skirting boards and radiator surfaces with a damp sponge tool. The listing describes a ridged wet-dust sponge for these household cleaning jobs.",
+    "check": "Dampen and rinse it as directed; avoid electronics and check delicate-surface care instructions first.",
+    "url": "https://www.amazon.co.uk/dp/B0B2SD9ZXW?tag=handyhomefb-21",
+    "factoryPublishedOn": "2026-12-17"
   }
 ];
