@@ -834,5 +834,139 @@
       "commission": null
     },
     "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
+  },
+  {
+    "runId": "50277531040",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/50277531040",
+    "date": "2026-12-18",
+    "mode": "scheduled",
+    "selected": [
+      {
+        "id": "td-oxo-deep-clean-brush-set",
+        "asin": "B003M8GMS6",
+        "name": "OXO Good Grips Deep Clean Brush Set, Orange",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        }
+      },
+      {
+        "id": "td-oxo-pop-square-short-1l",
+        "asin": "B077VLKNW6",
+        "name": "OXO Good Grips POP Container, Small Square Short 1 L",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        }
+      }
+    ],
+    "considered": [
+      {
+        "id": "td-oxo-deep-clean-brush-set",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        },
+        "reason": "selected",
+        "linkCheck": {
+          "reachable": false,
+          "invalid": false,
+          "status": 503
+        },
+        "evidenceObservedAt": "2026-12-15"
+      },
+      {
+        "id": "td-oxo-pop-square-short-1l",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        },
+        "reason": "selected",
+        "linkCheck": {
+          "reachable": false,
+          "invalid": false,
+          "status": 503
+        },
+        "evidenceObservedAt": "2026-12-15"
+      }
+    ],
+    "publishedProducts": [
+      {
+        "id": "td-oxo-deep-clean-brush-set",
+        "asin": "B003M8GMS6",
+        "name": "OXO Good Grips Deep Clean Brush Set, Orange",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        }
+      },
+      {
+        "id": "td-oxo-pop-square-short-1l",
+        "asin": "B077VLKNW6",
+        "name": "OXO Good Grips POP Container, Small Square Short 1 L",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        }
+      }
+    ],
+    "catalogueCount": 30,
+    "stepOutcomes": {
+      "select": "success",
+      "build": "success",
+      "deployment": "success",
+      "live": "success"
+    },
+    "errors": [],
+    "metrics": {
+      "traffic": null,
+      "affiliateClicks": null,
+      "sales": null,
+      "commission": null
+    },
+    "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
   }
 ]
