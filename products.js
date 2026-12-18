@@ -1,6 +1,179 @@
 /* Top Deals catalogue. */
 window.HHP_PRODUCTS = [
   {
+    "id": "td-v5-roll",
+    "scene": "roll",
+    "name": "Tomorotec Roll-Up Dish Drying Rack",
+    "category": "kitchen",
+    "label": "A smaller draining area",
+    "description": "Lay the rack across part of the sink to drain a couple of mugs, then roll it away when you need the bowl.",
+    "check": "The grey version measures 45 × 40 cm. Check for a secure ledge on both sides of your sink.",
+    "alt": "Steel rods bridging a sink with two glasses draining on top",
+    "topic": "small",
+    "url": "https://www.amazon.co.uk/dp/B0DJ6YN15T?tag=handyhomefb-21",
+    "tags": [
+      "kitchen",
+      "small",
+      "gadgets"
+    ]
+  },
+  {
+    "id": "td-v5-rack",
+    "scene": "rack",
+    "name": "SONGMICS GLORA Two-Tier Under-Sink Organiser",
+    "category": "organising",
+    "label": "Under the sink",
+    "description": "Use the clear space to one side of the waste pipe for two layers of cloths, sponges and spare brushes.",
+    "check": "Allow for 38 × 20.7 × 35 cm and room to lift things off the top tier. Keep valves accessible.",
+    "alt": "Black two-tier shelf tucked beside a waste pipe",
+    "topic": "sink",
+    "url": "https://www.amazon.co.uk/dp/B0H6KNK9S4?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "kitchen",
+      "sink"
+    ]
+  },
+  {
+    "id": "td-v5-copco",
+    "scene": "copco",
+    "name": "Copco Basics Three-Tier Spice Rack",
+    "category": "organising",
+    "label": "Spices in view",
+    "description": "Raise the back rows so you can spot the cumin without taking every jar off the shelf.",
+    "check": "The footprint is 26 × 23 cm. Check the height above the top step with your tallest jar in place.",
+    "alt": "Small spice jars on a stepped shelf inside a cupboard",
+    "topic": "spices",
+    "url": "https://www.amazon.co.uk/dp/B07DR34Q8C?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "kitchen",
+      "small",
+      "spices"
+    ]
+  },
+  {
+    "id": "td-v5-trays",
+    "scene": "trays",
+    "name": "Joseph Joseph DrawerStore Expanding Cookware Organiser",
+    "category": "organising",
+    "label": "Bakeware storage",
+    "description": "Stand baking trays, tins and loose lids on edge so the one you need can slide straight out.",
+    "check": "Check the inside width and the height of your largest tray on its side. Allow space to lift it free.",
+    "alt": "Baking tins stored on edge between upright dividers",
+    "topic": "small",
+    "url": "https://www.amazon.co.uk/dp/B08QGZTXNR?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "kitchen",
+      "small"
+    ]
+  },
+  {
+    "id": "td-v5-lifewit",
+    "scene": "lifewit",
+    "name": "Lifewit Spice Drawer Organiser",
+    "category": "organising",
+    "label": "A drawer for spices",
+    "description": "Arrange jars at an angle in a shallow drawer so you can read the labels from above.",
+    "check": "Check the height of a jar on the incline and how far the drawer opens. This selection is the six-piece set.",
+    "alt": "Spices lying in rows in a clear drawer insert",
+    "topic": "spices",
+    "url": "https://www.amazon.co.uk/dp/B0B3X3TLVM?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "kitchen",
+      "small",
+      "spices"
+    ]
+  },
+  {
+    "id": "td-v5-baskets",
+    "scene": "baskets",
+    "name": "Josmimic Cupboard Door Storage Baskets",
+    "category": "organising",
+    "label": "Inside the door",
+    "description": "Give lightweight sponges and dry cloths a home on the inside of a suitable cupboard door.",
+    "check": "Check the finish, load limit and space behind the closed door. Adhesive can mark surfaces.",
+    "alt": "Two white baskets mounted inside a cupboard door",
+    "topic": "sink",
+    "url": "https://www.amazon.co.uk/dp/B0H111ZJ57?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "kitchen",
+      "sink"
+    ]
+  },
+  {
+    "id": "td-v5-wrap",
+    "scene": "wrap",
+    "name": "Joseph Joseph CupboardStore Film, Foil & Bag Organiser",
+    "category": "organising",
+    "label": "Under the shelf",
+    "description": "Move bulky rolls of foil and baking parchment out of the cutlery drawer and into the gap below a shelf.",
+    "check": "Measure your longest box, the shelf thickness and the gap above the items on the shelf below.",
+    "alt": "Kitchen rolls of foil and parchment tucked beneath a shelf",
+    "topic": "small",
+    "url": "https://www.amazon.co.uk/dp/B08QH3QBCR?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "kitchen",
+      "small"
+    ]
+  },
+  {
+    "id": "td-v5-turn",
+    "scene": "turn",
+    "name": "Joseph Joseph CupboardStore Rotating Organiser",
+    "category": "organising",
+    "label": "Deep cupboards",
+    "description": "Turn a row of small jars towards you instead of reaching past taller bottles in a deep cupboard.",
+    "check": "Measure a circle inside the cupboard. Check the turn clears the hinges and the door will still shut.",
+    "alt": "A round tray of small jars on a cupboard shelf",
+    "topic": "spices",
+    "url": "https://www.amazon.co.uk/dp/B08QH4Z8ZM?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "kitchen",
+      "small",
+      "spices"
+    ]
+  },
+  {
+    "id": "td-v5-tidy",
+    "scene": "tidy",
+    "name": "Joseph Joseph SinkStore Tiered Sink Tidy",
+    "category": "cleaning",
+    "label": "Washing-up corner",
+    "description": "Stand a brush and sponge by the sink so damp tools can dry outside the closed cupboard.",
+    "check": "Measure the strip of worktop beside your taps. Leave enough space to lift the caddy for cleaning.",
+    "alt": "Washing-up brush and sponge in a small sink-side stand",
+    "topic": "sink",
+    "url": "https://www.amazon.co.uk/dp/B0CQTGJ3J8?tag=handyhomefb-21",
+    "tags": [
+      "cleaning",
+      "kitchen",
+      "small"
+    ]
+  },
+  {
+    "id": "td-v5-packet",
+    "scene": "packet",
+    "name": "Joseph Joseph CupboardStore Food Packet Organiser",
+    "category": "organising",
+    "label": "Pantry staples",
+    "description": "File sachets upright and group them by meal so a half-used packet no longer disappears behind the tins.",
+    "check": "Check your widest packet and the shelf clearance. Leave room to flick through the tops.",
+    "alt": "Paper sachets filed upright in a narrow divided tray",
+    "topic": "small",
+    "url": "https://www.amazon.co.uk/dp/B0H467FNKK?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "kitchen",
+      "small"
+    ]
+  },
+  {
     "id": "drawerstore-compact",
     "name": "Joseph Joseph DrawerStore Bamboo Compact Cutlery Organiser",
     "category": "organising",
@@ -8,7 +181,14 @@ window.HHP_PRODUCTS = [
     "description": "A space-saving cutlery organiser made from natural bamboo, with stacked compartments for forks, spoons and other cutlery.",
     "check": "Measure first: the organiser is 39.8 × 12.2 × 6 cm and needs at least 8 cm of drawer height. Wipe clean and dry by hand; do not soak.",
     "url": "https://www.amazon.co.uk/dp/B08QH3SGTC?tag=handyhomefb-21",
-    "art": "organiser"
+    "art": "organiser",
+    "scene": "drawer",
+    "alt": "Bamboo compartments separating cutlery in a wooden drawer",
+    "tags": [
+      "organising",
+      "kitchen",
+      "small"
+    ]
   },
   {
     "id": "command-medium-strips",
@@ -18,7 +198,12 @@ window.HHP_PRODUCTS = [
     "description": "An option for planning a gallery wall without reaching for a drill, where the frame and wall are suitable.",
     "check": "Check surface, frame weight, pack limits and fitting/removal instructions first.",
     "url": "https://www.amazon.co.uk/dp/B00LW1APOC?tag=handyhomefb-21",
-    "art": "frame"
+    "art": "frame",
+    "scene": "strips",
+    "alt": "Framed botanical prints on a hallway wall",
+    "tags": [
+      "walls"
+    ]
   },
   {
     "id": "tesamoll-e-profile",
@@ -28,7 +213,12 @@ window.HHP_PRODUCTS = [
     "description": "A self-adhesive rubber seal for suitable window and door gaps, in a brown 6 m roll.",
     "check": "Find and measure the gap, check the profile and surface, and keep ventilation clear.",
     "url": "https://www.amazon.co.uk/dp/B000NDKV8U?tag=handyhomefb-21",
-    "art": "window"
+    "art": "window",
+    "scene": "seal",
+    "alt": "A coil of brown draught strip on a windowsill",
+    "tags": [
+      "draughts"
+    ]
   },
   {
     "id": "karcher-wv1",
@@ -38,7 +228,13 @@ window.HHP_PRODUCTS = [
     "description": "A cordless vacuum for collecting surface water from suitable smooth surfaces, including window glass.",
     "check": "Check the exact model and included accessories. This does not fix the cause of damp or condensation.",
     "url": "https://www.amazon.co.uk/dp/B0CH3JRYX1?tag=handyhomefb-21",
-    "art": "squeegee"
+    "art": "squeegee",
+    "scene": "vac",
+    "alt": "Window vacuum beside misted glass",
+    "tags": [
+      "cleaning",
+      "gadgets"
+    ]
   },
   {
     "id": "td-oxo-kitchen-herb-scissors",
@@ -48,7 +244,13 @@ window.HHP_PRODUCTS = [
     "description": "For cooks who want one pair of shears for everyday prep and herbs. The listing describes micro-serrated stainless-steel blades, a built-in herb stripper and blades that separate for cleaning.",
     "check": "Keep the sharp blades away from fingers and check the care instructions before washing.",
     "url": "https://www.amazon.co.uk/dp/B000KILLXM?tag=handyhomefb-21",
-    "art": "scissors"
+    "art": "scissors",
+    "scene": "herbs",
+    "alt": "Kitchen scissors and freshly cut herbs",
+    "tags": [
+      "kitchen",
+      "gadgets"
+    ]
   },
   {
     "id": "td-vileda-petpro-brush",
@@ -58,7 +260,12 @@ window.HHP_PRODUCTS = [
     "description": "For homes with pets looking for a reusable way to lift loose hair from suitable soft furnishings, stairs and carpets. The listing describes washable silicone bristles and electrostatic action for pet-hair removal.",
     "check": "Check the fabric care label and test a hidden area first. This is a household brush, not a grooming brush for pets.",
     "url": "https://www.amazon.co.uk/dp/B0CQ5CDGNC?tag=handyhomefb-21",
-    "art": "pet-brush"
+    "art": "pet-brush",
+    "scene": "pet",
+    "alt": "A rubber brush on a sofa with a cat in the background",
+    "tags": [
+      "cleaning"
+    ]
   },
   {
     "id": "td-stanley-5m-tape-measure",
@@ -68,7 +275,12 @@ window.HHP_PRODUCTS = [
     "description": "For DIYers measuring shelves, storage spaces and clearances before buying or fitting. The listed 5 m tape has a 19 mm blade, slide lock and Tru-Zero hook; its listing states Class II accuracy.",
     "check": "Check whether the blade length and accuracy class suit the job, and retract the blade under control.",
     "url": "https://www.amazon.co.uk/dp/B000Y8W54C?tag=handyhomefb-21",
-    "art": "tape-measure"
+    "art": "tape-measure",
+    "scene": "measure",
+    "alt": "Tape measure laid across a drawer",
+    "tags": [
+      "tools"
+    ]
   },
   {
     "id": "td-scrub-daddy-dish-wand",
@@ -78,7 +290,14 @@ window.HHP_PRODUCTS = [
     "description": "For people who prefer a handled tool for washing dishes and pans. The listing describes a soap-dispensing handle and a detachable sponge head with a scraper.",
     "check": "Check which replacement heads fit and follow the cookware maker's care guidance; test delicate finishes first.",
     "url": "https://www.amazon.co.uk/dp/B09WW4J6NM?tag=handyhomefb-21",
-    "art": "dish-wand"
+    "art": "dish-wand",
+    "scene": "wand",
+    "alt": "A handled washing-up sponge over a plate",
+    "tags": [
+      "cleaning",
+      "kitchen",
+      "gadgets"
+    ]
   },
   {
     "id": "td-joseph-joseph-lid-holders",
@@ -88,7 +307,14 @@ window.HHP_PRODUCTS = [
     "description": "For kitchens where loose pan lids take up drawer or cupboard space. This three-holder set is listed for lids between 16 and 24 cm and includes adhesive mounting strips.",
     "check": "Measure the available clearance and check the mounting surface instructions; adhesive removal may affect some finishes.",
     "url": "https://www.amazon.co.uk/dp/B0C61Y7RPB?tag=handyhomefb-21",
-    "art": "lid-holders"
+    "art": "lid-holders",
+    "scene": "lids",
+    "alt": "Pan lids stored inside a cupboard door",
+    "tags": [
+      "organising",
+      "kitchen",
+      "small"
+    ]
   },
   {
     "id": "td-oxo-tin-opener",
@@ -98,7 +324,13 @@ window.HHP_PRODUCTS = [
     "description": "For cooks who prefer a broad, cushioned grip when opening cans. The listing describes cushioned handles and a turning mechanism for opening tins.",
     "check": "Check that the opener suits your usual can style and follow safe-use and cleaning instructions.",
     "url": "https://www.amazon.co.uk/dp/B00004OCJW?tag=handyhomefb-21",
-    "art": "tin-opener"
+    "art": "tin-opener",
+    "scene": "tin",
+    "alt": "A manual tin opener beside a tin of tomatoes",
+    "tags": [
+      "kitchen",
+      "gadgets"
+    ]
   },
   {
     "id": "td-vonhaus-92-piece-tool-set",
@@ -108,7 +340,12 @@ window.HHP_PRODUCTS = [
     "description": "For a household that needs a broad selection of basic hand tools in one carry bag. The listing names a hammer, wrench, sockets, screwdriver and other tools in a 92-piece kit.",
     "check": "Review the included tool sizes before starting a job; a general household set is not a substitute for specialist or heavy-duty trade tools.",
     "url": "https://www.amazon.co.uk/dp/B01N7HENMW?tag=handyhomefb-21",
-    "art": "tool-kit"
+    "art": "tool-kit",
+    "scene": "kit",
+    "alt": "Open tool bag and household tools on a workbench",
+    "tags": [
+      "tools"
+    ]
   },
   {
     "id": "td-oxo-stainless-squeegee",
@@ -118,7 +355,12 @@ window.HHP_PRODUCTS = [
     "description": "For people who want to clear water from suitable smooth surfaces after cleaning. The listing describes a flexible blade, slim storage profile and a non-slip grip.",
     "check": "Check the surface and storage method; use care on delicate, damaged or coated materials.",
     "url": "https://www.amazon.co.uk/dp/B000NZKHKU?tag=handyhomefb-21",
-    "art": "squeegee"
+    "art": "squeegee",
+    "scene": "glass",
+    "alt": "A hand squeegee beside a wet shower screen",
+    "tags": [
+      "cleaning"
+    ]
   },
   {
     "id": "td-oxo-jar-opener",
@@ -128,7 +370,13 @@ window.HHP_PRODUCTS = [
     "description": "For people who find smooth jar lids awkward to grip and turn. The listing describes an adjustable jaw, gripping teeth, a large handle and a non-slip base pad.",
     "check": "Check the lid size and shape; some tightly sealed or unusually shaped jars may still need another method.",
     "url": "https://www.amazon.co.uk/dp/B09ZC55TP2?tag=handyhomefb-21",
-    "art": "jar-opener"
+    "art": "jar-opener",
+    "scene": "jar",
+    "alt": "Jar opener and jam jar on a kitchen table",
+    "tags": [
+      "kitchen",
+      "gadgets"
+    ]
   },
   {
     "id": "td-spontex-scrub-wipe-pad",
@@ -138,7 +386,12 @@ window.HHP_PRODUCTS = [
     "description": "For everyday wipe-downs where a compact cleaning pad is more convenient than a large cloth. The Amazon listing identifies this as a microfibre Scrub & Wipe cleaning pad.",
     "check": "Check the surface-care instructions and the pack's washing guidance before use.",
     "url": "https://www.amazon.co.uk/dp/B08CBKDVZM?tag=handyhomefb-21",
-    "art": "cleaning-pad"
+    "art": "cleaning-pad",
+    "scene": "wipe",
+    "alt": "Textured microfibre pad on a worktop",
+    "tags": [
+      "cleaning"
+    ]
   },
   {
     "id": "td-joseph-joseph-under-sink-caddy",
@@ -148,7 +401,14 @@ window.HHP_PRODUCTS = [
     "description": "For cupboards where cleaning products and small bottles are difficult to reach. The listing describes a wheeled caddy intended for under-sink kitchen storage.",
     "check": "Measure cupboard height and depth, including pipes, hinges and the wheel path, before choosing it.",
     "url": "https://www.amazon.co.uk/dp/B08QH23M2P?tag=handyhomefb-21",
-    "factoryPublishedOn": "2026-12-16"
+    "factoryPublishedOn": "2026-12-16",
+    "scene": "trolley",
+    "alt": "A low caddy in an open under-sink cupboard",
+    "tags": [
+      "organising",
+      "kitchen",
+      "sink"
+    ]
   },
   {
     "id": "td-oxo-compact-dustpan-brush",
@@ -158,7 +418,12 @@ window.HHP_PRODUCTS = [
     "description": "For small dry spills around a kitchen, utility room or workbench. The listing describes firm bristles, a comfortable non-slip handle and a compact design for storage.",
     "check": "Its compact size is better suited to small clean-ups than large floor areas; empty and clean it after use.",
     "url": "https://www.amazon.co.uk/dp/B00940DUEK?tag=handyhomefb-21",
-    "factoryPublishedOn": "2026-12-16"
+    "factoryPublishedOn": "2026-12-16",
+    "scene": "sweep",
+    "alt": "Small brush and dustpan with crumbs",
+    "tags": [
+      "cleaning"
+    ]
   },
   {
     "id": "td-joseph-joseph-cupboardstore-spice-rack",
@@ -168,7 +433,15 @@ window.HHP_PRODUCTS = [
     "description": "For kitchens where small spice jars get lost at the back of a cupboard. The listing describes an under-shelf spice rack for in-cupboard storage.",
     "check": "Check the shelf thickness, clearance and jar sizes against the current product details before ordering.",
     "url": "https://www.amazon.co.uk/dp/B07R4P8JT6?tag=handyhomefb-21",
-    "factoryPublishedOn": "2026-12-17"
+    "factoryPublishedOn": "2026-12-17",
+    "scene": "undershelf",
+    "alt": "A spice tray slung under a shelf",
+    "tags": [
+      "organising",
+      "kitchen",
+      "small",
+      "spices"
+    ]
   },
   {
     "id": "td-scrub-daddy-damp-duster",
@@ -178,6 +451,11 @@ window.HHP_PRODUCTS = [
     "description": "For dusting suitable blinds, skirting boards and radiator surfaces with a damp sponge tool. The listing describes a ridged wet-dust sponge for these household cleaning jobs.",
     "check": "Dampen and rinse it as directed; avoid electronics and check delicate-surface care instructions first.",
     "url": "https://www.amazon.co.uk/dp/B0B2SD9ZXW?tag=handyhomefb-21",
-    "factoryPublishedOn": "2026-12-17"
+    "factoryPublishedOn": "2026-12-17",
+    "scene": "dust",
+    "alt": "A ridged pink sponge beside window blinds",
+    "tags": [
+      "cleaning"
+    ]
   }
 ];

@@ -1,72 +1,92 @@
 (() => {
-  "use strict";
-  const products = Array.isArray(window.HHP_PRODUCTS) ? window.HHP_PRODUCTS : [];
-  const artByCategory = {
-    organising: "step-04-organised-drawer.jpg",
-    walls: "step-03-compare-organisers.jpg",
-    draughts: "hero-kitchen-960.jpg",
-    cleaning: "step-01-sort-kitchen.jpg",
-    kitchen: "step-03-compare-organisers.jpg",
-    tools: "step-02-measure-drawer.jpg"
-  };
-  const rootPrefix = document.body.classList.contains("guide-page") ? "../../" : "";
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  const card = product => {
-    const article = document.createElement("article");
-    article.className = "product-card";
-    article.id = "product-" + product.id;
-    article.dataset.category = product.category;
-    const imagePath = rootPrefix + "assets/photos/" + (artByCategory[product.category] || "hero-kitchen-960.jpg");
-    article.innerHTML =
-      '<div class="product-art"><img loading="lazy" src="' + esc(imagePath) + '" alt="' + esc("AI-generated editorial illustration; not a photograph of " + product.name) + '"><span class="image-tag">Illustrative scene · not the product</span></div>' +
-      '<div class="product-copy"><span class="product-label">' + esc(product.label || product.category) + '</span>' +
-      '<h3>' + esc(product.name) + '</h3><p>' + esc(product.description) + '</p>' +
-      '<p class="before-buy"><strong>Before you buy:</strong> ' + esc(product.check || "Check the exact model and current listing.") + '</p>' +
-      '<a class="amazon-button" href="' + esc(product.url) + '" target="_blank" rel="sponsored nofollow noopener">View on Amazon UK <span aria-hidden="true">→</span></a></div>';
-    return article;
-  };
-  document.querySelectorAll("#featured-products, #guide-products").forEach(container => {
-    const only = (container.dataset.productIds || "").split(",").map(v => v.trim()).filter(Boolean);
-    const list = only.length ? products.filter(p => only.includes(p.id)) : products;
-    container.replaceChildren(...list.map(card));
-  });
-  const scrollToProductHash = () => {
-    if (!location.hash.startsWith("#product-")) return;
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target) target.scrollIntoView({ block: "start" });
-  };
-  if (location.hash.startsWith("#product-")) {
-    if (document.readyState === "complete") requestAnimationFrame(scrollToProductHash);
-    else window.addEventListener("load", () => requestAnimationFrame(scrollToProductHash), { once: true });
+  'use strict';
+  const products = window.HHP_PRODUCTS || [];
+  const prefix = document.body.classList.contains('guide-page') ? '../../' : '';
+  const esc = v => String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  function card(p) {
+    const item = document.createElement('article');
+    item.className = 'product-card';
+    item.id = 'product-'+p.id;
+    item.dataset.category = p.category;
+    const photo = p.scene ? p.scene+'.webp' : 'hero-kitchen-640.jpg';
+    item.innerHTML = `<div class="product-art"><img src="${prefix}assets/photos/${esc(photo)}" width="720" height="480" loading="lazy" decoding="async" alt="${esc(p.alt || 'Kitchen scene')}"><span class="image-tag">AI illustration</span></div>
+      <div class="product-copy"><span class="product-label">${esc(p.label)}</span>
+      <h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
+      <p class="before-buy"><strong>Check before buying</strong> ${esc(p.check)}</p>
+      <a class="amazon-button" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener" aria-label="View ${esc(p.name)} on Amazon UK, affiliate link, opens in a new tab">Amazon UK · Ad <span aria-hidden="true">↗</span></a></div>`;
+    return item;
   }
-  document.querySelectorAll("a[href^=\"#finds-filter-\"]").forEach(link => link.addEventListener("click", () => { const button = document.getElementById(link.hash.slice(1)); if (button) button.click(); }));
-  const filters = document.querySelector(".filters");
-  if (filters) {
-    filters.addEventListener("click", event => {
-      const button = event.target.closest("button[data-filter]");
-      if (!button) return;
-      const value = button.dataset.filter;
-      filters.querySelectorAll("button[data-filter]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-      document.querySelectorAll("#featured-products .product-card").forEach(item => {
-        item.hidden = value !== "all" && item.dataset.category !== value;
+  const guide = document.querySelector('#guide-products');
+  if (guide) guide.replaceChildren(...guide.dataset.productIds.split(',').map(id=>products.find(p=>p.id===id)).filter(Boolean).map(card));
+  const grid = document.querySelector('#featured-products');
+  if (grid) {
+    const items = products.map(card);
+    grid.replaceChildren(...items);
+    const buttons = [...document.querySelectorAll('.filter-chip')];
+    const find = document.querySelector('#find');
+    const clear = document.querySelector('#clear');
+    const normal = s=>s.toLowerCase().replace(/[-–]/g,' ').trim();
+    const words = products.map(p=>normal([p.name,p.label,p.description,...(p.tags||[])].join(' ')));
+    let active='all';
+    function filter(key) {
+      active=key;
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===key)));
+      const terms=normal(find.value).split(/\s+/);
+      let n=0;
+      items.forEach((item,i)=>{
+        const p=products[i];
+        item.hidden = !(key==='all'||(p.tags||[p.category]).includes(key)) || !terms.every(t=>words[i].includes(t));
+        if(!item.hidden) n++;
       });
+      document.querySelector('#count').textContent=n ? n+' of '+items.length+' finds' : 'No matches. Try a different word or clear the filters.';
+      clear.hidden = active==='all' && !find.value;
+    }
+    function sync() {
+      const target=document.getElementById(location.hash.slice(1));
+      const button=buttons.find(b=>b===target);
+      if(button || target?.classList.contains('product-card') || location.hash==='#picks' || !location.hash) {
+        find.value=''; filter(button?.dataset.filter||'all');
+        if(button) {
+          const reveal=()=>document.querySelector('.affiliate-note').scrollIntoView({block:'start',behavior:'instant'});
+          if(document.readyState==='complete')requestAnimationFrame(reveal);
+          else window.addEventListener('load',()=>requestAnimationFrame(reveal),{once:true});
+        }
+        if(target?.classList.contains('product-card'))target.scrollIntoView({block:'start'});
+      }
+    }
+    function setFilter(button){
+      filter(button.dataset.filter);
+      if(location.protocol!=='file:')history.replaceState(null,'','#'+button.id);
+    }
+    buttons.forEach(b=>b.addEventListener('click',()=>setFilter(b)));
+    find.addEventListener('input',()=>filter(active));
+    clear.addEventListener('click',()=>{find.value='';setFilter(buttons[0]);find.focus()});
+    window.addEventListener('hashchange',sync);
+    document.querySelectorAll('a[href^="#finds-filter-"],a[href="#picks"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)sync()}));
+    filter('all');sync();
+  }
+  const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#main-nav');
+  function menu(show){
+    toggle.setAttribute('aria-expanded',String(show));
+    toggle.setAttribute('aria-label',show?'Close menu':'Open menu');
+    nav.classList.toggle('open',show);
+  }
+  toggle.addEventListener('click',()=>menu(!nav.classList.contains('open')));
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.site-header'))menu(false)});
+  const form=document.querySelector('#fit');
+  if(form){
+    const output=form.querySelector('output');
+    form.querySelector('button').disabled=false;
+    form.addEventListener('input',()=>output.textContent='');
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const a=Array.from(form.querySelectorAll('input'),el=>Math.round(el.valueAsNumber*10));
+      const delta=a.slice(0,3).map((n,i)=>n-a[i+3]);
+      const bad=['width','depth','height'].filter((_,i)=>delta[i]<=0);
+      output.textContent=bad.length ? 'No clearance for '+bad.join(', ')+'. Try a smaller organiser.' :
+        'Space left in cm — width '+delta[0]/10+', depth '+delta[1]/10+', height '+delta[2]/10+'. Try the cardboard test before buying.';
     });
   }
-  const toggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector("#main-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      nav.classList.toggle("open", open);
-    });
-    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open menu");
-    }));
-  }
-  const year = document.querySelector("#year");
-  if (year) year.textContent = String(new Date().getFullYear());
 })();
