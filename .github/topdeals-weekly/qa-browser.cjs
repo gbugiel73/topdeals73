@@ -60,11 +60,11 @@ async function main() {
     assert.ok(state.cards >= 14, 'Missing catalogue cards'); assert.equal(state.brokenImages.length, 0, 'Broken images'); assert.ok(state.scrollWidth <= state.width, 'Horizontal overflow');
     const shot = await send('Page.captureScreenshot', { format:'png', captureBeyondViewport:false });
     fs.writeFileSync(path.join(output, viewport.name + '.png'), Buffer.from(shot.data, 'base64'));
-    const interactions = await evaluate(`(() => {const filter=document.querySelector('.filters button[data-filter]:not([data-filter="all"])'); if (!filter) return false; filter.click(); const visible=Array.from(document.querySelectorAll('#featured-products .product-card')).filter(e=>!e.hidden); const ok=visible.length>0 && visible.every(e=>e.dataset.category===filter.dataset.filter); document.querySelector('.filters button[data-filter="all"]').click(); const toggle=document.querySelector('.menu-toggle'); if (${viewport.mobile} && toggle) {toggle.click(); if(toggle.getAttribute('aria-expanded')!=='true') return false; toggle.click();} return ok;})()`);
+    const interactions = await evaluate(`(() => {const filter=document.querySelector('.filters button[data-filter]:not([data-filter="all"])'); if (!filter) return false; filter.click(); const visible=Array.from(document.querySelectorAll('#featured-products .product-card')).filter(e=>!e.hidden); const ok=visible.length>0 && visible.every(e=>e.dataset.tags.split(' ').includes(filter.dataset.filter)) && visible.length===window.HHP_PRODUCTS.filter(p=>(p.tags||[p.category]).includes(filter.dataset.filter)).length; document.querySelector('.filters button[data-filter="all"]').click(); const toggle=document.querySelector('.menu-toggle'); if (${viewport.mobile} && toggle) {toggle.click(); if(toggle.getAttribute('aria-expanded')!=='true') return false; toggle.click();} return ok;})()`);
     assert.equal(interactions, true, 'Filter or menu failed');
     results.push({viewport:viewport.name,...state,interactions});
   }
-  for (const route of ['privacy.html','guides/kitchen-organisation/index.html']) {
+  for (const route of ['privacy.html','guides/kitchen-organisation/index.html','guides/small-kitchen-organisation/index.html','guides/spice-storage-ideas/index.html','guides/under-sink-storage/index.html']) {
     await send('Page.navigate', {url:base+route});
     for(let n=0;n<100;n++){if(await evaluate(`document.readyState==='complete' && location.pathname.endsWith(${JSON.stringify(route)})`)) break; await delay(100);}
     const state=await evaluate(`({title:document.title, brokenImages:Array.from(document.images).filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)})`);

@@ -8,6 +8,7 @@
     item.className = 'product-card';
     item.id = 'product-'+p.id;
     item.dataset.category = p.category;
+    item.dataset.tags = (p.tags || [p.category]).join(' ');
     const photo = p.scene ? p.scene+'.webp' : 'hero-kitchen-640.jpg';
     item.innerHTML = `<div class="product-art"><img src="${prefix}assets/photos/${esc(photo)}" width="720" height="480" loading="lazy" decoding="async" alt="${esc(p.alt || 'Kitchen scene')}"><span class="image-tag">AI illustration</span></div>
       <div class="product-copy"><span class="product-label">${esc(p.label)}</span>
