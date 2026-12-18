@@ -1,10 +1,8 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-17.
+Rolling seven days ending 2026-12-18.
 
-New products confirmed live: 14.
-- OXO Good Grips Kitchen & Herb Scissors (td-oxo-kitchen-herb-scissors)
-- Vileda PetPro Electrostatic Handheld Brush (td-vileda-petpro-brush)
+New products confirmed live: 12.
 - STANLEY 5 m Tape Measure, 1-30-696 (td-stanley-5m-tape-measure)
 - Scrub Daddy Dish Wand (td-scrub-daddy-dish-wand)
 - Joseph Joseph Duo Pot and Pan Lid Holders (td-joseph-joseph-lid-holders)
@@ -22,8 +20,6 @@ Traffic, affiliate clicks, sales and commission: unavailable until reporting is 
 Best-performing products: unavailable without per-product metrics.
 
 ## Automation errors
-- 2026-12-11: deployment: failure
-- 2026-12-11: browserInstall: failure
 - 2026-12-14: liveVerification: failure
 - 2026-12-14: liveVerification: failure
 - 2026-12-15: deployment: failure
