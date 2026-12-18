@@ -457,5 +457,25 @@ window.HHP_PRODUCTS = [
     "tags": [
       "cleaning"
     ]
+  },
+  {
+    "id": "td-oxo-deep-clean-brush-set",
+    "name": "OXO Good Grips Deep Clean Brush Set, Orange",
+    "category": "cleaning",
+    "label": "Detail cleaning",
+    "description": "For cleaning narrow grout lines and other hard-to-reach household areas. The manufacturer describes a pair of brushes for larger surfaces and tight spaces.",
+    "check": "Check surface-care instructions before using bristles on delicate finishes.",
+    "url": "https://www.amazon.co.uk/dp/B003M8GMS6?tag=handyhomefb-21",
+    "factoryPublishedOn": "2026-12-18"
+  },
+  {
+    "id": "td-oxo-pop-square-short-1l",
+    "name": "OXO Good Grips POP Container, Small Square Short 1 L",
+    "category": "kitchen",
+    "label": "Pantry storage",
+    "description": "For small pantry ingredients that need a clearly visible storage container. The manufacturer describes a square 1 L container with a push-button lid.",
+    "check": "Check the capacity and shelf clearance against the current listing before ordering.",
+    "url": "https://www.amazon.co.uk/dp/B077VLKNW6?tag=handyhomefb-21",
+    "factoryPublishedOn": "2026-12-18"
   }
 ];
