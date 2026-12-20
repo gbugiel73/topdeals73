@@ -1,10 +1,8 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-19.
+Rolling seven days ending 2026-12-20.
 
-New products confirmed live: 12.
-- Joseph Joseph Duo Pot and Pan Lid Holders (td-joseph-joseph-lid-holders)
-- OXO Good Grips Soft Handled Tin Opener (td-oxo-tin-opener)
+New products confirmed live: 10.
 - VonHaus 92-Piece Home DIY Tool Set (td-vonhaus-92-piece-tool-set)
 - OXO Good Grips Stainless Steel Squeegee (td-oxo-stainless-squeegee)
 - OXO Good Grips Twisting Jar Opener with Basepad (td-oxo-jar-opener)
