@@ -1,10 +1,8 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-20.
+Rolling seven days ending 2026-12-21.
 
-New products confirmed live: 10.
-- VonHaus 92-Piece Home DIY Tool Set (td-vonhaus-92-piece-tool-set)
-- OXO Good Grips Stainless Steel Squeegee (td-oxo-stainless-squeegee)
+New products confirmed live: 8.
 - OXO Good Grips Twisting Jar Opener with Basepad (td-oxo-jar-opener)
 - Spontex Scrub & Wipe Microfibre Cleaning Pad (td-spontex-scrub-wipe-pad)
 - Joseph Joseph CupboardStore Under-Sink Caddy (td-joseph-joseph-under-sink-caddy)
@@ -18,8 +16,6 @@ Traffic, affiliate clicks, sales and commission: unavailable until reporting is 
 Best-performing products: unavailable without per-product metrics.
 
 ## Automation errors
-- 2026-12-14: liveVerification: failure
-- 2026-12-14: liveVerification: failure
 - 2026-12-15: deployment: failure
 
 ## Recommendations
