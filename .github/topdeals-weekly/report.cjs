@@ -11,8 +11,11 @@ const record={runId,runAttempt:Number(process.env.GITHUB_RUN_ATTEMPT || 1),
     process.env.GITHUB_SERVER_URL+'/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+runId : null,
   date:plan.date,mode:plan.mode,selected:plan.selected,considered:plan.considered,
   publishedProducts:outcomes.live==='success' && plan.mode==='scheduled' ? plan.selected : [],
-  catalogueCount:plan.catalogueCount,stepOutcomes:outcomes,
+  catalogueCount:plan.catalogueCount,queueStatus:plan.queueStatus || null,stepOutcomes:outcomes,
   errors:Object.entries(outcomes).filter(([,v])=>['failure','cancelled'].includes(v)).map(([k,v])=>k+': '+v),
+  deliveryStatus: plan.mode!=='scheduled' ? 'NOT_SCHEDULED' :
+    outcomes.live!=='success' ? 'LIVE_VERIFICATION_INCOMPLETE' :
+    plan.queueStatus?.status || 'UNKNOWN_DAILY_TARGET',
   metrics:{traffic:null,affiliateClicks:null,sales:null,commission:null},
   metricsNote:'No analytics or Amazon reporting credentials connected. Null means unavailable.'};
 const index=log.findIndex(r=>r.runId===runId && r.runAttempt===record.runAttempt);
@@ -28,9 +31,16 @@ const summary=['# Top Deals weekly summary','', 'Rolling seven days ending '+pla
   ...Array.from(published.values(),p=>'- '+p.name+' ('+p.id+')'),'',
   'Traffic, affiliate clicks, sales and commission: unavailable until reporting is connected.',
   'Best-performing products: unavailable without per-product metrics.','',
+  '## Latest queue state',
+  '- Daily delivery: '+record.deliveryStatus,
+  '- Confirmed new products this run: '+record.publishedProducts.length,
+  '- Remaining distinct preverified candidates (not guaranteed stock): '+(plan.queueStatus?.preverifiedRemaining ?? 'unknown'),
+  '- Low-supply warning: '+(plan.queueStatus?.lowPool ? 'REPLENISH BEFORE NEXT RUN' : 'none'),
+  '- Missed dated entries: '+(plan.queueStatus?.missedDated?.join(', ') || 'none'),
+  '',
   '## Automation errors',...(errors.length?errors.map(e=>'- '+e):['None recorded in available runs.']),'',
   '## Recommendations',
   '- Review candidate evidence and replenish the verified pool before it expires.',
   '- Review Amazon Associates reports and site analytics when available.',''].join('\n');
 fs.writeFileSync(dir+'/weekly-summary.md',summary);
-console.log(JSON.stringify({recorded:runId,confirmedThisRun:record.publishedProducts.length,weeklyCount:published.size}));
+console.log(JSON.stringify({recorded:runId,confirmedThisRun:record.publishedProducts.length,weeklyCount:published.size,deliveryStatus:record.deliveryStatus,queueStatus:record.queueStatus}));
