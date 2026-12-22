@@ -1,10 +1,8 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-21.
+Rolling seven days ending 2026-12-22.
 
-New products confirmed live: 8.
-- OXO Good Grips Twisting Jar Opener with Basepad (td-oxo-jar-opener)
-- Spontex Scrub & Wipe Microfibre Cleaning Pad (td-spontex-scrub-wipe-pad)
+New products confirmed live: 6.
 - Joseph Joseph CupboardStore Under-Sink Caddy (td-joseph-joseph-under-sink-caddy)
 - OXO Good Grips Compact Dustpan & Brush Set (td-oxo-compact-dustpan-brush)
 - Joseph Joseph CupboardStore Under-Shelf Spice Rack (td-joseph-joseph-cupboardstore-spice-rack)
@@ -16,7 +14,7 @@ Traffic, affiliate clicks, sales and commission: unavailable until reporting is 
 Best-performing products: unavailable without per-product metrics.
 
 ## Automation errors
-- 2026-12-15: deployment: failure
+None recorded in available runs.
 
 ## Recommendations
 - Review candidate evidence and replenish the verified pool before it expires.
