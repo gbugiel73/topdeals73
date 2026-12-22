@@ -1240,5 +1240,41 @@
       "commission": null
     },
     "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
+  },
+  {
+    "runId": "51192410129",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/51192410129",
+    "date": "2026-12-22",
+    "mode": "deploy",
+    "selected": [],
+    "considered": [],
+    "publishedProducts": [],
+    "catalogueCount": 30,
+    "queueStatus": {
+      "requestedToday": 0,
+      "alreadyToday": 0,
+      "addedToday": 0,
+      "preverifiedRemaining": 0,
+      "remainingCandidates": [],
+      "lowPool": true,
+      "missedDated": [],
+      "status": "NOT_SCHEDULED"
+    },
+    "stepOutcomes": {
+      "select": "success",
+      "build": "success",
+      "deployment": "success",
+      "live": "success"
+    },
+    "errors": [],
+    "deliveryStatus": "NOT_SCHEDULED",
+    "metrics": {
+      "traffic": null,
+      "affiliateClicks": null,
+      "sales": null,
+      "commission": null
+    },
+    "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
   }
 ]

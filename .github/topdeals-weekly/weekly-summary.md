@@ -13,6 +13,13 @@ New products confirmed live: 6.
 Traffic, affiliate clicks, sales and commission: unavailable until reporting is connected.
 Best-performing products: unavailable without per-product metrics.
 
+## Latest queue state
+- Daily delivery: NOT_SCHEDULED
+- Confirmed new products this run: 0
+- Remaining distinct preverified candidates (not guaranteed stock): 0
+- Low-supply warning: REPLENISH BEFORE NEXT RUN
+- Missed dated entries: none
+
 ## Automation errors
 None recorded in available runs.
 
