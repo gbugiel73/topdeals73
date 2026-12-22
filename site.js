@@ -1,6 +1,20 @@
 (() => {
   'use strict';
-  const products = window.HHP_PRODUCTS || [];
+  const catalogue = window.HHP_PRODUCTS || [];
+  // Editorial pause, checked 22 Dec 2026. Recheck this ASIN before reinstating.
+  const paused = catalogue.filter(p => p.id === 'td-vonhaus-92-piece-tool-set' && p.url.includes('/dp/B01N7HENMW?'));
+  const products = catalogue.filter(p => !paused.includes(p));
+  const firstPicks = [
+    "td-oxo-tin-opener",
+    "karcher-wv1",
+    "td-scrub-daddy-damp-duster",
+    "td-stanley-5m-tape-measure",
+    "td-oxo-kitchen-herb-scissors"
+  ];
+  const ordered = [
+    ...firstPicks.map(id => products.find(p => p.id === id)).filter(Boolean),
+    ...products.filter(p => !firstPicks.includes(p.id))
+  ];
   const prefix = document.body.classList.contains('guide-page') ? '../../' : '';
   const esc = v => String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   function card(p) {
@@ -9,25 +23,27 @@
     item.id = 'product-'+p.id;
     item.dataset.category = p.category;
     item.dataset.tags = (p.tags || [p.category]).join(' ');
-    const photo = p.scene ? p.scene+'.webp' : 'hero-kitchen-640.jpg';
-    item.innerHTML = `<div class="product-art"><img src="${prefix}assets/photos/${esc(photo)}" width="720" height="480" loading="lazy" decoding="async" alt="${esc(p.alt || 'Kitchen scene')}"><span class="image-tag">AI illustration</span></div>
+    const photo = p.scene && p.scene+'.webp';
+    const artwork = photo ? `<div class="product-art"><img src="${prefix}assets/photos/${esc(photo)}" width="720" height="480" loading="lazy" decoding="async" alt="${esc(p.alt || 'Kitchen scene')}"><span class="image-tag">AI illustration</span></div>` : '';
+    item.innerHTML = `${artwork}
       <div class="product-copy"><span class="product-label">${esc(p.label)}</span>
       <h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
       <p class="before-buy"><strong>Check before buying</strong> ${esc(p.check)}</p>
-      <a class="amazon-button" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener" aria-label="View ${esc(p.name)} on Amazon UK, affiliate link, opens in a new tab">Amazon UK · Ad <span aria-hidden="true">↗</span></a></div>`;
+      <a class="amazon-button" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener" aria-label="Check price on Amazon UK · Ad — ${esc(p.name)}, affiliate link, opens in a new tab">Check price on Amazon UK · Ad <span aria-hidden="true">↗</span></a></div>`;
     return item;
   }
   const guide = document.querySelector('#guide-products');
   if (guide) guide.replaceChildren(...guide.dataset.productIds.split(',').map(id=>products.find(p=>p.id===id)).filter(Boolean).map(card));
   const grid = document.querySelector('#featured-products');
   if (grid) {
-    const items = products.map(card);
+    const items = ordered.map(card);
     grid.replaceChildren(...items);
     const buttons = [...document.querySelectorAll('.filter-chip')];
     const find = document.querySelector('#find');
     const clear = document.querySelector('#clear');
-    const normal = s=>s.toLowerCase().replace(/[-–]/g,' ').trim();
-    const words = products.map(p=>normal([p.name,p.label,p.description,...(p.tags||[])].join(' ')));
+    const normal = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[-–‑]/g,' ').replace(/(\d)\s+(mm|cm|m|ml|l)\b/g,'$1$2').trim();
+    const words = ordered.map(p=>normal([p.name,p.label,p.description,p.check,...(p.tags||[p.category])].join(' ')));
     let active='all';
     function filter(key) {
       active=key;
@@ -35,7 +51,7 @@
       const terms=normal(find.value).split(/\s+/);
       let n=0;
       items.forEach((item,i)=>{
-        const p=products[i];
+        const p=ordered[i];
         item.hidden = !(key==='all'||(p.tags||[p.category]).includes(key)) || !terms.every(t=>words[i].includes(t));
         if(!item.hidden) n++;
       });
@@ -43,7 +59,19 @@
       clear.hidden = active==='all' && !find.value;
     }
     function sync() {
-      const target=document.getElementById(location.hash.slice(1));
+      const hashId = location.hash.slice(1);
+      const notice = document.getElementById('pick-notice');
+      if (notice) {
+        const skipped = paused.find(p => hashId === 'product-'+p.id);
+        notice.hidden = !skipped;
+        if (skipped) {
+          notice.textContent = skipped.name + ' is not in our current selection. Browse our other finds below.';
+          find.value = ''; filter('all');
+          notice.scrollIntoView({block:'start'});
+          return;
+        }
+      }
+      const target=document.getElementById(hashId);
       const button=buttons.find(b=>b===target);
       if(button || target?.classList.contains('product-card') || location.hash==='#picks' || !location.hash) {
         find.value=''; filter(button?.dataset.filter||'all');
@@ -56,6 +84,8 @@
       }
     }
     function setFilter(button){
+      const notice = document.getElementById('pick-notice');
+      if (notice) notice.hidden = true;
       filter(button.dataset.filter);
       if(location.protocol!=='file:')history.replaceState(null,'','#'+button.id);
     }

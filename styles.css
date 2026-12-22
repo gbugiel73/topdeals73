@@ -133,3 +133,32 @@
 @media(max-width:600px){.guide-picks .product-grid{grid-template-columns:1fr}.intro h2{font-size:33px}}
 @media(max-width:400px){.category-grid{grid-template-columns:1fr;grid-template-rows:repeat(3,186px)}.cat-large{grid-column:auto}.compare{padding:12px}.compare table{font-size:13px}.hero h1{font-size:44px}.closing h2{font-size:36px}.site-footer>div{gap:12px}.affiliate-note{padding:13px}.guide-hero-copy{padding-inline:18px}.journal-copy h3{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Offer and guide shortcuts share the first screen. */
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}
+.hero-actions .guide-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:white;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.hero-actions a:focus-visible{outline:3px solid white;outline-offset:4px}
+#pick-notice{padding:16px;background:var(--sage);margin:0 0 20px}
+@media(max-width:480px){
+ .hero-actions{column-gap:14px}
+ .hero-actions .button{padding-inline:14px;gap:10px;letter-spacing:.05em}
+ .hero-actions .guide-link{font-size:13px}
+ .filter-chip{padding-inline:10px}
+}
+@media(max-width:760px) and (max-height:710px){
+ .hero{min-height:500px;height:calc(100svh - 108px)}
+ .hero-copy{bottom:62px}
+ .hero-copy>p:not(.eyebrow){margin-bottom:16px}
+ .hero h1{font-size:clamp(34px,11vw,47px);margin-bottom:12px}
+}
+@media(min-width:761px) and (max-height:690px){
+ .hero{min-height:376px;height:calc(100svh - 108px)}
+ .hero h1{font-size:clamp(44px,9vh,60px);margin-bottom:14px}
+ .hero-copy>p:not(.eyebrow){margin-bottom:16px}
+}
+@media(max-width:560px){
+ .finds-section>.section-wrap{padding-block-start:26px}
+ .finds-section .section-heading{gap:12px;margin-bottom:14px}
+ .finds-section .affiliate-note{margin:14px 0;font-size:13px}
+ .finds-section .filters{margin-top:14px}
+}
