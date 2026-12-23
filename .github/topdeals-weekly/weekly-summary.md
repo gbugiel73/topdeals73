@@ -1,10 +1,8 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-22.
+Rolling seven days ending 2026-12-23.
 
-New products confirmed live: 6.
-- Joseph Joseph CupboardStore Under-Sink Caddy (td-joseph-joseph-under-sink-caddy)
-- OXO Good Grips Compact Dustpan & Brush Set (td-oxo-compact-dustpan-brush)
+New products confirmed live: 4.
 - Joseph Joseph CupboardStore Under-Shelf Spice Rack (td-joseph-joseph-cupboardstore-spice-rack)
 - Scrub Daddy Damp Duster (td-scrub-daddy-damp-duster)
 - OXO Good Grips Deep Clean Brush Set, Orange (td-oxo-deep-clean-brush-set)
@@ -14,7 +12,7 @@ Traffic, affiliate clicks, sales and commission: unavailable until reporting is 
 Best-performing products: unavailable without per-product metrics.
 
 ## Latest queue state
-- Daily delivery: NOT_SCHEDULED
+- Daily delivery: BLOCKED_NO_ELIGIBLE_CANDIDATES
 - Confirmed new products this run: 0
 - Remaining distinct preverified candidates (not guaranteed stock): 0
 - Low-supply warning: REPLENISH BEFORE NEXT RUN
