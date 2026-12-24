@@ -1,10 +1,8 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-23.
+Rolling seven days ending 2026-12-24.
 
-New products confirmed live: 4.
-- Joseph Joseph CupboardStore Under-Shelf Spice Rack (td-joseph-joseph-cupboardstore-spice-rack)
-- Scrub Daddy Damp Duster (td-scrub-daddy-damp-duster)
+New products confirmed live: 2.
 - OXO Good Grips Deep Clean Brush Set, Orange (td-oxo-deep-clean-brush-set)
 - OXO Good Grips POP Container, Small Square Short 1 L (td-oxo-pop-square-short-1l)
 
