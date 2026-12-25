@@ -125,6 +125,147 @@
         "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
       },
       "limitations": "UK listing identity, ratings and price reported by an independent tracker. Manufacturer corroborates product type; current stock and Amazon variant require review. No review-text audit. Commission is a category estimate."
+    },
+    "td-vileda-turbo-deep": {
+      "observedAt": "2026-12-25",
+      "ukListingCheckedAt": "2026-12-25",
+      "problemReason": "A wet mop needs wringing; the foot pedal offers adjustable dampness, no hand twisting.",
+      "promotionReason": "Original written explanation of foot-operated wringing and floor-care checks, with no borrowed imagery or footage.",
+      "rights": "Original editorial text by Max; text-only card, no Amazon/retailer/manufacturer photos or footage reused.",
+      "problemPoints": 25,
+      "promotionPoints": 15,
+      "ratingCount": 11489,
+      "rating": 4.4,
+      "ukPriceGbp": 31.99,
+      "standardRate": 1,
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B08Z9C24G1",
+        "rating": "https://www.amazon.co.uk/dp/B08Z9C24G1",
+        "price": "https://www.amazon.co.uk/dp/B08Z9C24G1",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ",
+        "manufacturer": "https://www.vileda.co.uk/products/turbo-deep-clean-spin-mop-bucket-set",
+        "comparison": "https://www.argos.co.uk/product/7811285"
+      },
+      "stockProof": {
+        "asin": "B08Z9C24G1",
+        "marketplace": "UK",
+        "condition": "new",
+        "available": true,
+        "variant": "Foot pedal wringer, 65–131 cm handle, scrub pad",
+        "source": "https://www.amazon.co.uk/dp/B08Z9C24G1",
+        "observedAt": "2026-12-25",
+        "availabilityEvidence": "Direct UK product-page inspection 25 Dec 2026: selected Turbo Deep Clean Spin Mop Set; in stock; New (12) at internal observed £31.99; foot pedal wringer, 65–131 cm handle and scrub pad, not the refill."
+      },
+      "reviewAudit": false,
+      "commissionNote": "Conservative category estimate only. Amazon listing breadcrumb and page title show Grocery; rate table lists Grocery 1%. Amazon determines actual category and commission; no public rate claim.",
+      "listingObservation": "Direct public browser read 25 Dec 2026 UK, exact selected variant Turbo Deep Clean Spin Mop Set; new offer in stock, New (12), 4.4/5 11,489 listing-level ratings (may include linked styles), 4K+ bought in past month; Amazon displayed £31.99, for internal evaluation only.",
+      "editorial": {
+        "scores": {
+          "wow3sec": 10,
+          "wowSurprise": 6,
+          "wowAdvantage": 8,
+          "use": 18,
+          "demand": 14,
+          "quality": 10,
+          "value": 6,
+          "video": 0
+        },
+        "documentation": {
+          "wow3sec": {
+            "date": "2026-12-25",
+            "reason": "Foot pedal visibly spins wringer; mechanism corroborated by manufacturer; no video used.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B08Z9C24G1",
+              "https://www.vileda.co.uk/products/turbo-deep-clean-spin-mop-bucket-set"
+            ]
+          },
+          "wowSurprise": {
+            "date": "2026-12-25",
+            "reason": "Wringing can be done at the bucket instead of twisting the pad by hand; not a novel invention.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B08Z9C24G1",
+              "https://www.vileda.co.uk/products/turbo-deep-clean-spin-mop-bucket-set"
+            ]
+          },
+          "wowAdvantage": {
+            "date": "2026-12-25",
+            "reason": "Control mop dampness using pedal; depends on floor type.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B08Z9C24G1",
+              "https://www.vileda.co.uk/products/turbo-deep-clean-spin-mop-bucket-set"
+            ]
+          },
+          "use": {
+            "date": "2026-12-25",
+            "reason": "Practical for sealed floors and corners; requires storage space.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B08Z9C24G1",
+              "https://www.vileda.co.uk/products/turbo-deep-clean-spin-mop-bucket-set"
+            ]
+          },
+          "demand": {
+            "date": "2026-12-25",
+            "reason": "Amazon listing reports 4K+ bought in past month and 11,489 aggregate ratings. Argos 3-in-1 family has independent retail reviews (54); related variant is not counted as Amazon exact-variant demand.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B08Z9C24G1",
+              "https://www.argos.co.uk/product/7811285"
+            ]
+          },
+          "quality": {
+            "date": "2026-12-25",
+            "reason": "Amazon aggregate 4.4/5; mixed durability feedback warrants caution. Manufacturer confirms product construction but not independent durability.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B08Z9C24G1",
+              "https://www.vileda.co.uk/products/turbo-deep-clean-spin-mop-bucket-set"
+            ]
+          },
+          "value": {
+            "date": "2026-12-25",
+            "reason": "Internal observed Amazon price £31.99; manufacturer product £47.99. Related Argos 3-in-1 family £46 (not guaranteed exact variant). Do not display these prices or a saving claim on the site.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B08Z9C24G1",
+              "https://www.vileda.co.uk/products/turbo-deep-clean-spin-mop-bucket-set",
+              "https://www.argos.co.uk/product/7811285"
+            ]
+          },
+          "video": {
+            "date": "2026-12-24",
+            "reason": "Brak dokumentu praw komercyjnych do filmu i zdjęć",
+            "sources": []
+          }
+        },
+        "approved": true,
+        "evidenceChecked": true,
+        "approvedBy": "TopDeals73 owner",
+        "approvedAt": "2026-12-25",
+        "rightsConfirmed": false,
+        "videoRights": {
+          "basis": null,
+          "material": null,
+          "scope": null,
+          "permissionReference": null,
+          "date": null,
+          "sources": [],
+          "commercialAffiliateVideoAllowed": false,
+          "restrictionsChecked": false
+        },
+        "profile": "website",
+        "websiteRights": {
+          "assetMode": "text-only",
+          "originalText": true,
+          "thirdPartyImages": false,
+          "thirdPartyVideos": false,
+          "publicPriceOrStockClaims": false,
+          "scope": "TopDeals73 text card, plain affiliate button and original description only. No media use or video release authorized.",
+          "reviewedBy": "Max (technical preflight, not owner publication approval)",
+          "date": "2026-12-25",
+          "sources": [
+            "https://www.amazon.co.uk/dp/B08Z9C24G1",
+            "https://www.vileda.co.uk/products/turbo-deep-clean-spin-mop-bucket-set"
+          ]
+        },
+        "approvalScope": "One text-only website candidate B08Z9C24G1 for the existing scheduled queue; no film, price claim, or additional publication."
+      }
     }
   },
   "additionalCandidates": [
@@ -151,6 +292,19 @@
       "limitation": "Check surface-care instructions before using bristles on delicate finishes.",
       "url": "https://www.amazon.co.uk/dp/B003M8GMS6?tag=handyhomefb-21",
       "notBefore": "2026-12-18"
+    },
+    {
+      "id": "td-vileda-turbo-deep",
+      "asin": "B08Z9C24G1",
+      "name": "Vileda Turbo Deep Clean Spin Mop and Bucket Set",
+      "variant": "Foot pedal wringer, 65–131 cm handle, scrub pad",
+      "category": "cleaning",
+      "label": "Control the mop dampness",
+      "usefulFor": "For sealed hard floors where a conventional mop needs manual wringing.",
+      "benefit": "A foot-operated spinning bucket helps control how wet the mop stays; the triangular head reaches corners.",
+      "limitation": "Allow room for the bucket, check floor-care instructions and confirm which replacement heads fit. The handle adjusts from 65 to 131 cm.",
+      "url": "https://www.amazon.co.uk/dp/B08Z9C24G1?tag=handyhomefb-21",
+      "notBefore": "2026-12-25"
     }
   ]
 }
