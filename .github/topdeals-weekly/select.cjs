@@ -41,9 +41,50 @@ function validStockProof(e, product, onDate = date) {
   return proof?.asin === product.asin && proof.marketplace === 'UK' &&
     proof.condition === 'new' && proof.available === true &&
     typeof proof.variant === 'string' && proof.variant.trim().length > 0 &&
+    (product.variant === undefined || (typeof product.variant === 'string' && product.variant.trim() === proof.variant.trim())) &&
     proof.source === 'https://www.amazon.co.uk/dp/' + product.asin &&
     /^\d{4}-\d\d-\d\d$/.test(proof.observedAt || '') &&
     Number.isFinite(age) && age >= 0 && age <= MAX_STOCK_AGE_DAYS;
+}
+// New text-only website rows require the scoped owner's approval and attributable,
+// recent exact-variant evidence even when the HEAD probe does succeed.
+function websiteApprovalRequired(e,p) {
+  return Object.hasOwn(p,'variant') || e?.editorial?.profile === 'website' ||
+    e?.editorial?.websiteRights?.assetMode === 'text-only';
+}
+function validManualWebsiteProof(e,p,onDate=date) {
+  const editorial=e?.editorial, rights=editorial?.websiteRights, proof=e?.stockProof;
+  const earlier = value => /^\d{4}-\d\d-\d\d$/.test(value || '') &&
+    Number.isFinite(ageDays(value,onDate)) && ageDays(value,onDate)>=0;
+  const normalized = text => text.toLowerCase().replace(/\band\b/g,' ').replace(/[^\p{L}\p{N}]+/gu,'');
+  const publicCopy = [p.name,p.label,p.usefulFor,p.benefit,p.limitation].join(' ');
+  const obviousPublicPriceOrStockClaim = /£|\bGBP\b|\b(?:in stock|out of stock|available now|free delivery)\b/i.test(publicCopy);
+  return !obviousPublicPriceOrStockClaim && typeof p.variant === 'string' && normalized(p.variant).length > 0 &&
+    validStockProof(e,p,onDate) &&
+    e.ukListingCheckedAt === proof.observedAt &&
+    typeof proof.availabilityEvidence === 'string' &&
+    normalized(proof.availabilityEvidence).includes(normalized(p.variant)) &&
+    editorial?.profile === 'website' && editorial.approved === true &&
+    editorial.approvedBy === 'TopDeals73 owner' && editorial.evidenceChecked === true &&
+    earlier(editorial.approvedAt) && typeof editorial.approvalScope === 'string' &&
+    editorial.approvalScope.trim().length>0 &&
+    rights?.assetMode === 'text-only' && rights.originalText === true &&
+    rights.thirdPartyImages === false && rights.thirdPartyVideos === false &&
+    rights.publicPriceOrStockClaims === false &&
+    typeof rights.reviewedBy === 'string' && rights.reviewedBy.trim().length>0 &&
+    typeof rights.scope === 'string' && rights.scope.trim().length>0 &&
+    earlier(rights.date) && Array.isArray(rights.sources) && rights.sources.includes(proof.source);
+}
+function listingVerification(e,p,onDate=date) {
+  const check=listingChecks[p.id];
+  // HTTP 405 explicitly means this HEAD method is not allowed. It is not a 200,
+  // nor a stock check. Accept only independent owner-approved, text-only proof.
+  // Never retry, fall back to GET, or treat redirects/404/410/503/timeout as valid.
+  if (!check || check.invalid) return null;
+  if (check.status===200 && check.reachable===true) return 'head-200-and-stock-proof';
+  if (check.status===405 && check.reachable===false && validManualWebsiteProof(e,p,onDate))
+    return 'approved-manual-stock-proof-head-405';
+  return null;
 }
 function score(e, product, onDate=date) {
   if (!e || !e.problemReason || !e.promotionReason || !e.rights || !e.sources ||
@@ -74,23 +115,24 @@ if (mode === 'scheduled' && date >= '2026-12-16') {
     .sort((a,b) => (b.score?.total || 0) - (a.score?.total || 0) || a.p.id.localeCompare(b.p.id));
   for (const item of ranked) {
     const p = item.p, s = item.score, evidence = reviews.evidence[p.id];
-    let reason = '';
+    let reason = '', verificationBasis = null;
     try {
       const asin = validateLink(p);
       if (asin !== p.asin || !p.name || !p.label || !p.usefulFor || !p.benefit || !p.limitation ||
           !['organising','walls','draughts','cleaning','kitchen','tools'].includes(p.category)) reason = 'invalid-product';
       else if (ids.has(p.id) || asins.has(asin)) reason = 'duplicate';
-      else if (!listingChecks[p.id] || listingChecks[p.id].status !== 200 || listingChecks[p.id].reachable !== true || listingChecks[p.id].invalid) reason = 'uk-listing-unverified';
+      else if (websiteApprovalRequired(evidence,p) && !validManualWebsiteProof(evidence,p)) reason = 'website-approval-or-manual-proof-unverified';
+      else if (!(verificationBasis=listingVerification(evidence,p))) reason = 'uk-listing-unverified';
       else if (!validStockProof(evidence,p)) reason = 'uk-new-stock-or-variant-unverified';
       else if (!s || s.total < 80) reason = 'insufficient-evidence-or-score';
       else if (selected.length + alreadyToday >= 2) reason = 'daily-limit';
       else {
-        selected.push({...p, score:s});
+        selected.push({...p, score:s, verificationBasis, ...(websiteApprovalRequired(evidence,p)?{assetMode:'text-only'}:{})});
         ids.add(p.id); asins.add(asin);
       }
     } catch { reason = 'invalid-link'; }
     considered.push({id:p.id, score:s, reason:reason || 'selected',
-      linkCheck:listingChecks[p.id] || null, evidenceObservedAt:evidence?.observedAt || null});
+      linkCheck:listingChecks[p.id] || null, verificationBasis, evidenceObservedAt:evidence?.observedAt || null});
   }
 }
 // Count only distinct unpublished candidates which could pass the recorded-evidence gate.
@@ -107,8 +149,9 @@ for (const p of [...queue.products.filter(p => p.publishDate >= date), ...(revie
     const futureDate = p.publishDate || (p.notBefore && p.notBefore > date ? p.notBefore : date);
     if (!/^\d{4}-\d\d-\d\d$/.test(futureDate)) continue;
     const e=reviews.evidence[p.id];
-    if (!validStockProof(e,p,futureDate) || (score(e,p,futureDate)?.total || 0) < 80) continue;
-    if (futureDate === date && mode === 'scheduled' && (listingChecks[p.id]?.status !== 200 || listingChecks[p.id]?.reachable !== true || listingChecks[p.id]?.invalid)) continue;
+    if (!validStockProof(e,p,futureDate) || (score(e,p,futureDate)?.total || 0) < 80 ||
+        (websiteApprovalRequired(e,p) && !validManualWebsiteProof(e,p,futureDate))) continue;
+    if (futureDate === date && mode === 'scheduled' && !listingVerification(e,p,futureDate)) continue;
     poolIds.add(p.id); poolAsins.add(asin);
     preverifiedRemaining.push({id:p.id,asin,eligibleFrom:futureDate});
   } catch { /* malformed data never count towards supply */ }
@@ -129,13 +172,14 @@ if (mode==='scheduled' && queueStatus.status==='BLOCKED_NO_ELIGIBLE_CANDIDATES')
 for (const p of selected) {
   catalog.push({id:p.id,name:p.name,category:p.category,label:p.label,
     description:p.usefulFor + ' ' + p.benefit,check:p.limitation,url:p.url,
-    factoryPublishedOn:date});
+    factoryPublishedOn:date,...(p.assetMode==='text-only'?{assetMode:'text-only'}:{})});
 }
 if (selected.length) {
   fs.writeFileSync('products.js', '/* Top Deals catalogue. */\nwindow.HHP_PRODUCTS = ' + JSON.stringify(catalog,null,2) + ';\n');
 }
 const base = 'https://gbugiel73.github.io/topdeals73/';
-const promotions = catalog.map(p => {
+// Owner-approved website-only rows must not generate channel/creative drafts.
+const promotions = catalog.filter(p => p.assetMode !== 'text-only').map(p => {
   const url = base + '#product-' + encodeURIComponent(p.id);
   const copy = p.description + ' Check the current listing and fit before buying.';
   return {id:p.id, destination:url, disclosure:'Ad / affiliate link. As an Amazon Associate I earn from qualifying purchases.',
@@ -146,5 +190,5 @@ const promotions = catalog.map(p => {
     youtubeShorts:{title:p.name + ' | Home idea', script:copy + ' ' + p.check, cta:'Explore the TopDeals73 product page.'}};
 });
 write('promotion-library.json', promotions);
-write('run-plan.json', {date,mode,selected:selected.map(p=>({id:p.id,asin:p.asin,name:p.name,score:p.score})),considered,catalogueCount:catalog.length,queueStatus});
+write('run-plan.json', {date,mode,selected:selected.map(p=>({id:p.id,asin:p.asin,name:p.name,score:p.score,verificationBasis:p.verificationBasis})),considered,catalogueCount:catalog.length,queueStatus});
 console.log(JSON.stringify({date,mode,selected:selected.map(p=>p.id),considered,catalogueCount:catalog.length,queueStatus}));
