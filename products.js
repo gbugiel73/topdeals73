@@ -466,7 +466,9 @@ window.HHP_PRODUCTS = [
     "description": "For cleaning narrow grout lines and other hard-to-reach household areas. The manufacturer describes a pair of brushes for larger surfaces and tight spaces.",
     "check": "Check surface-care instructions before using bristles on delicate finishes.",
     "url": "https://www.amazon.co.uk/dp/B003M8GMS6?tag=handyhomefb-21",
-    "factoryPublishedOn": "2026-12-18"
+    "factoryPublishedOn": "2026-12-18",
+    "scene": "oxo-detail-brushes",
+    "alt": "AI illustration of two differently sized orange and black detail-cleaning brushes beside a sink"
   },
   {
     "id": "td-oxo-pop-square-short-1l",
@@ -476,6 +478,8 @@ window.HHP_PRODUCTS = [
     "description": "For small pantry ingredients that need a clearly visible storage container. The manufacturer describes a square 1 L container with a push-button lid.",
     "check": "Check the capacity and shelf clearance against the current listing before ordering.",
     "url": "https://www.amazon.co.uk/dp/B077VLKNW6?tag=handyhomefb-21",
-    "factoryPublishedOn": "2026-12-18"
+    "factoryPublishedOn": "2026-12-18",
+    "scene": "oxo-pop-1l",
+    "alt": "AI illustration of oats in a compact clear square pantry container with a white push-button lid"
   }
 ];
