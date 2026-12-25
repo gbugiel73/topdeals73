@@ -266,6 +266,673 @@
         },
         "approvalScope": "One text-only website candidate B08Z9C24G1 for the existing scheduled queue; no film, price claim, or additional publication."
       }
+    },
+    "td-oxo-easy-pour-591": {
+      "observedAt": "2026-12-25",
+      "ukListingCheckedAt": "2026-12-25",
+      "problemReason": "Preparing onions and similar vegetables for a midweek meal. Useful for repeated chopping and transferring, but requires washing a grid.",
+      "promotionReason": "Dice and pour from one box. One lid press produces a visible pile of dice. The collecting box replaces a separate transfer from board to bowl.",
+      "rights": "Original English editorial text only. No photographs, illustrations or video supplied, copied or cleared for reuse.",
+      "problemPoints": 23,
+      "promotionPoints": 14,
+      "ratingCount": 6445,
+      "rating": 4.2,
+      "ukPriceGbp": 9.95,
+      "standardRate": 5,
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B01BKWJ86I",
+        "rating": "https://www.amazon.co.uk/dp/B01BKWJ86I",
+        "price": "https://www.amazon.co.uk/dp/B01BKWJ86I",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
+      },
+      "stockProof": {
+        "asin": "B01BKWJ86I",
+        "marketplace": "UK",
+        "condition": "new",
+        "available": true,
+        "variant": "Pour Opening, 591 ml collection body",
+        "source": "https://www.amazon.co.uk/dp/B01BKWJ86I",
+        "observedAt": "2026-12-25",
+        "availabilityEvidence": "2026-12-25 GMT, Amazon UK, Pour Opening, 591 ml collection body. In stock. New (10) from £9.95. Featured offer £9.95, seller Amazon."
+      },
+      "reviewAudit": false,
+      "commissionNote": "Kitchen & Dining (Cooking & Dining breadcrumb), UK standard rate estimate 5%. Amazon determines final classification and qualifying commission.",
+      "listingObservation": "2026-12-25 GMT, Amazon UK, Pour Opening, 591 ml collection body. In stock. New (10) from £9.95. Featured offer £9.95, seller Amazon. 4.2/5 from 6445 global ratings which may include other styles. Amazon UK 1K+ bought in past month on this listing. John Lewis 130 ratings for the product family, a secondary UK interest signal, not sales for this colour.",
+      "editorial": {
+        "scores": {
+          "wow3sec": 10,
+          "wowSurprise": 8,
+          "wowAdvantage": 9,
+          "use": 18,
+          "demand": 13,
+          "quality": 10,
+          "value": 10,
+          "video": 0
+        },
+        "documentation": {
+          "wow3sec": {
+            "date": "2026-12-25",
+            "reason": "One lid press produces a visible pile of dice.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B01BKWJ86I"
+            ]
+          },
+          "wowSurprise": {
+            "date": "2026-12-25",
+            "reason": "Unexpectedly, the lid stays shut while the dice pour out.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B01BKWJ86I"
+            ]
+          },
+          "wowAdvantage": {
+            "date": "2026-12-25",
+            "reason": "The collecting box replaces a separate transfer from board to bowl.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B01BKWJ86I"
+            ]
+          },
+          "use": {
+            "date": "2026-12-25",
+            "reason": "Useful for repeated chopping and transferring, but requires washing a grid.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B01BKWJ86I"
+            ]
+          },
+          "demand": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK 1K+ bought in past month on this listing. John Lewis 130 ratings for the product family, a secondary UK interest signal, not sales for this colour.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B01BKWJ86I",
+              "https://www.johnlewis.com/oxo-good-grips-easy-pour-veg-chopper/p2745213"
+            ]
+          },
+          "quality": {
+            "date": "2026-12-25",
+            "reason": "4.2/5 (6445 global ratings). The removable grid helps cleaning. Amazon feedback is split on blade durability and lid resistance. Based on Amazon listing and customer summary, not a full review audit.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B01BKWJ86I"
+            ]
+          },
+          "value": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK £9.95 vs John Lewis Easy Pour Veg Chopper £20.00. Lower displayed price at observation. Delivery excluded.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B01BKWJ86I",
+              "https://www.johnlewis.com/oxo-good-grips-easy-pour-veg-chopper/p2745213"
+            ]
+          },
+          "video": {
+            "date": "2026-12-25",
+            "reason": "Out of scope for website. No commercial media clearance.",
+            "sources": []
+          }
+        },
+        "approved": true,
+        "evidenceChecked": true,
+        "approvedBy": "TopDeals73 owner",
+        "approvedAt": "2026-12-25",
+        "rightsConfirmed": false,
+        "videoRights": {
+          "basis": null,
+          "material": null,
+          "scope": null,
+          "permissionReference": null,
+          "date": null,
+          "sources": [],
+          "commercialAffiliateVideoAllowed": false,
+          "restrictionsChecked": false
+        },
+        "profile": "website",
+        "websiteRights": {
+          "assetMode": "text-only",
+          "originalText": true,
+          "thirdPartyImages": false,
+          "thirdPartyVideos": false,
+          "publicPriceOrStockClaims": false,
+          "scope": "Original text for one TopDeals73 website card and affiliate link only. No video or image rights granted.",
+          "reviewedBy": "Casey, text preparation only",
+          "date": "2026-12-25",
+          "sources": [
+            "https://www.amazon.co.uk/dp/B01BKWJ86I",
+            "https://www.johnlewis.com/oxo-good-grips-easy-pour-veg-chopper/p2745213"
+          ]
+        },
+        "approvalScope": "Owner approved five named ASINs, original text-only cards and affiliate links, existing daily cap 2. No film or public price/availability claim."
+      }
+    },
+    "td-philips-gc026-00": {
+      "observedAt": "2026-12-25",
+      "ukListingCheckedAt": "2026-12-25",
+      "problemReason": "Jumpers and coats with raised bobbles. Repeat use across garments and upholstery, with a fabric compatibility check.",
+      "promotionReason": "A tidier patch of knitwear. Show the boundary of a treated patch in the opening frame, not a whole jumper in three seconds. Three mesh opening sizes address different bobbles without plucking them individually.",
+      "rights": "Original English editorial text only. No photographs, illustrations or video supplied, copied or cleared for reuse.",
+      "problemPoints": 24,
+      "promotionPoints": 14,
+      "ratingCount": 153034,
+      "rating": 4.5,
+      "ukPriceGbp": 15.88,
+      "standardRate": 2.5,
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B00E3862DE",
+        "rating": "https://www.amazon.co.uk/dp/B00E3862DE",
+        "price": "https://www.amazon.co.uk/dp/B00E3862DE",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
+      },
+      "stockProof": {
+        "asin": "B00E3862DE",
+        "marketplace": "UK",
+        "condition": "new",
+        "available": true,
+        "variant": "GC026/00, battery operated, pack of 1, three blades",
+        "source": "https://www.amazon.co.uk/dp/B00E3862DE",
+        "observedAt": "2026-12-25",
+        "availabilityEvidence": "2026-12-25 GMT, Amazon UK, GC026/00, battery operated, pack of 1, three blades. In stock. New (12) from £15.88. Featured offer £15.88, seller JGlobalSupply (dispatch by Amazon)."
+      },
+      "reviewAudit": false,
+      "commissionNote": "Appliances (conservative estimate from Kitchen & Home Appliances > Irons, Steamers & Accessories), UK standard rate estimate 2.5%. Amazon determines final classification and qualifying commission.",
+      "listingObservation": "2026-12-25 GMT, Amazon UK, GC026/00, battery operated, pack of 1, three blades. In stock. New (12) from £15.88. Featured offer £15.88, seller JGlobalSupply (dispatch by Amazon). 4.5/5 from 153034 global ratings which may include other styles. Amazon UK 10K+ bought in past month on this listing. PriceSpy UK lists GC026/00 first for popularity in Lint Rollers & Removers, not an independent unit count.",
+      "editorial": {
+        "scores": {
+          "wow3sec": 9,
+          "wowSurprise": 9,
+          "wowAdvantage": 9,
+          "use": 18,
+          "demand": 15,
+          "quality": 13,
+          "value": 7,
+          "video": 0
+        },
+        "documentation": {
+          "wow3sec": {
+            "date": "2026-12-25",
+            "reason": "Show the boundary of a treated patch in the opening frame, not a whole jumper in three seconds.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00E3862DE"
+            ]
+          },
+          "wowSurprise": {
+            "date": "2026-12-25",
+            "reason": "The small collector reveals what was caught on the surface.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00E3862DE"
+            ]
+          },
+          "wowAdvantage": {
+            "date": "2026-12-25",
+            "reason": "Three mesh opening sizes address different bobbles without plucking them individually.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00E3862DE"
+            ]
+          },
+          "use": {
+            "date": "2026-12-25",
+            "reason": "Repeat use across garments and upholstery, with a fabric compatibility check.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00E3862DE"
+            ]
+          },
+          "demand": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK 10K+ bought in past month on this listing. PriceSpy UK lists GC026/00 first for popularity in Lint Rollers & Removers, not an independent unit count.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00E3862DE",
+              "https://pricespy.co.uk/product.php?p=6477501"
+            ]
+          },
+          "quality": {
+            "date": "2026-12-25",
+            "reason": "4.5/5 (153034 global ratings). Buyers highlight easy handling and effective removal. Battery power and delicate materials limit use. Based on Amazon listing and customer summary, not a full review audit.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00E3862DE"
+            ]
+          },
+          "value": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK £15.88 vs PriceSpy UK GC026/00, indexed lowest offer, not a guaranteed saving £15.43. Not the lowest comparison price. Delivery excluded.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00E3862DE",
+              "https://pricespy.co.uk/product.php?p=6477501"
+            ]
+          },
+          "video": {
+            "date": "2026-12-25",
+            "reason": "Out of scope for website. No commercial media clearance.",
+            "sources": []
+          }
+        },
+        "approved": true,
+        "evidenceChecked": true,
+        "approvedBy": "TopDeals73 owner",
+        "approvedAt": "2026-12-25",
+        "rightsConfirmed": false,
+        "videoRights": {
+          "basis": null,
+          "material": null,
+          "scope": null,
+          "permissionReference": null,
+          "date": null,
+          "sources": [],
+          "commercialAffiliateVideoAllowed": false,
+          "restrictionsChecked": false
+        },
+        "profile": "website",
+        "websiteRights": {
+          "assetMode": "text-only",
+          "originalText": true,
+          "thirdPartyImages": false,
+          "thirdPartyVideos": false,
+          "publicPriceOrStockClaims": false,
+          "scope": "Original text for one TopDeals73 website card and affiliate link only. No video or image rights granted.",
+          "reviewedBy": "Casey, text preparation only",
+          "date": "2026-12-25",
+          "sources": [
+            "https://www.amazon.co.uk/dp/B00E3862DE",
+            "https://pricespy.co.uk/product.php?p=6477501"
+          ]
+        },
+        "approvalScope": "Owner approved five named ASINs, original text-only cards and affiliate links, existing daily cap 2. No film or public price/availability claim."
+      }
+    },
+    "td-oxo-garlic-built-in": {
+      "observedAt": "2026-12-25",
+      "ukListingCheckedAt": "2026-12-25",
+      "problemReason": "Anyone who spends longer picking garlic out of the holes than pressing it. A repeat prep and cleanup problem, relevant to people cooking with fresh garlic.",
+      "promotionReason": "Flip the handle to clear the press. The red grid emerges through the holes when flipped. The integrated pins reduce manual picking compared with a plain perforated press.",
+      "rights": "Original English editorial text only. No photographs, illustrations or video supplied, copied or cleared for reuse.",
+      "problemPoints": 21,
+      "promotionPoints": 14,
+      "ratingCount": 37019,
+      "rating": 4.7,
+      "ukPriceGbp": 16.99,
+      "standardRate": 5,
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B00HEZ888K",
+        "rating": "https://www.amazon.co.uk/dp/B00HEZ888K",
+        "price": "https://www.amazon.co.uk/dp/B00HEZ888K",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
+      },
+      "stockProof": {
+        "asin": "B00HEZ888K",
+        "marketplace": "UK",
+        "condition": "new",
+        "available": true,
+        "variant": "Garlic Press, zinc body, integrated flip-over cleaning grid",
+        "source": "https://www.amazon.co.uk/dp/B00HEZ888K",
+        "observedAt": "2026-12-25",
+        "availabilityEvidence": "2026-12-25 GMT, Amazon UK, Garlic Press, zinc body, integrated flip-over cleaning grid. In stock. New (4) from £16.99. Featured offer £16.99, seller Amazon."
+      },
+      "reviewAudit": false,
+      "commissionNote": "Kitchen & Dining (Cooking & Dining breadcrumb), UK standard rate estimate 5%. Amazon determines final classification and qualifying commission.",
+      "listingObservation": "2026-12-25 GMT, Amazon UK, Garlic Press, zinc body, integrated flip-over cleaning grid. In stock. New (4) from £16.99. Featured offer £16.99, seller Amazon. 4.7/5 from 37019 global ratings which may include other styles. Amazon UK 600+ bought in past month on this listing. John Lewis 225 ratings for the product family, a secondary UK interest signal, not sales for this colour.",
+      "editorial": {
+        "scores": {
+          "wow3sec": 10,
+          "wowSurprise": 9,
+          "wowAdvantage": 8,
+          "use": 17,
+          "demand": 12,
+          "quality": 14,
+          "value": 6,
+          "video": 0
+        },
+        "documentation": {
+          "wow3sec": {
+            "date": "2026-12-25",
+            "reason": "The red grid emerges through the holes when flipped.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00HEZ888K"
+            ]
+          },
+          "wowSurprise": {
+            "date": "2026-12-25",
+            "reason": "A handle doubles as an ejector for stuck garlic.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00HEZ888K"
+            ]
+          },
+          "wowAdvantage": {
+            "date": "2026-12-25",
+            "reason": "The integrated pins reduce manual picking compared with a plain perforated press.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00HEZ888K"
+            ]
+          },
+          "use": {
+            "date": "2026-12-25",
+            "reason": "A repeat prep and cleanup problem, relevant to people cooking with fresh garlic.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00HEZ888K"
+            ]
+          },
+          "demand": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK 600+ bought in past month on this listing. John Lewis 225 ratings for the product family, a secondary UK interest signal, not sales for this colour.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00HEZ888K",
+              "https://www.johnlewis.com/oxo-good-grips-garlic-press-with-built-in-cleaner/p113892388"
+            ]
+          },
+          "quality": {
+            "date": "2026-12-25",
+            "reason": "4.7/5 (37019 global ratings). High score and reports of solid construction, tempered by comments about weight. Based on Amazon listing and customer summary, not a full review audit.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00HEZ888K"
+            ]
+          },
+          "value": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK £16.99 vs John Lewis built-in cleaner, promotional price below Amazon £16.00. Not the lowest comparison price. Delivery excluded.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B00HEZ888K",
+              "https://www.johnlewis.com/oxo-good-grips-garlic-press-with-built-in-cleaner/p113892388"
+            ]
+          },
+          "video": {
+            "date": "2026-12-25",
+            "reason": "Out of scope for website. No commercial media clearance.",
+            "sources": []
+          }
+        },
+        "approved": true,
+        "evidenceChecked": true,
+        "approvedBy": "TopDeals73 owner",
+        "approvedAt": "2026-12-25",
+        "rightsConfirmed": false,
+        "videoRights": {
+          "basis": null,
+          "material": null,
+          "scope": null,
+          "permissionReference": null,
+          "date": null,
+          "sources": [],
+          "commercialAffiliateVideoAllowed": false,
+          "restrictionsChecked": false
+        },
+        "profile": "website",
+        "websiteRights": {
+          "assetMode": "text-only",
+          "originalText": true,
+          "thirdPartyImages": false,
+          "thirdPartyVideos": false,
+          "publicPriceOrStockClaims": false,
+          "scope": "Original text for one TopDeals73 website card and affiliate link only. No video or image rights granted.",
+          "reviewedBy": "Casey, text preparation only",
+          "date": "2026-12-25",
+          "sources": [
+            "https://www.amazon.co.uk/dp/B00HEZ888K",
+            "https://www.johnlewis.com/oxo-good-grips-garlic-press-with-built-in-cleaner/p113892388"
+          ]
+        },
+        "approvalScope": "Owner approved five named ASINs, original text-only cards and affiliate links, existing daily cap 2. No film or public price/availability claim."
+      }
+    },
+    "td-oxo-julienne-719812003665": {
+      "observedAt": "2026-12-25",
+      "ukListingCheckedAt": "2026-12-25",
+      "problemReason": "Making thin carrot or courgette strips for salads. Quick salads and garnishes, less useful for general peeling.",
+      "promotionReason": "Carrot strips in a single stroke. One stroke separates multiple strands. Parallel teeth replace individual knife cuts and avoid setting up a mandoline.",
+      "rights": "Original English editorial text only. No photographs, illustrations or video supplied, copied or cleared for reuse.",
+      "problemPoints": 21,
+      "promotionPoints": 14,
+      "ratingCount": 6574,
+      "rating": 4.4,
+      "ukPriceGbp": 8.8,
+      "standardRate": 5,
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B0000CCY1S",
+        "rating": "https://www.amazon.co.uk/dp/B0000CCY1S",
+        "price": "https://www.amazon.co.uk/dp/B0000CCY1S",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
+      },
+      "stockProof": {
+        "asin": "B0000CCY1S",
+        "marketplace": "UK",
+        "condition": "new",
+        "available": true,
+        "variant": "719812003665, single, black handle, silver blade, flip-top cover",
+        "source": "https://www.amazon.co.uk/dp/B0000CCY1S",
+        "observedAt": "2026-12-25",
+        "availabilityEvidence": "2026-12-25 GMT, Amazon UK, 719812003665, single, black handle, silver blade, flip-top cover. In stock. New (5) from £8.80. Featured offer £8.80, seller Amazon."
+      },
+      "reviewAudit": false,
+      "commissionNote": "Kitchen & Dining (Cooking & Dining breadcrumb), UK standard rate estimate 5%. Amazon determines final classification and qualifying commission.",
+      "listingObservation": "2026-12-25 GMT, Amazon UK, 719812003665, single, black handle, silver blade, flip-top cover. In stock. New (5) from £8.80. Featured offer £8.80, seller Amazon. 4.4/5 from 6574 global ratings which may include other styles. Amazon UK 300+ bought in past month on this listing. John Lewis 56 ratings for the product family, a secondary UK interest signal, not sales for this colour.",
+      "editorial": {
+        "scores": {
+          "wow3sec": 10,
+          "wowSurprise": 8,
+          "wowAdvantage": 9,
+          "use": 16,
+          "demand": 11,
+          "quality": 11,
+          "value": 8,
+          "video": 0
+        },
+        "documentation": {
+          "wow3sec": {
+            "date": "2026-12-25",
+            "reason": "One stroke separates multiple strands.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0000CCY1S"
+            ]
+          },
+          "wowSurprise": {
+            "date": "2026-12-25",
+            "reason": "The output looks like cut matchsticks rather than one broad peel.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0000CCY1S"
+            ]
+          },
+          "wowAdvantage": {
+            "date": "2026-12-25",
+            "reason": "Parallel teeth replace individual knife cuts and avoid setting up a mandoline.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0000CCY1S"
+            ]
+          },
+          "use": {
+            "date": "2026-12-25",
+            "reason": "Quick salads and garnishes, less useful for general peeling.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0000CCY1S"
+            ]
+          },
+          "demand": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK 300+ bought in past month on this listing. John Lewis 56 ratings for the product family, a secondary UK interest signal, not sales for this colour.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0000CCY1S",
+              "https://www.johnlewis.com/oxo-good-grips-julienne-peeler/p231906873"
+            ]
+          },
+          "quality": {
+            "date": "2026-12-25",
+            "reason": "4.4/5 (6574 global ratings). Covered blade and soft handle, but buyer reports flag cuts during use. Based on Amazon listing and customer summary, not a full review audit.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0000CCY1S"
+            ]
+          },
+          "value": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK £8.80 vs John Lewis Julienne Peeler with clear flip cover £11.00. Lower displayed price at observation. Delivery excluded.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0000CCY1S",
+              "https://www.johnlewis.com/oxo-good-grips-julienne-peeler/p231906873"
+            ]
+          },
+          "video": {
+            "date": "2026-12-25",
+            "reason": "Out of scope for website. No commercial media clearance.",
+            "sources": []
+          }
+        },
+        "approved": true,
+        "evidenceChecked": true,
+        "approvedBy": "TopDeals73 owner",
+        "approvedAt": "2026-12-25",
+        "rightsConfirmed": false,
+        "videoRights": {
+          "basis": null,
+          "material": null,
+          "scope": null,
+          "permissionReference": null,
+          "date": null,
+          "sources": [],
+          "commercialAffiliateVideoAllowed": false,
+          "restrictionsChecked": false
+        },
+        "profile": "website",
+        "websiteRights": {
+          "assetMode": "text-only",
+          "originalText": true,
+          "thirdPartyImages": false,
+          "thirdPartyVideos": false,
+          "publicPriceOrStockClaims": false,
+          "scope": "Original text for one TopDeals73 website card and affiliate link only. No video or image rights granted.",
+          "reviewedBy": "Casey, text preparation only",
+          "date": "2026-12-25",
+          "sources": [
+            "https://www.amazon.co.uk/dp/B0000CCY1S",
+            "https://www.johnlewis.com/oxo-good-grips-julienne-peeler/p231906873"
+          ]
+        },
+        "approvalScope": "Owner approved five named ASINs, original text-only cards and affiliate links, existing daily cap 2. No film or public price/availability claim.",
+        "releaseGuard": "Not eligible before 2026-12-28, and existing stock will be stale by then. Set notBefore to 2026-12-27 ONLY after real current UK new stock/variant evidence is refreshed; otherwise hold."
+      }
+    },
+    "td-oxo-avocado-white": {
+      "observedAt": "2026-12-25",
+      "ukListingCheckedAt": "2026-12-25",
+      "problemReason": "Preparing ripe avocados for toast or salads. Useful for frequent avocado eaters, limited to one fruit.",
+      "promotionReason": "Lift seven slices together. The fan lifts a row of slices in one visible movement. Simultaneous slicing and lifting replaces individual cuts followed by scooping.",
+      "rights": "Original English editorial text only. No photographs, illustrations or video supplied, copied or cleared for reuse.",
+      "problemPoints": 19,
+      "promotionPoints": 14,
+      "ratingCount": 2593,
+      "rating": 4.4,
+      "ukPriceGbp": 7.7,
+      "standardRate": 5,
+      "sources": {
+        "listing": "https://www.amazon.co.uk/dp/B0088LR5EW",
+        "rating": "https://www.amazon.co.uk/dp/B0088LR5EW",
+        "price": "https://www.amazon.co.uk/dp/B0088LR5EW",
+        "commission": "https://affiliate-program.amazon.co.uk/help/node/topic/GRXPHT8U84RAYDXZ"
+      },
+      "stockProof": {
+        "asin": "B0088LR5EW",
+        "marketplace": "UK",
+        "condition": "new",
+        "available": true,
+        "variant": "Avocado Slicer - White, stainless steel pitter, seven-section fan",
+        "source": "https://www.amazon.co.uk/dp/B0088LR5EW",
+        "observedAt": "2026-12-25",
+        "availabilityEvidence": "2026-12-25 GMT, Amazon UK, Avocado Slicer - White, stainless steel pitter, seven-section fan. In stock. New (6) from £7.70. Featured offer £7.70, seller Amazon."
+      },
+      "reviewAudit": false,
+      "commissionNote": "Kitchen & Dining (Cooking & Dining breadcrumb), UK standard rate estimate 5%. Amazon determines final classification and qualifying commission.",
+      "listingObservation": "2026-12-25 GMT, Amazon UK, Avocado Slicer - White, stainless steel pitter, seven-section fan. In stock. New (6) from £7.70. Featured offer £7.70, seller Amazon. 4.4/5 from 2593 global ratings which may include other styles. Amazon UK 300+ bought in past month on this listing. John Lewis 46 ratings for the product family, a secondary UK interest signal, not sales for this colour.",
+      "editorial": {
+        "scores": {
+          "wow3sec": 10,
+          "wowSurprise": 9,
+          "wowAdvantage": 9,
+          "use": 15,
+          "demand": 11,
+          "quality": 10,
+          "value": 8,
+          "video": 0
+        },
+        "documentation": {
+          "wow3sec": {
+            "date": "2026-12-25",
+            "reason": "The fan lifts a row of slices in one visible movement.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0088LR5EW"
+            ]
+          },
+          "wowSurprise": {
+            "date": "2026-12-25",
+            "reason": "One tool combines a twisting stone remover and a seven-section fan.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0088LR5EW"
+            ]
+          },
+          "wowAdvantage": {
+            "date": "2026-12-25",
+            "reason": "Simultaneous slicing and lifting replaces individual cuts followed by scooping.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0088LR5EW"
+            ]
+          },
+          "use": {
+            "date": "2026-12-25",
+            "reason": "Useful for frequent avocado eaters, limited to one fruit.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0088LR5EW"
+            ]
+          },
+          "demand": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK 300+ bought in past month on this listing. John Lewis 46 ratings for the product family, a secondary UK interest signal, not sales for this colour.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0088LR5EW",
+              "https://www.johnlewis.com/oxo-good-grips-3-in-1-avocado-tool/p231801068"
+            ]
+          },
+          "quality": {
+            "date": "2026-12-25",
+            "reason": "4.4/5 (2593 global ratings). Positive stone removal feedback but mixed slicing and cleaning reports. Based on Amazon listing and customer summary, not a full review audit.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0088LR5EW"
+            ]
+          },
+          "value": {
+            "date": "2026-12-25",
+            "reason": "Amazon UK £7.70 vs John Lewis 3-in-1 tool, functional comparison only, colour not established £11.00. Lower displayed price at observation. Delivery excluded.",
+            "sources": [
+              "https://www.amazon.co.uk/dp/B0088LR5EW",
+              "https://www.johnlewis.com/oxo-good-grips-3-in-1-avocado-tool/p231801068"
+            ]
+          },
+          "video": {
+            "date": "2026-12-25",
+            "reason": "Out of scope for website. No commercial media clearance.",
+            "sources": []
+          }
+        },
+        "approved": true,
+        "evidenceChecked": true,
+        "approvedBy": "TopDeals73 owner",
+        "approvedAt": "2026-12-25",
+        "rightsConfirmed": false,
+        "videoRights": {
+          "basis": null,
+          "material": null,
+          "scope": null,
+          "permissionReference": null,
+          "date": null,
+          "sources": [],
+          "commercialAffiliateVideoAllowed": false,
+          "restrictionsChecked": false
+        },
+        "profile": "website",
+        "websiteRights": {
+          "assetMode": "text-only",
+          "originalText": true,
+          "thirdPartyImages": false,
+          "thirdPartyVideos": false,
+          "publicPriceOrStockClaims": false,
+          "scope": "Original text for one TopDeals73 website card and affiliate link only. No video or image rights granted.",
+          "reviewedBy": "Casey, text preparation only",
+          "date": "2026-12-25",
+          "sources": [
+            "https://www.amazon.co.uk/dp/B0088LR5EW",
+            "https://www.johnlewis.com/oxo-good-grips-3-in-1-avocado-tool/p231801068"
+          ]
+        },
+        "approvalScope": "Owner approved five named ASINs, original text-only cards and affiliate links, existing daily cap 2. No film or public price/availability claim.",
+        "releaseGuard": "Not eligible before 2026-12-28, and existing stock will be stale by then. Set notBefore to 2026-12-27 ONLY after real current UK new stock/variant evidence is refreshed; otherwise hold."
+      }
     }
   },
   "additionalCandidates": [
@@ -305,6 +972,71 @@
       "limitation": "Allow room for the bucket, check floor-care instructions and confirm which replacement heads fit. The handle adjusts from 65 to 131 cm.",
       "url": "https://www.amazon.co.uk/dp/B08Z9C24G1?tag=handyhomefb-21",
       "notBefore": "2026-12-25"
+    },
+    {
+      "id": "td-oxo-easy-pour-591",
+      "asin": "B01BKWJ86I",
+      "name": "OXO Good Grips Vegetable Chopper with Easy-Pour Opening",
+      "variant": "Pour Opening, 591 ml collection body",
+      "category": "kitchen",
+      "label": "Dice and pour from one box",
+      "usefulFor": "Preparing onions and similar vegetables for a midweek meal.",
+      "benefit": "Press the lid to dice a piece of veg, then tip the pieces into the pan through the side opening.",
+      "limitation": "Firm veg may take a hard push. Cut large pieces down first and clear the grid after use.",
+      "url": "https://www.amazon.co.uk/dp/B01BKWJ86I?tag=handyhomefb-21",
+      "notBefore": "2026-12-26"
+    },
+    {
+      "id": "td-philips-gc026-00",
+      "asin": "B00E3862DE",
+      "name": "Philips Fabric Shaver GC026/00",
+      "variant": "GC026/00, battery operated, pack of 1, three blades",
+      "category": "cleaning",
+      "label": "A tidier patch of knitwear",
+      "usefulFor": "Jumpers and coats with raised bobbles.",
+      "benefit": "The wide mesh head gathers bobbles as you move it over the fabric. Compare a small treated area with the rest of the sleeve.",
+      "limitation": "It runs on AA batteries. Check the care label and try a discreet patch before working on a delicate knit.",
+      "url": "https://www.amazon.co.uk/dp/B00E3862DE?tag=handyhomefb-21",
+      "notBefore": "2026-12-25"
+    },
+    {
+      "id": "td-oxo-garlic-built-in",
+      "asin": "B00HEZ888K",
+      "name": "OXO Good Grips Garlic Press with Built-In Cleaner",
+      "variant": "Garlic Press, zinc body, integrated flip-over cleaning grid",
+      "category": "kitchen",
+      "label": "Flip the handle to clear the press",
+      "usefulFor": "Anyone who spends longer picking garlic out of the holes than pressing it.",
+      "benefit": "Swing the handle back after pressing and the cleaning grid pushes leftover pulp out of the holes.",
+      "limitation": "The zinc body has some heft. The grid helps with residue but you still need to wash the press.",
+      "url": "https://www.amazon.co.uk/dp/B00HEZ888K?tag=handyhomefb-21",
+      "notBefore": "2026-12-26"
+    },
+    {
+      "id": "td-oxo-julienne-719812003665",
+      "asin": "B0000CCY1S",
+      "name": "OXO Good Grips Julienne Peeler",
+      "variant": "719812003665, single, black handle, silver blade, flip-top cover",
+      "category": "kitchen",
+      "label": "Carrot strips in a single stroke",
+      "usefulFor": "Making thin carrot or courgette strips for salads.",
+      "benefit": "Pull the toothed blade along the veg to separate several narrow strips at once, then flip the cover back for storage.",
+      "limitation": "The exposed teeth are sharp. Leave a safe grip on the veg and keep fingers out of the blade path.",
+      "url": "https://www.amazon.co.uk/dp/B0000CCY1S?tag=handyhomefb-21",
+      "notBefore": "2026-12-28"
+    },
+    {
+      "id": "td-oxo-avocado-white",
+      "asin": "B0088LR5EW",
+      "name": "OXO Good Grips 3-in-1 Avocado Slicer",
+      "variant": "Avocado Slicer - White, stainless steel pitter, seven-section fan",
+      "category": "kitchen",
+      "label": "Lift seven slices together",
+      "usefulFor": "Preparing ripe avocados for toast or salads.",
+      "benefit": "Twist out the stone with the centre tool, then draw the fan through the half to lift several slices out together.",
+      "limitation": "A single-purpose tool that takes up drawer space. Results vary with ripeness and the fan needs rinsing.",
+      "url": "https://www.amazon.co.uk/dp/B0088LR5EW?tag=handyhomefb-21",
+      "notBefore": "2026-12-28"
     }
   ]
 }
