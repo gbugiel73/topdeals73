@@ -1430,5 +1430,62 @@
       "commission": null
     },
     "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
+  },
+  {
+    "runId": "51697230814",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/51697230814",
+    "date": "2026-12-25",
+    "mode": "deploy",
+    "selected": [],
+    "considered": [],
+    "publishedProducts": [],
+    "catalogueCount": 30,
+    "queueStatus": {
+      "requestedToday": 0,
+      "alreadyToday": 0,
+      "addedToday": 0,
+      "preverifiedRemaining": 4,
+      "remainingCandidates": [
+        {
+          "id": "td-vileda-turbo-deep",
+          "asin": "B08Z9C24G1",
+          "eligibleFrom": "2026-12-25"
+        },
+        {
+          "id": "td-oxo-easy-pour-591",
+          "asin": "B01BKWJ86I",
+          "eligibleFrom": "2026-12-26"
+        },
+        {
+          "id": "td-philips-gc026-00",
+          "asin": "B00E3862DE",
+          "eligibleFrom": "2026-12-25"
+        },
+        {
+          "id": "td-oxo-garlic-built-in",
+          "asin": "B00HEZ888K",
+          "eligibleFrom": "2026-12-26"
+        }
+      ],
+      "lowPool": true,
+      "missedDated": [],
+      "status": "NOT_SCHEDULED"
+    },
+    "stepOutcomes": {
+      "select": "success",
+      "build": "success",
+      "deployment": "success",
+      "live": "success"
+    },
+    "errors": [],
+    "deliveryStatus": "NOT_SCHEDULED",
+    "metrics": {
+      "traffic": null,
+      "affiliateClicks": null,
+      "sales": null,
+      "commission": null
+    },
+    "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
   }
 ]
