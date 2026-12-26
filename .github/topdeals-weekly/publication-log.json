@@ -1674,5 +1674,172 @@
       "commission": null
     },
     "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
+  },
+  {
+    "runId": "51934505431",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/51934505431",
+    "date": "2026-12-26",
+    "mode": "scheduled",
+    "selected": [],
+    "considered": [
+      {
+        "id": "td-oxo-deep-clean-brush-set",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        },
+        "reason": "duplicate",
+        "linkCheck": {
+          "reachable": false,
+          "skipped": "already-in-catalogue"
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-15"
+      },
+      {
+        "id": "td-oxo-pop-square-short-1l",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 93
+        },
+        "reason": "duplicate",
+        "linkCheck": {
+          "reachable": false,
+          "skipped": "already-in-catalogue"
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-15"
+      },
+      {
+        "id": "td-oxo-easy-pour-591",
+        "score": {
+          "parts": {
+            "problem": 23,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 14,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 90
+        },
+        "reason": "uk-listing-unverified",
+        "linkCheck": {
+          "reachable": false,
+          "invalid": false,
+          "status": 503
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      },
+      {
+        "id": "td-oxo-garlic-built-in",
+        "score": {
+          "parts": {
+            "problem": 21,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 14,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 88
+        },
+        "reason": "uk-listing-unverified",
+        "linkCheck": {
+          "reachable": false,
+          "invalid": false,
+          "status": 503
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      },
+      {
+        "id": "td-philips-gc026-00",
+        "score": {
+          "parts": {
+            "problem": 24,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 14,
+            "price": 10,
+            "commission": 5
+          },
+          "total": 86
+        },
+        "reason": "uk-listing-unverified",
+        "linkCheck": {
+          "reachable": false,
+          "invalid": false,
+          "status": 503
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      },
+      {
+        "id": "td-vileda-turbo-deep",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 7,
+            "commission": 0
+          },
+          "total": 80
+        },
+        "reason": "uk-listing-unverified",
+        "linkCheck": {
+          "reachable": false,
+          "invalid": false,
+          "status": 503
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      }
+    ],
+    "publishedProducts": [],
+    "catalogueCount": 30,
+    "queueStatus": {
+      "requestedToday": 2,
+      "alreadyToday": 0,
+      "addedToday": 0,
+      "preverifiedRemaining": 0,
+      "remainingCandidates": [],
+      "lowPool": true,
+      "missedDated": [],
+      "status": "BLOCKED_NO_ELIGIBLE_CANDIDATES"
+    },
+    "stepOutcomes": {
+      "select": "success",
+      "build": "success",
+      "deployment": "success",
+      "live": "success"
+    },
+    "errors": [],
+    "deliveryStatus": "BLOCKED_NO_ELIGIBLE_CANDIDATES",
+    "metrics": {
+      "traffic": null,
+      "affiliateClicks": null,
+      "sales": null,
+      "commission": null
+    },
+    "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
   }
 ]
