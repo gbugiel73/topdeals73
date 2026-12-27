@@ -1,6 +1,6 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-26.
+Rolling seven days ending 2026-12-27.
 
 New products confirmed live: 0.
 
@@ -8,9 +8,9 @@ Traffic, affiliate clicks, sales and commission: unavailable until reporting is 
 Best-performing products: unavailable without per-product metrics.
 
 ## Latest queue state
-- Daily delivery: BLOCKED_NO_ELIGIBLE_CANDIDATES
+- Daily delivery: NOT_SCHEDULED
 - Confirmed new products this run: 0
-- Remaining distinct preverified candidates (not guaranteed stock): 0
+- Remaining distinct preverified candidates (not guaranteed stock): 4
 - Low-supply warning: REPLENISH BEFORE NEXT RUN
 - Missed dated entries: none
 
