@@ -481,5 +481,27 @@ window.HHP_PRODUCTS = [
     "factoryPublishedOn": "2026-12-18",
     "scene": "oxo-pop-1l",
     "alt": "AI illustration of oats in a compact clear square pantry container with a white push-button lid"
+  },
+  {
+    "id": "td-oxo-easy-pour-591",
+    "name": "OXO Good Grips Vegetable Chopper with Easy-Pour Opening",
+    "category": "kitchen",
+    "label": "Dice and pour from one box",
+    "description": "Preparing onions and similar vegetables for a midweek meal. Press the lid to dice a piece of veg, then tip the pieces into the pan through the side opening.",
+    "check": "Firm veg may take a hard push. Cut large pieces down first and clear the grid after use.",
+    "url": "https://www.amazon.co.uk/dp/B01BKWJ86I?tag=handyhomefb-21",
+    "factoryPublishedOn": "2026-12-27",
+    "assetMode": "text-only"
+  },
+  {
+    "id": "td-oxo-garlic-built-in",
+    "name": "OXO Good Grips Garlic Press with Built-In Cleaner",
+    "category": "kitchen",
+    "label": "Flip the handle to clear the press",
+    "description": "Anyone who spends longer picking garlic out of the holes than pressing it. Swing the handle back after pressing and the cleaning grid pushes leftover pulp out of the holes.",
+    "check": "The zinc body has some heft. The grid helps with residue but you still need to wash the press.",
+    "url": "https://www.amazon.co.uk/dp/B00HEZ888K?tag=handyhomefb-21",
+    "factoryPublishedOn": "2026-12-27",
+    "assetMode": "text-only"
   }
 ];
