@@ -1,16 +1,17 @@
 (() => {
   'use strict';
   const catalogue = window.HHP_PRODUCTS || [];
-  // Editorial pause, checked 22 Dec 2026. Recheck this ASIN before reinstating.
-  const paused = catalogue.filter(p => p.id === 'td-vonhaus-92-piece-tool-set' && p.url.includes('/dp/B01N7HENMW?'));
+  // Editorial pauses: VonHaus listing unavailable; four owner-retired accessory picks, 27 Dec 2026.
+  const pausedAsins = new Map([
+    ['td-vonhaus-92-piece-tool-set','B01N7HENMW'],
+    ['td-stanley-5m-tape-measure','B000Y8W54C'],
+    ['td-oxo-kitchen-herb-scissors','B000KILLXM'],
+    ['td-scrub-daddy-damp-duster','B0B2SD9ZXW'],
+    ['td-oxo-jar-opener','B09ZC55TP2']
+  ]);
+  const paused = catalogue.filter(p => pausedAsins.has(p.id) && p.url.includes('/dp/'+pausedAsins.get(p.id)+'?'));
   const products = catalogue.filter(p => !paused.includes(p));
-  const firstPicks = [
-    "td-oxo-tin-opener",
-    "karcher-wv1",
-    "td-scrub-daddy-damp-duster",
-    "td-stanley-5m-tape-measure",
-    "td-oxo-kitchen-herb-scissors"
-  ];
+  const firstPicks = ["karcher-wv1"];
   const ordered = [
     ...firstPicks.map(id => products.find(p => p.id === id)).filter(Boolean),
     ...products.filter(p => !firstPicks.includes(p.id))
