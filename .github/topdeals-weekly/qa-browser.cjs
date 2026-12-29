@@ -76,6 +76,24 @@ async function main() {
     const state=await evaluate(`({title:document.title, brokenImages:Array.from(document.images).filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)})`);
     assert.ok(state.title); assert.equal(state.brokenImages.length,0); results.push({route,...state});
   }
+  // Test the pilot product guide, including actual play/stop interaction at both viewport sizes.
+  for (const viewport of [{name:'desktop',width:1440,height:900,mobile:false},{name:'mobile',width:390,height:844,mobile:true}]) {
+    await send('Emulation.setDeviceMetricsOverride', {width:viewport.width,height:viewport.height,deviceScaleFactor:1,mobile:viewport.mobile});
+    await send('Page.navigate',{url:base+'guides/vax-spotwash-duo/'});
+    for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && !!document.getElementById('vax-play')")) break; await delay(100);}
+    await evaluate("Promise.all(Array.from(document.images, i=>i.decode().catch(()=>null)))");
+    const vax=await evaluate(`(() => {const button=document.querySelector('#vax-play'),demo=document.querySelector('#vax-demo');button.click();const play=demo.classList.contains('is-playing')&&demo.classList.contains('phase-spray')&&button.getAttribute('aria-pressed')==='true';button.click();const stop=!demo.classList.contains('is-playing')&&button.getAttribute('aria-pressed')==='false';return {heading:document.querySelector('h1').innerText,play,stop,svg:document.querySelectorAll('.vax-main svg').length,links:[...document.querySelectorAll('.vax-main a[rel~="sponsored"]')].map(a=>({asin:new URL(a.href).pathname,tag:new URL(a.href).searchParams.get('tag')})),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,brokenImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length};})()`);
+    assert.ok(vax.heading.includes('Sofa stains and spills.'),'Pilot heading missing');
+    assert.ok(vax.play&&vax.stop,'Animation play/stop failed');
+    assert.equal(vax.svg,4,'Illustrations missing');
+    assert.equal(vax.links.length,2);
+    assert.ok(vax.links.every(a=>a.asin==='/dp/B09RZPB79W'&&a.tag==='handyhomefb-21'),'Pilot affiliate link failed');
+    assert.equal(vax.brokenImages,0,'Pilot broken image');
+    assert.ok(vax.scrollWidth<=vax.width,'Pilot horizontal overflow');
+    results.push({route:'guides/vax-spotwash-duo/',viewport:viewport.name,...vax});
+    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(output,'vax-'+viewport.name+'.png'),Buffer.from(shot.data,'base64'));
+  }
   assert.deepEqual(errors, []);
   fs.writeFileSync(path.join(output,'results.json'), JSON.stringify({result:'pass',results,errors},null,2));
   console.log(JSON.stringify({result:'pass',results,errors}));
