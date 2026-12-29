@@ -81,8 +81,7 @@ async function main() {
     await send('Emulation.setDeviceMetricsOverride', {width:viewport.width,height:viewport.height,deviceScaleFactor:1,mobile:viewport.mobile});
     await send('Page.navigate',{url:base+'guides/vax-spotwash-duo/'});
     for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && !!document.getElementById('vax-play')")) break; await delay(100);}
-    await evaluate("Promise.all(Array.from(document.images, i=>i.decode().catch(()=>null)))");
-    await evaluate(`Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))`);
+    await evaluate(`Promise.race([Promise.all(Array.from(document.images, i=>{i.loading='eager';return i.decode().catch(()=>null)})),new Promise(resolve=>setTimeout(resolve,15000))])`);
     const vax=await evaluate(`(() => {const button=document.querySelector('#vax-play'),demo=document.querySelector('#vax-demo');button.click();const play=demo.classList.contains('is-playing')&&demo.classList.contains('phase-spray')&&button.getAttribute('aria-pressed')==='true';button.click();const stop=!demo.classList.contains('is-playing')&&button.getAttribute('aria-pressed')==='false';return {heading:document.querySelector('h1').innerText,play,stop,photos:document.querySelectorAll('.vax-tile img').length,demoPhoto:!!document.querySelector('.vax-photo-demo img')&&document.querySelectorAll('.vax-photo-marker').length===3,links:[...document.querySelectorAll('.vax-main a[rel~="sponsored"]')].map(a=>({asin:new URL(a.href).pathname,tag:new URL(a.href).searchParams.get('tag')})),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,brokenImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length};})()`);
     assert.ok(vax.heading.includes('Sofa stains and spills.'),'Pilot heading missing');
     assert.ok(vax.play&&vax.stop,'Animation play/stop failed');
