@@ -1,6 +1,6 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-28.
+Rolling seven days ending 2026-12-29.
 
 New products confirmed live: 2.
 - OXO Good Grips Vegetable Chopper with Easy-Pour Opening (td-oxo-easy-pour-591)
@@ -10,7 +10,7 @@ Traffic, affiliate clicks, sales and commission: unavailable until reporting is 
 Best-performing products: unavailable without per-product metrics.
 
 ## Latest queue state
-- Daily delivery: NOT_SCHEDULED
+- Daily delivery: BLOCKED_NO_ELIGIBLE_CANDIDATES
 - Confirmed new products this run: 0
 - Remaining distinct preverified candidates (not guaranteed stock): 0
 - Low-supply warning: REPLENISH BEFORE NEXT RUN
