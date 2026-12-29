@@ -17,7 +17,7 @@ Best-performing products: unavailable without per-product metrics.
 - Missed dated entries: none
 
 ## Automation errors
-None recorded in available runs.
+- 2026-12-29: live: failure
 
 ## Recommendations
 - Review candidate evidence and replenish the verified pool before it expires.
