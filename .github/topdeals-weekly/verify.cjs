@@ -32,6 +32,20 @@ async function verify() {
       'assets/photos/hero-kitchen-960.jpg','assets/photos/step-01-sort-kitchen.jpg',
       'assets/photos/step-02-measure-drawer.jpg','assets/photos/step-03-compare-organisers.jpg',
       'assets/photos/step-04-organised-drawer.jpg']) await get(file);
+  // Verify published buying guides, sitemap and the 15 scene images.
+  const sitemap=await get('sitemap.xml');
+  for(const [slug,id,asin] of [["ninja-dual-zone-76l","ninja-dual-zone","B0F4KGVW8P"],["oneisall-pg08","oneisall-pg08","B0FQTB3PC8"],["pro-breeze-12l-dehumidifier","probreeze-12l","B073XNK45P"],["lamicall-tyre-inflator","lamicall-inflator","B0FDWQRBVB"],["tefal-aerosteam","tefal-aerosteam","B0F2J4S6CD"]]) {
+    const route='guides/'+slug+'/';
+    const guide=await get(route);
+    assert.ok(html.includes('href="'+route+'"'), 'Homepage guide link missing '+slug);
+    assert.ok(sitemap.includes('https://gbugiel73.github.io/topdeals73/'+route), 'Sitemap route missing '+slug);
+    assert.ok(guide.includes('id="product-title"')&&guide.includes('https://www.amazon.co.uk/dp/'+asin+'?tag=handyhomefb-21'), 'Guide or affiliate link missing '+slug);
+    assert.equal((guide.match(/class="vax-tile"/g)||[]).length,3,slug+' scene count');
+  }
+  for(const file of ["assets/photos/ninja-guide-prepare.jpg","assets/photos/ninja-guide-sync.jpg","assets/photos/ninja-guide-serve.jpg","assets/photos/oneisall-pg08-intro.jpg","assets/photos/oneisall-pg08-brush.jpg","assets/photos/oneisall-pg08-sofa.jpg","assets/photos/guide-probreeze-condensation.jpg","assets/photos/guide-probreeze-laundry.jpg","assets/photos/guide-probreeze-controls.jpg","assets/photos/guide-lamicall-car.jpg","assets/photos/guide-lamicall-bicycle.jpg","assets/photos/guide-lamicall-gauge.jpg","assets/photos/guide-tefal-shirt.jpg","assets/photos/guide-tefal-blouse.jpg","assets/photos/guide-tefal-jacket.jpg"]){
+    const response=await fetch(new URL(file,base),{cache:'no-store'});assert.ok(response.ok&&response.headers.get('content-type')?.includes('image/jpeg'),file+' image unavailable');
+    const size=(await response.arrayBuffer()).byteLength;assert.ok(size>20000&&size<500000,file+' size unexpected');
+  }
   console.log(JSON.stringify({result:'live-verified',catalogueCount:products.length,selected:plan.selected.map(p=>p.id),affiliateClicksMade:false}));
 }
 (async()=>{

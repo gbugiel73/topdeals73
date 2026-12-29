@@ -94,6 +94,35 @@ async function main() {
     const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     fs.writeFileSync(path.join(output,'vax-'+viewport.name+'.png'),Buffer.from(shot.data,'base64'));
   }
+
+  // Product buying guides: every route, 3 photographs, correct affiliate links, mobile/desktop.
+  const guideTargets = [["ninja-dual-zone-76l","ninja-dual-zone","B0F4KGVW8P"],["oneisall-pg08","oneisall-pg08","B0FQTB3PC8"],["pro-breeze-12l-dehumidifier","probreeze-12l","B073XNK45P"],["lamicall-tyre-inflator","lamicall-inflator","B0FDWQRBVB"],["tefal-aerosteam","tefal-aerosteam","B0F2J4S6CD"]];
+  for (const viewport of [{name:'desktop',width:1440,height:900,mobile:false},{name:'mobile',width:390,height:844,mobile:true}]) {
+    await send('Emulation.setDeviceMetricsOverride',{width:viewport.width,height:viewport.height,deviceScaleFactor:1,mobile:viewport.mobile});
+    await send('Page.navigate',{url:base});
+    for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && !!document.querySelector('#spotlight .wow-card')"))break;await delay(100);}
+    for (const [slug,cardId,asin] of guideTargets) {
+      const count=await evaluate("Array.from(document.getElementById("+JSON.stringify(cardId)+").querySelectorAll('a')).filter(a=>new URL(a.href).pathname.endsWith('/guides/"+slug+"/')).length");
+      assert.equal(count,3,cardId+' must have photo, heading and guide links');
+    }
+    for (const [slug,cardId,asin] of guideTargets) {
+      const route='guides/'+slug+'/';
+      await send('Page.navigate',{url:base+route});
+      for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && location.pathname.endsWith("+JSON.stringify('/'+route)+") && !!document.getElementById('product-title')"))break;await delay(100);}
+      await evaluate("Promise.race([Promise.all(Array.from(document.images,i=>{i.loading='eager';return i.decode().catch(()=>null)})),new Promise(resolve=>setTimeout(resolve,15000))])");
+      const state=await evaluate("(()=>{const f=document.querySelector('.vax-faq details');f.querySelector('summary').click();return {heading:document.querySelector('h1').innerText,canonical:document.querySelector('link[rel=canonical]').href,faqOpened:f.open,photos:document.querySelectorAll('.vax-tile img').length,labels:document.querySelectorAll('.vax-art-label').length,links:[...document.querySelectorAll('main a[rel~=sponsored]')].map(a=>({asin:new URL(a.href).pathname,tag:new URL(a.href).searchParams.get('tag')})),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,brokenImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length,videos:document.querySelectorAll('video').length};})()");
+      assert.ok(state.heading.length>10,slug+' missing heading');
+      assert.equal(state.canonical,'https://gbugiel73.github.io/topdeals73/'+route,slug+' canonical');
+      assert.ok(state.faqOpened,slug+' FAQ failed');assert.equal(state.photos,3);assert.equal(state.labels,3);assert.equal(state.videos,0);
+      assert.equal(state.links.length,2);assert.ok(state.links.every(a=>a.asin==='/dp/'+asin&&a.tag==='handyhomefb-21'),slug+' affiliate links');
+      assert.ok(state.scrollWidth<=state.width,slug+' horizontal overflow');assert.equal(state.brokenImages,0,slug+' broken images');
+      results.push({route,viewport:viewport.name,...state});
+      await evaluate("document.getElementById('everyday-use').scrollIntoView({block:'start'});true");
+      const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      fs.writeFileSync(path.join(output,slug+'-'+viewport.name+'.png'),Buffer.from(shot.data,'base64'));
+    }
+  }
+
   assert.deepEqual(errors, []);
   fs.writeFileSync(path.join(output,'results.json'), JSON.stringify({result:'pass',results,errors},null,2));
   console.log(JSON.stringify({result:'pass',results,errors}));
