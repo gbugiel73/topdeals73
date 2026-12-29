@@ -76,17 +76,16 @@ async function main() {
     const state=await evaluate(`({title:document.title, brokenImages:Array.from(document.images).filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)})`);
     assert.ok(state.title); assert.equal(state.brokenImages.length,0); results.push({route,...state});
   }
-  // Test the pilot product guide, including actual play/stop interaction at both viewport sizes.
+  // Pilot guide: retired the rejected animation; three corrected static scenes and two CTAs.
   for (const viewport of [{name:'desktop',width:1440,height:900,mobile:false},{name:'mobile',width:390,height:844,mobile:true}]) {
     await send('Emulation.setDeviceMetricsOverride', {width:viewport.width,height:viewport.height,deviceScaleFactor:1,mobile:viewport.mobile});
     await send('Page.navigate',{url:base+'guides/vax-spotwash-duo/'});
-    for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && !!document.getElementById('vax-play')")) break; await delay(100);}
+    for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && !!document.getElementById('vax-title')")) break; await delay(100);}
     await evaluate(`Promise.race([Promise.all(Array.from(document.images, i=>{i.loading='eager';return i.decode().catch(()=>null)})),new Promise(resolve=>setTimeout(resolve,15000))])`);
-    const vax=await evaluate(`(async () => {const button=document.querySelector('#vax-play'),demo=document.querySelector('#vax-demo');button.click();const play=demo.classList.contains('is-playing')&&demo.classList.contains('phase-spray')&&button.getAttribute('aria-pressed')==='true';await new Promise(resolve=>setTimeout(resolve,3700));const second=demo.classList.contains('phase-loosen')&&Number(getComputedStyle(document.querySelector('.vax-frame-1')).opacity)>.9;await new Promise(resolve=>setTimeout(resolve,3000));const third=demo.classList.contains('phase-recover')&&Number(getComputedStyle(document.querySelector('.vax-frame-2')).opacity)>.9;button.click();const stop=!demo.classList.contains('is-playing')&&button.getAttribute('aria-pressed')==='false';return {heading:document.querySelector('h1').innerText,play,stop,second,third,frames:document.querySelectorAll('.vax-motion img').length,photos:document.querySelectorAll('.vax-tile img').length,demoPhoto:!!document.querySelector('.vax-photo-demo img')&&document.querySelectorAll('.vax-photo-marker').length===3,links:[...document.querySelectorAll('.vax-main a[rel~="sponsored"]')].map(a=>({asin:new URL(a.href).pathname,tag:new URL(a.href).searchParams.get('tag')})),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,brokenImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length};})()`);
+    const vax=await evaluate(`({heading:document.querySelector('h1').innerText,photos:document.querySelectorAll('.vax-tile img').length,animations:document.querySelectorAll('#vax-play, #vax-demo, video').length,ctaAfterPhotos:!!document.querySelector('#everyday-use .vax-buttons a[rel~="sponsored"]'),ctaAtBottom:!!document.querySelector('.vax-bottom a[rel~="sponsored"]'),links:[...document.querySelectorAll('.vax-main a[rel~="sponsored"]')].map(a=>({asin:new URL(a.href).pathname,tag:new URL(a.href).searchParams.get('tag')})),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,brokenImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length})`);
     assert.ok(vax.heading.includes('Sofa stains and spills.'),'Pilot heading missing');
-    assert.ok(vax.play&&vax.stop&&vax.second&&vax.third,'Animation did not display all three stages'); assert.equal(vax.frames,3,'Animation frame count');
-    assert.equal(vax.photos,3,'Three scenario images missing'); assert.ok(vax.demoPhoto,'Photoreal animation visual missing');
-    assert.equal(vax.links.length,2);
+    assert.equal(vax.photos,3,'Three scenario images missing'); assert.equal(vax.animations,0,'Rejected animation must be removed');
+    assert.equal(vax.links.length,2); assert.ok(vax.ctaAfterPhotos&&vax.ctaAtBottom,'Pilot CTA positions');
     assert.ok(vax.links.every(a=>a.asin==='/dp/B09RZPB79W'&&a.tag==='handyhomefb-21'),'Pilot affiliate link failed');
     assert.equal(vax.brokenImages,0,'Pilot broken image');
     assert.ok(vax.scrollWidth<=vax.width,'Pilot horizontal overflow');
