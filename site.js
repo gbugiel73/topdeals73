@@ -28,7 +28,7 @@
     const artwork = photo ? `<div class="product-art"><img src="${prefix}assets/photos/${esc(photo)}" width="720" height="480" loading="lazy" decoding="async" alt="${esc(p.alt || 'Kitchen scene')}"><span class="image-tag">AI illustration</span></div>` : '';
     item.innerHTML = `${artwork}
       <div class="product-copy"><span class="product-label">${esc(p.label)}</span>
-      <h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
+      <h3>${esc(p.seoTitle || p.name)}</h3>${p.seoTitle ? `<p><strong>${esc(p.name)}</strong></p>` : ''}<p>${esc(p.description)}</p>${p.seoContext ? `<p>${esc(p.seoContext)}</p>` : ''}
       <p class="before-buy"><strong>Check before buying</strong> ${esc(p.check)}</p>
       <a class="amazon-button" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener" aria-label="Check price on Amazon UK · Ad — ${esc(p.name)}, affiliate link, opens in a new tab">Check price on Amazon UK · Ad <span aria-hidden="true">↗</span></a></div>`;
     return item;
@@ -44,7 +44,7 @@
     const clear = document.querySelector('#clear');
     const normal = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
       .replace(/[-–‑]/g,' ').replace(/(\d)\s+(mm|cm|m|ml|l)\b/g,'$1$2').trim();
-    const words = ordered.map(p=>normal([p.name,p.label,p.description,p.check,...(p.tags||[p.category])].join(' ')));
+    const words = ordered.map(p=>normal([p.name,p.seoTitle||'',p.seoContext||'',p.label,p.description,p.check,...(p.tags||[p.category])].join(' ')));
     let active='all';
     function filter(key) {
       active=key;

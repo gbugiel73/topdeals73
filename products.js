@@ -15,7 +15,9 @@ window.HHP_PRODUCTS = [
       "kitchen",
       "small",
       "gadgets"
-    ]
+    ],
+    "seoTitle": "No worktop space for drying dishes?",
+    "seoContext": "An over-sink drying rack makes use of the sink gap in a compact kitchen and rolls away after washing up."
   },
   {
     "id": "td-v5-rack",
@@ -32,7 +34,9 @@ window.HHP_PRODUCTS = [
       "organising",
       "kitchen",
       "sink"
-    ]
+    ],
+    "seoTitle": "Clutter around under-sink pipes: two-layer storage",
+    "seoContext": "A narrow cupboard shelf can organise sponges and cloths beside plumbing without using the whole cupboard floor."
   },
   {
     "id": "td-v5-copco",
@@ -50,7 +54,9 @@ window.HHP_PRODUCTS = [
       "kitchen",
       "small",
       "spices"
-    ]
+    ],
+    "seoTitle": "Spice jars hidden at the back of a cupboard",
+    "seoContext": "A tiered spice organiser makes the rear row easier to see when choosing herbs and seasonings."
   },
   {
     "id": "td-v5-trays",
@@ -67,7 +73,9 @@ window.HHP_PRODUCTS = [
       "organising",
       "kitchen",
       "small"
-    ]
+    ],
+    "seoTitle": "Baking trays and pan lids piled in a cupboard",
+    "seoContext": "An adjustable bakeware rack keeps suitable oven trays, tins and lids upright rather than in a heavy stack."
   },
   {
     "id": "td-v5-lifewit",
@@ -85,7 +93,9 @@ window.HHP_PRODUCTS = [
       "kitchen",
       "small",
       "spices"
-    ]
+    ],
+    "seoTitle": "Spices in a crowded kitchen drawer",
+    "seoContext": "Angled spice storage is a practical option for seeing jar labels in a shallow drawer."
   },
   {
     "id": "td-v5-baskets",
@@ -102,7 +112,9 @@ window.HHP_PRODUCTS = [
       "organising",
       "kitchen",
       "sink"
-    ]
+    ],
+    "seoTitle": "Wasted space inside cupboard doors",
+    "seoContext": "Door-mounted storage baskets give small, lightweight cleaning accessories another place to live."
   },
   {
     "id": "td-v5-wrap",
@@ -119,7 +131,9 @@ window.HHP_PRODUCTS = [
       "organising",
       "kitchen",
       "small"
-    ]
+    ],
+    "seoTitle": "Foil and cling film taking over a drawer",
+    "seoContext": "An under-shelf kitchen organiser can move suitable food-wrap boxes into an unused cupboard gap."
   },
   {
     "id": "td-v5-turn",
@@ -137,7 +151,9 @@ window.HHP_PRODUCTS = [
       "kitchen",
       "small",
       "spices"
-    ]
+    ],
+    "seoTitle": "Hard-to-reach jars in deep kitchen cupboards",
+    "seoContext": "A rotating cupboard organiser brings small containers towards the front without repeatedly moving the front row."
   },
   {
     "id": "td-v5-tidy",
@@ -154,7 +170,9 @@ window.HHP_PRODUCTS = [
       "cleaning",
       "kitchen",
       "small"
-    ]
+    ],
+    "seoTitle": "Wet sponges and brushes cluttering the sink",
+    "seoContext": "A tiered sink caddy gives washing-up accessories a designated spot beside the taps."
   },
   {
     "id": "td-v5-packet",
@@ -171,7 +189,9 @@ window.HHP_PRODUCTS = [
       "organising",
       "kitchen",
       "small"
-    ]
+    ],
+    "seoTitle": "Food sachets disappearing in a messy pantry",
+    "seoContext": "A divided packet organiser helps group seasoning, sauce and meal sachets so they are easier to find."
   },
   {
     "id": "drawerstore-compact",
@@ -188,7 +208,9 @@ window.HHP_PRODUCTS = [
       "organising",
       "kitchen",
       "small"
-    ]
+    ],
+    "seoTitle": "Cutlery overflowing a narrow kitchen drawer",
+    "seoContext": "Stacked cutlery slots can make better use of a narrow drawer than a conventional side-by-side layout."
   },
   {
     "id": "command-medium-strips",
@@ -203,7 +225,9 @@ window.HHP_PRODUCTS = [
     "alt": "Framed botanical prints on a hallway wall",
     "tags": [
       "walls"
-    ]
+    ],
+    "seoTitle": "Picture hanging without drilling suitable walls",
+    "seoContext": "Removable picture hanging strips are an option for compatible frames and surfaces when you want to avoid drill holes."
   },
   {
     "id": "tesamoll-e-profile",
@@ -218,7 +242,9 @@ window.HHP_PRODUCTS = [
     "alt": "A coil of brown draught strip on a windowsill",
     "tags": [
       "draughts"
-    ]
+    ],
+    "seoTitle": "Cold draughts around suitable windows and doors",
+    "seoContext": "A self-adhesive draught excluder can help close a correctly measured gap without blocking necessary ventilation."
   },
   {
     "id": "karcher-wv1",
@@ -234,7 +260,9 @@ window.HHP_PRODUCTS = [
     "tags": [
       "cleaning",
       "gadgets"
-    ]
+    ],
+    "seoTitle": "Water droplets on windows: quick glass clean-up",
+    "seoContext": "A window vacuum collects surface moisture after cleaning or on wet glass; address persistent condensation separately."
   },
   {
     "id": "td-oxo-kitchen-herb-scissors",
@@ -265,7 +293,9 @@ window.HHP_PRODUCTS = [
     "alt": "A rubber brush on a sofa with a cat in the background",
     "tags": [
       "cleaning"
-    ]
+    ],
+    "seoTitle": "Pet hair on the sofa: reusable fabric clean-up",
+    "seoContext": "For loose cat or dog hair on suitable upholstery and carpet, compare a handheld pet-hair remover with disposable lint rollers."
   },
   {
     "id": "td-stanley-5m-tape-measure",
@@ -297,7 +327,9 @@ window.HHP_PRODUCTS = [
       "cleaning",
       "kitchen",
       "gadgets"
-    ]
+    ],
+    "seoTitle": "Washing up without holding a soapy sponge",
+    "seoContext": "A soap-dispensing dish wand brings washing-up liquid and a compatible sponge head together in one handle."
   },
   {
     "id": "td-joseph-joseph-lid-holders",
@@ -314,7 +346,9 @@ window.HHP_PRODUCTS = [
       "organising",
       "kitchen",
       "small"
-    ]
+    ],
+    "seoTitle": "Pan lids falling over in a kitchen cupboard",
+    "seoContext": "Inside-door lid organisers can free up cookware storage where the mounting surface and lid sizes are suitable."
   },
   {
     "id": "td-oxo-tin-opener",
@@ -330,7 +364,9 @@ window.HHP_PRODUCTS = [
     "tags": [
       "kitchen",
       "gadgets"
-    ]
+    ],
+    "seoTitle": "Awkward tin lids: a wider, cushioned grip",
+    "seoContext": "A manual tin opener with a broad handle may suit cooks who find narrow handles uncomfortable."
   },
   {
     "id": "td-vonhaus-92-piece-tool-set",
@@ -360,7 +396,9 @@ window.HHP_PRODUCTS = [
     "alt": "A hand squeegee beside a wet shower screen",
     "tags": [
       "cleaning"
-    ]
+    ],
+    "seoTitle": "Water streaks on shower glass",
+    "seoContext": "A handheld shower squeegee can collect water from compatible glass after rinsing or cleaning."
   },
   {
     "id": "td-oxo-jar-opener",
@@ -391,7 +429,9 @@ window.HHP_PRODUCTS = [
     "alt": "Textured microfibre pad on a worktop",
     "tags": [
       "cleaning"
-    ]
+    ],
+    "seoTitle": "Small kitchen spills: quick surface wipe-downs",
+    "seoContext": "A reusable microfibre cleaning pad is an alternative to a full-size cloth for everyday compatible surfaces."
   },
   {
     "id": "td-joseph-joseph-under-sink-caddy",
@@ -408,7 +448,9 @@ window.HHP_PRODUCTS = [
       "organising",
       "kitchen",
       "sink"
-    ]
+    ],
+    "seoTitle": "Cleaning bottles stuck at the back of a cupboard",
+    "seoContext": "A wheeled under-sink caddy helps keep suitable bottles and small supplies together and easier to reach."
   },
   {
     "id": "td-oxo-compact-dustpan-brush",
@@ -423,7 +465,9 @@ window.HHP_PRODUCTS = [
     "alt": "Small brush and dustpan with crumbs",
     "tags": [
       "cleaning"
-    ]
+    ],
+    "seoTitle": "Crumbs on worktops: compact dry-spill clean-up",
+    "seoContext": "A small dustpan and brush can collect dry crumbs from a kitchen bench without bringing out a full-size broom."
   },
   {
     "id": "td-joseph-joseph-cupboardstore-spice-rack",
@@ -441,7 +485,9 @@ window.HHP_PRODUCTS = [
       "kitchen",
       "small",
       "spices"
-    ]
+    ],
+    "seoTitle": "Small spice jars taking up cupboard shelf space",
+    "seoContext": "An under-shelf spice rack uses the available gap beneath a compatible shelf and brings jars into view."
   },
   {
     "id": "td-scrub-daddy-damp-duster",
@@ -468,7 +514,9 @@ window.HHP_PRODUCTS = [
     "url": "https://www.amazon.co.uk/dp/B003M8GMS6?tag=handyhomefb-21",
     "factoryPublishedOn": "2026-12-18",
     "scene": "oxo-detail-brushes",
-    "alt": "AI illustration of two differently sized orange and black detail-cleaning brushes beside a sink"
+    "alt": "AI illustration of two differently sized orange and black detail-cleaning brushes beside a sink",
+    "seoTitle": "Dirt in grout lines and narrow corners",
+    "seoContext": "A detail cleaning brush set is useful to consider for suitable grout, edges and hard-to-reach gaps."
   },
   {
     "id": "td-oxo-pop-square-short-1l",
@@ -480,7 +528,9 @@ window.HHP_PRODUCTS = [
     "url": "https://www.amazon.co.uk/dp/B077VLKNW6?tag=handyhomefb-21",
     "factoryPublishedOn": "2026-12-18",
     "scene": "oxo-pop-1l",
-    "alt": "AI illustration of oats in a compact clear square pantry container with a white push-button lid"
+    "alt": "AI illustration of oats in a compact clear square pantry container with a white push-button lid",
+    "seoTitle": "Small pantry ingredients in untidy packets",
+    "seoContext": "A clear, compact food storage container helps identify dry pantry ingredients at a glance."
   },
   {
     "id": "td-oxo-easy-pour-591",
@@ -491,7 +541,9 @@ window.HHP_PRODUCTS = [
     "check": "Firm veg may take a hard push. Cut large pieces down first and clear the grid after use.",
     "url": "https://www.amazon.co.uk/dp/B01BKWJ86I?tag=handyhomefb-21",
     "factoryPublishedOn": "2026-12-27",
-    "assetMode": "text-only"
+    "assetMode": "text-only",
+    "seoTitle": "Vegetables taking too long to chop by hand",
+    "seoContext": "A manual vegetable chopper with a collection box is useful for suitable onions and firm vegetables prepared in smaller pieces."
   },
   {
     "id": "td-oxo-garlic-built-in",
@@ -502,6 +554,8 @@ window.HHP_PRODUCTS = [
     "check": "The zinc body has some heft. The grid helps with residue but you still need to wash the press.",
     "url": "https://www.amazon.co.uk/dp/B00HEZ888K?tag=handyhomefb-21",
     "factoryPublishedOn": "2026-12-27",
-    "assetMode": "text-only"
+    "assetMode": "text-only",
+    "seoTitle": "Garlic stuck in the holes of a press",
+    "seoContext": "A garlic press with a built-in cleaning grid helps lift pulp after pressing, before normal washing."
   }
 ];
