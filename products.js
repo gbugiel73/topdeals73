@@ -17,7 +17,8 @@ window.HHP_PRODUCTS = [
       "gadgets"
     ],
     "seoTitle": "No worktop space for drying dishes?",
-    "seoContext": "An over-sink drying rack makes use of the sink gap in a compact kitchen and rolls away after washing up."
+    "seoContext": "An over-sink drying rack makes use of the sink gap in a compact kitchen and rolls away after washing up.",
+    "guideSlug": "tomorotec-roll-up-dish-drying-rack"
   },
   {
     "id": "td-v5-rack",
@@ -36,7 +37,8 @@ window.HHP_PRODUCTS = [
       "sink"
     ],
     "seoTitle": "Clutter around under-sink pipes: two-layer storage",
-    "seoContext": "A narrow cupboard shelf can organise sponges and cloths beside plumbing without using the whole cupboard floor."
+    "seoContext": "A narrow cupboard shelf can organise sponges and cloths beside plumbing without using the whole cupboard floor.",
+    "guideSlug": "songmics-glora-under-sink-organiser"
   },
   {
     "id": "td-v5-copco",
@@ -56,7 +58,8 @@ window.HHP_PRODUCTS = [
       "spices"
     ],
     "seoTitle": "Spice jars hidden at the back of a cupboard",
-    "seoContext": "A tiered spice organiser makes the rear row easier to see when choosing herbs and seasonings."
+    "seoContext": "A tiered spice organiser makes the rear row easier to see when choosing herbs and seasonings.",
+    "guideSlug": "copco-three-tier-spice-rack"
   },
   {
     "id": "td-v5-trays",
@@ -75,7 +78,8 @@ window.HHP_PRODUCTS = [
       "small"
     ],
     "seoTitle": "Baking trays and pan lids piled in a cupboard",
-    "seoContext": "An adjustable bakeware rack keeps suitable oven trays, tins and lids upright rather than in a heavy stack."
+    "seoContext": "An adjustable bakeware rack keeps suitable oven trays, tins and lids upright rather than in a heavy stack.",
+    "guideSlug": "joseph-joseph-drawerstore-cookware"
   },
   {
     "id": "td-v5-lifewit",
@@ -95,7 +99,8 @@ window.HHP_PRODUCTS = [
       "spices"
     ],
     "seoTitle": "Spices in a crowded kitchen drawer",
-    "seoContext": "Angled spice storage is a practical option for seeing jar labels in a shallow drawer."
+    "seoContext": "Angled spice storage is a practical option for seeing jar labels in a shallow drawer.",
+    "guideSlug": "lifewit-spice-drawer-organiser"
   },
   {
     "id": "td-v5-baskets",
