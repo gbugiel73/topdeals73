@@ -96,7 +96,7 @@ async function main() {
   }
 
   // Product buying guides: every route, 3 photographs, correct affiliate links, mobile/desktop.
-  const guideTargets = [["ninja-dual-zone-76l","ninja-dual-zone","B0F4KGVW8P"],["oneisall-pg08","oneisall-pg08","B0FQTB3PC8"],["pro-breeze-12l-dehumidifier","probreeze-12l","B073XNK45P"],["lamicall-tyre-inflator","lamicall-inflator","B0FDWQRBVB"],["tefal-aerosteam","tefal-aerosteam","B0F2J4S6CD"]];
+  const guideTargets = [["ninja-dual-zone-76l","ninja-dual-zone","B0F4KGVW8P"],["oneisall-pg08","oneisall-pg08","B0FQTB3PC8"],["pro-breeze-12l-dehumidifier","probreeze-12l","B073XNK45P"],["lamicall-tyre-inflator","lamicall-inflator","B0FDWQRBVB"],["tefal-aerosteam","tefal-aerosteam","B0F2J4S6CD"],["nutribullet-900","nutribullet-900","B01N39HGLD"],["bonsenkitchen-sealer","bonsenkitchen-sealer","B0FSQ2LYV2"],["karcher-k2-classic","karcher-k2","B0CNPMFV35"],["tefal-ingenio-serenity","tefal-ingenio","B0FGY45H19"],["shark-lift-away","shark-lift-away","B08CKWG1L9"]];
   for (const viewport of [{name:'desktop',width:1440,height:900,mobile:false},{name:'mobile',width:390,height:844,mobile:true}]) {
     await send('Emulation.setDeviceMetricsOverride',{width:viewport.width,height:viewport.height,deviceScaleFactor:1,mobile:viewport.mobile});
     await send('Page.navigate',{url:base});
@@ -110,11 +110,11 @@ async function main() {
       await send('Page.navigate',{url:base+route});
       for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && location.pathname.endsWith("+JSON.stringify('/'+route)+") && !!document.getElementById('product-title')"))break;await delay(100);}
       await evaluate("Promise.race([Promise.all(Array.from(document.images,i=>{i.loading='eager';return i.decode().catch(()=>null)})),new Promise(resolve=>setTimeout(resolve,15000))])");
-      const state=await evaluate("(()=>{const f=document.querySelector('.vax-faq details');f.querySelector('summary').click();return {heading:document.querySelector('h1').innerText,canonical:document.querySelector('link[rel=canonical]').href,faqOpened:f.open,photos:document.querySelectorAll('.vax-tile img').length,labels:document.querySelectorAll('.vax-art-label').length,links:[...document.querySelectorAll('main a[rel~=sponsored]')].map(a=>({asin:new URL(a.href).pathname,tag:new URL(a.href).searchParams.get('tag')})),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,brokenImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length,videos:document.querySelectorAll('video').length};})()");
+      const state=await evaluate("(()=>{const f=document.querySelector('.vax-faq details');f.querySelector('summary').click();return {heading:document.querySelector('h1').innerText,canonical:document.querySelector('link[rel=canonical]').href,faqOpened:f.open,photos:document.querySelectorAll('.vax-tile img').length,ctaAfterPhotos:!!document.querySelector('#everyday-use .vax-three + .vax-buttons a[rel~=sponsored]'),ctaAtBottom:!!document.querySelector('.vax-bottom a[rel~=sponsored]'),labels:document.querySelectorAll('.vax-art-label').length,links:[...document.querySelectorAll('main a[rel~=sponsored]')].map(a=>({asin:new URL(a.href).pathname,tag:new URL(a.href).searchParams.get('tag')})),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,brokenImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length,videos:document.querySelectorAll('video').length};})()");
       assert.ok(state.heading.length>10,slug+' missing heading');
       assert.equal(state.canonical,'https://gbugiel73.github.io/topdeals73/'+route,slug+' canonical');
       assert.ok(state.faqOpened,slug+' FAQ failed');assert.equal(state.photos,3);assert.equal(state.labels,3);assert.equal(state.videos,0);
-      assert.equal(state.links.length,2);assert.ok(state.links.every(a=>a.asin==='/dp/'+asin&&a.tag==='handyhomefb-21'),slug+' affiliate links');
+      assert.equal(state.links.length,2);assert.ok(state.ctaAfterPhotos && state.ctaAtBottom,slug+' CTA positions');assert.ok(state.links.every(a=>a.asin==='/dp/'+asin&&a.tag==='handyhomefb-21'),slug+' affiliate links');
       assert.ok(state.scrollWidth<=state.width,slug+' horizontal overflow');assert.equal(state.brokenImages,0,slug+' broken images');
       results.push({route,viewport:viewport.name,...state});
       await evaluate("document.getElementById('everyday-use').scrollIntoView({block:'start'});true");
