@@ -96,7 +96,7 @@ async function main() {
   }
 
   // Product buying guides: every route, 3 photographs, correct affiliate links, mobile/desktop.
-  const guideTargets = [["ninja-dual-zone-76l","ninja-dual-zone","B0F4KGVW8P"],["oneisall-pg08","oneisall-pg08","B0FQTB3PC8"],["pro-breeze-12l-dehumidifier","probreeze-12l","B073XNK45P"],["lamicall-tyre-inflator","lamicall-inflator","B0FDWQRBVB"],["tefal-aerosteam","tefal-aerosteam","B0F2J4S6CD"],["nutribullet-900","nutribullet-900","B01N39HGLD"],["bonsenkitchen-sealer","bonsenkitchen-sealer","B0FSQ2LYV2"],["karcher-k2-classic","karcher-k2","B0CNPMFV35"],["tefal-ingenio-serenity","tefal-ingenio","B0FGY45H19"],["shark-lift-away","shark-lift-away","B08CKWG1L9"]];
+  const guideTargets = [["ninja-dual-zone-76l","ninja-dual-zone","B0F4KGVW8P"],["oneisall-pg08","oneisall-pg08","B0FQTB3PC8"],["pro-breeze-12l-dehumidifier","probreeze-12l","B073XNK45P"],["lamicall-tyre-inflator","lamicall-inflator","B0FDWQRBVB"],["tefal-aerosteam","tefal-aerosteam","B0F2J4S6CD"],["nutribullet-900","nutribullet-900","B01N39HGLD"],["bonsenkitchen-sealer","bonsenkitchen-sealer","B0FSQ2LYV2"],["karcher-k2-classic","karcher-k2","B0CNPMFV35"],["tefal-ingenio-serenity","tefal-ingenio","B0FGY45H19"],["shark-lift-away","shark-lift-away","B08CKWG1L9"],["vax-rapid-power-revive","vax-revive","B07KBLRTGB"],["jbl-charge-6","jbl-charge-6","B0DXKNBQS6"],["kindle-colorsoft","kindle-colorsoft","B0CX8MQF7R"],["apple-airpods-5","airpods-5","B0HJB781TY"],["karcher-wv1","product-karcher-wv1","B0CH3JRYX1"]];
   for (const viewport of [{name:'desktop',width:1440,height:900,mobile:false},{name:'mobile',width:390,height:844,mobile:true}]) {
     await send('Emulation.setDeviceMetricsOverride',{width:viewport.width,height:viewport.height,deviceScaleFactor:1,mobile:viewport.mobile});
     await send('Page.navigate',{url:base});
@@ -123,6 +123,12 @@ async function main() {
     }
   }
 
+  // Validate optional analytics preferences locally without sending tracker requests.
+  await send('Page.navigate',{url:base});
+  for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && !!document.getElementById('td-analytics-notice')"))break;await delay(100);}
+  const analyticsChoice=await evaluate("(()=>{const n=document.getElementById('td-analytics-notice');const f=document.getElementById('td-analytics-settings');if(!n||!f)return null;const b=[...n.querySelectorAll('button')];b[1].click();const denied=localStorage.getItem('topdeals73_analytics_choice_v1')==='deny'&&n.hidden;f.click();const reopened=!n.hidden;b[0].click();const allowed=localStorage.getItem('topdeals73_analytics_choice_v1')==='allow';f.click();b[1].click();return {denied,reopened,allowed,externalScript:!!document.querySelector('script[src*=\"cloud.umami.is\"]')};})()");
+  assert.ok(analyticsChoice && analyticsChoice.denied && analyticsChoice.reopened && analyticsChoice.allowed && !analyticsChoice.externalScript,'Analytics choice/local no-tracking test failed');
+  results.push({route:'analytics-consent-local',...analyticsChoice});
   assert.deepEqual(errors, []);
   fs.writeFileSync(path.join(output,'results.json'), JSON.stringify({result:'pass',results,errors},null,2));
   console.log(JSON.stringify({result:'pass',results,errors}));

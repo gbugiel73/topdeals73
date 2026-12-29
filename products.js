@@ -262,7 +262,8 @@ window.HHP_PRODUCTS = [
       "gadgets"
     ],
     "seoTitle": "Water droplets on windows: quick glass clean-up",
-    "seoContext": "A window vacuum collects surface moisture after cleaning or on wet glass; address persistent condensation separately."
+    "seoContext": "A window vacuum collects surface moisture after cleaning or on wet glass; address persistent condensation separately.",
+    "guideSlug": "karcher-wv1"
   },
   {
     "id": "td-oxo-kitchen-herb-scissors",

@@ -25,12 +25,14 @@
     item.dataset.category = p.category;
     item.dataset.tags = (p.tags || [p.category]).join(' ');
     const photo = p.scene && p.scene+'.webp';
-    const artwork = photo ? `<div class="product-art"><img src="${prefix}assets/photos/${esc(photo)}" width="720" height="480" loading="lazy" decoding="async" alt="${esc(p.alt || 'Kitchen scene')}"><span class="image-tag">AI illustration</span></div>` : '';
+    const guideUrl = p.guideSlug && /^[a-z0-9-]+$/.test(p.guideSlug) ? prefix+'guides/'+p.guideSlug+'/' : '';
+    const guideWrap = content => guideUrl ? `<a href="${esc(guideUrl)}" aria-label="Open ${esc(p.name)} buying guide">${content}</a>` : content;
+    const artwork = photo ? `<div class="product-art">${guideWrap(`<img src="${prefix}assets/photos/${esc(photo)}" width="720" height="480" loading="lazy" decoding="async" alt="${esc(p.alt || 'Kitchen scene')}">`)}<span class="image-tag">AI illustration</span></div>` : '';
     item.innerHTML = `${artwork}
       <div class="product-copy"><span class="product-label">${esc(p.label)}</span>
-      <h3>${esc(p.seoTitle || p.name)}</h3>${p.seoTitle ? `<p><strong>${esc(p.name)}</strong></p>` : ''}<p>${esc(p.description)}</p>${p.seoContext ? `<p>${esc(p.seoContext)}</p>` : ''}
+      <h3>${guideUrl?'<a href="'+esc(guideUrl)+'" style="color:inherit;text-decoration:underline;text-underline-offset:4px">'+esc(p.seoTitle||p.name)+'</a>':esc(p.seoTitle || p.name)}</h3>${p.seoTitle ? `<p><strong>${esc(p.name)}</strong></p>` : ''}<p>${esc(p.description)}</p>${p.seoContext ? `<p>${esc(p.seoContext)}</p>` : ''}
       <p class="before-buy"><strong>Check before buying</strong> ${esc(p.check)}</p>
-      <a class="amazon-button" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener" aria-label="Check price on Amazon UK · Ad — ${esc(p.name)}, affiliate link, opens in a new tab">Check price on Amazon UK · Ad <span aria-hidden="true">↗</span></a></div>`;
+      ${guideUrl?'<a href="'+esc(guideUrl)+'" class="text-link" style="display:inline-block;margin-bottom:12px;font-weight:700">Explore the buying guide →</a>':''}<a class="amazon-button" href="${esc(p.url)}" target="_blank" rel="sponsored nofollow noopener" aria-label="Check price on Amazon UK · Ad — ${esc(p.name)}, affiliate link, opens in a new tab">Check price on Amazon UK · Ad <span aria-hidden="true">↗</span></a></div>`;
     return item;
   }
   const guide = document.querySelector('#guide-products');
