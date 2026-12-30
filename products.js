@@ -164,13 +164,13 @@ window.HHP_PRODUCTS = [
   },
   {
     "id": "td-v5-tidy",
-    "scene": "tidy",
+    "scene": "joseph-joseph-sinkstore-tiered-sink-tidy-card",
     "name": "Joseph Joseph SinkStore Tiered Sink Tidy",
     "category": "cleaning",
     "label": "Washing-up corner",
-    "description": "Stand a brush and sponge by the sink so damp tools can dry outside the closed cupboard.",
-    "check": "Measure the strip of worktop beside your taps. Leave enough space to lift the caddy for cleaning.",
-    "alt": "Washing-up brush and sponge in a small sink-side stand",
+    "description": "Keep a compatible washing-up bottle, brush and sponge together beside the sink. The tiered caddy has three compartments and collects drips for emptying.",
+    "check": "Measure the available worktop and bottle width; leave room to lift out tools and clean the caddy.",
+    "alt": "Hand lifting a sponge from a three-compartment grey sink-side tidy",
     "topic": "sink",
     "url": "https://www.amazon.co.uk/dp/B0CQTGJ3J8?tag=handyhomefb-21",
     "tags": [
@@ -179,17 +179,18 @@ window.HHP_PRODUCTS = [
       "small"
     ],
     "seoTitle": "Wet sponges and brushes cluttering the sink",
-    "seoContext": "A tiered sink caddy gives washing-up accessories a designated spot beside the taps."
+    "seoContext": "A designated washing-up corner keeps tools together; empty collected water and let damp accessories air properly.",
+    "guideSlug": "joseph-joseph-sinkstore-tiered-sink-tidy"
   },
   {
     "id": "td-v5-packet",
-    "scene": "packet",
+    "scene": "joseph-joseph-food-packet-organiser-card",
     "name": "Joseph Joseph CupboardStore Food Packet Organiser",
     "category": "organising",
     "label": "Pantry staples",
-    "description": "File sachets upright and group them by meal so a half-used packet no longer disappears behind the tins.",
-    "check": "Check your widest packet and the shelf clearance. Leave room to flick through the tops.",
-    "alt": "Paper sachets filed upright in a narrow divided tray",
+    "description": "Keep a few small, flat food packets visible in two shallow adhesive-mounted storage pockets inside a suitable cupboard door.",
+    "check": "Measure the door (manufacturer minimum 27 cm), each packet, the door finish and the full clearance before fitting.",
+    "alt": "Hand placing a small seasoning sachet in a shallow cupboard-door pocket",
     "topic": "small",
     "url": "https://www.amazon.co.uk/dp/B0H467FNKK?tag=handyhomefb-21",
     "tags": [
@@ -197,8 +198,9 @@ window.HHP_PRODUCTS = [
       "kitchen",
       "small"
     ],
-    "seoTitle": "Food sachets disappearing in a messy pantry",
-    "seoContext": "A divided packet organiser helps group seasoning, sauce and meal sachets so they are easier to find."
+    "seoTitle": "Food sachets lost behind pantry jars",
+    "seoContext": "Slim door-mounted pockets can make suitable seasoning sachets and snack packets easier to find without taking up shelf space.",
+    "guideSlug": "joseph-joseph-food-packet-organiser"
   },
   {
     "id": "drawerstore-compact",
@@ -352,15 +354,16 @@ window.HHP_PRODUCTS = [
     "check": "Measure the available clearance and check the mounting surface instructions; adhesive removal may affect some finishes.",
     "url": "https://www.amazon.co.uk/dp/B0C61Y7RPB?tag=handyhomefb-21",
     "art": "lid-holders",
-    "scene": "lids",
-    "alt": "Pan lids stored inside a cupboard door",
+    "scene": "joseph-joseph-duo-lid-holders-card",
+    "alt": "Cookware lid held by a grey adhesive holder inside a cupboard door",
     "tags": [
       "organising",
       "kitchen",
       "small"
     ],
     "seoTitle": "Pan lids falling over in a kitchen cupboard",
-    "seoContext": "Inside-door lid organisers can free up cookware storage where the mounting surface and lid sizes are suitable."
+    "seoContext": "Inside-door lid organisers can free up cookware storage where the mounting surface and lid sizes are suitable.",
+    "guideSlug": "joseph-joseph-duo-lid-holders"
   },
   {
     "id": "td-oxo-tin-opener",
@@ -456,15 +459,16 @@ window.HHP_PRODUCTS = [
     "check": "Measure cupboard height and depth, including pipes, hinges and the wheel path, before choosing it.",
     "url": "https://www.amazon.co.uk/dp/B08QH23M2P?tag=handyhomefb-21",
     "factoryPublishedOn": "2026-12-16",
-    "scene": "trolley",
-    "alt": "A low caddy in an open under-sink cupboard",
+    "scene": "joseph-joseph-under-sink-caddy-card",
+    "alt": "Hand pulling a wheeled grey cleaning caddy forward beside under-sink pipes",
     "tags": [
       "organising",
       "kitchen",
       "sink"
     ],
     "seoTitle": "Cleaning bottles stuck at the back of a cupboard",
-    "seoContext": "A wheeled under-sink caddy helps keep suitable bottles and small supplies together and easier to reach."
+    "seoContext": "A wheeled under-sink caddy helps keep suitable bottles and small supplies together and easier to reach.",
+    "guideSlug": "joseph-joseph-under-sink-caddy"
   },
   {
     "id": "td-oxo-compact-dustpan-brush",
@@ -493,8 +497,8 @@ window.HHP_PRODUCTS = [
     "check": "Check the shelf thickness, clearance and jar sizes against the current product details before ordering.",
     "url": "https://www.amazon.co.uk/dp/B07R4P8JT6?tag=handyhomefb-21",
     "factoryPublishedOn": "2026-12-17",
-    "scene": "undershelf",
-    "alt": "A spice tray slung under a shelf",
+    "scene": "joseph-joseph-under-shelf-spice-rack-card",
+    "alt": "Hand pulling the spice rack down from beneath an internal cupboard shelf",
     "tags": [
       "organising",
       "kitchen",
@@ -502,7 +506,8 @@ window.HHP_PRODUCTS = [
       "spices"
     ],
     "seoTitle": "Small spice jars taking up cupboard shelf space",
-    "seoContext": "An under-shelf spice rack uses the available gap beneath a compatible shelf and brings jars into view."
+    "seoContext": "An under-shelf spice rack uses the available gap beneath a compatible shelf and brings jars into view.",
+    "guideSlug": "joseph-joseph-under-shelf-spice-rack"
   },
   {
     "id": "td-scrub-daddy-damp-duster",
