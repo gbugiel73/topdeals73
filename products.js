@@ -232,7 +232,8 @@ window.HHP_PRODUCTS = [
       "walls"
     ],
     "seoTitle": "Picture hanging without drilling suitable walls",
-    "seoContext": "Removable picture hanging strips are an option for compatible frames and surfaces when you want to avoid drill holes."
+    "seoContext": "Removable picture hanging strips are an option for compatible frames and surfaces when you want to avoid drill holes.",
+    "guideSlug": "command-medium-picture-hanging-strips"
   },
   {
     "id": "tesamoll-e-profile",
@@ -249,7 +250,8 @@ window.HHP_PRODUCTS = [
       "draughts"
     ],
     "seoTitle": "Cold draughts around suitable windows and doors",
-    "seoContext": "A self-adhesive draught excluder can help close a correctly measured gap without blocking necessary ventilation."
+    "seoContext": "A self-adhesive draught excluder can help close a correctly measured gap without blocking necessary ventilation.",
+    "guideSlug": "tesamoll-e-profile"
   },
   {
     "id": "karcher-wv1",
@@ -301,7 +303,8 @@ window.HHP_PRODUCTS = [
       "cleaning"
     ],
     "seoTitle": "Pet hair on the sofa: reusable fabric clean-up",
-    "seoContext": "For loose cat or dog hair on suitable upholstery and carpet, compare a handheld pet-hair remover with disposable lint rollers."
+    "seoContext": "For loose cat or dog hair on suitable upholstery and carpet, compare a handheld pet-hair remover with disposable lint rollers.",
+    "guideSlug": "vileda-petpro-electrostatic-brush"
   },
   {
     "id": "td-stanley-5m-tape-measure",
@@ -335,7 +338,8 @@ window.HHP_PRODUCTS = [
       "gadgets"
     ],
     "seoTitle": "Washing up without holding a soapy sponge",
-    "seoContext": "A soap-dispensing dish wand brings washing-up liquid and a compatible sponge head together in one handle."
+    "seoContext": "A soap-dispensing dish wand brings washing-up liquid and a compatible sponge head together in one handle.",
+    "guideSlug": "scrub-daddy-dish-wand"
   },
   {
     "id": "td-joseph-joseph-lid-holders",
@@ -404,7 +408,8 @@ window.HHP_PRODUCTS = [
       "cleaning"
     ],
     "seoTitle": "Water streaks on shower glass",
-    "seoContext": "A handheld shower squeegee can collect water from compatible glass after rinsing or cleaning."
+    "seoContext": "A handheld shower squeegee can collect water from compatible glass after rinsing or cleaning.",
+    "guideSlug": "oxo-stainless-steel-squeegee"
   },
   {
     "id": "td-oxo-jar-opener",
