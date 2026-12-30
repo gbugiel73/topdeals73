@@ -122,6 +122,24 @@ async function main() {
     }
   }
 
+  // TOPDON winter guide uses five photos and two featured scenarios.
+  for (const viewport of [{name:'desktop',width:1440,height:900,mobile:false},{name:'mobile',width:390,height:844,mobile:true}]) {
+    await send('Emulation.setDeviceMetricsOverride',{width:viewport.width,height:viewport.height,deviceScaleFactor:1,mobile:viewport.mobile});
+    await send('Page.navigate',{url:base});
+    for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && !!document.getElementById('product-td-topdon-tc004-mini')"))break;await delay(100);}
+    assert.equal(await evaluate("Array.from(document.getElementById('product-td-topdon-tc004-mini').querySelectorAll('a')).filter(a=>a.href.endsWith('/guides/topdon-tc004-mini/')).length"),3);
+    await send('Page.navigate',{url:base+'guides/topdon-tc004-mini/'});
+    for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && !!document.getElementById('product-title') && location.pathname.endsWith('/topdon-tc004-mini/')"))break;await delay(100);}
+    await evaluate("Promise.race([Promise.all(Array.from(document.images,i=>{i.loading='eager';return i.decode().catch(()=>null)})),new Promise(resolve=>setTimeout(resolve,15000))])");
+    const state=await evaluate("({ heading:document.querySelector('h1').innerText,photos:[...document.images].map(i=>({src:i.src,loaded:!!i.naturalWidth})),insets:document.querySelectorAll('.thermal-inset').length,links:[...document.querySelectorAll('main a[rel~=sponsored]')].map(a=>({href:a.href,font:getComputedStyle(a).fontSize})),first:!!document.querySelector('#everyday-use a[rel~=sponsored]'),last:!!document.querySelector('.vax-bottom a[rel~=sponsored]'),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,canonical:document.querySelector('link[rel=canonical]').href,video:document.querySelectorAll('video').length})");
+    assert.ok(state.heading.includes('Where Is Your Home Losing Heat?'));
+    assert.equal(state.photos.length,5);assert.ok(state.photos.every(p=>p.loaded));assert.ok(state.photos[0].src.endsWith('topdon-radiator.jpg')&&state.photos[1].src.endsWith('topdon-loft.jpg'));
+    assert.equal(state.insets,5);assert.equal(state.links.length,2);assert.ok(state.links.every(a=>a.href==='https://www.amazon.co.uk/dp/B0DJD2P3FF?tag=handyhomefb-21'&&a.font==='16px'));assert.ok(state.first&&state.last);
+    assert.equal(state.canonical,'https://gbugiel73.github.io/topdeals73/guides/topdon-tc004-mini/');assert.ok(state.scrollWidth<=state.width);assert.equal(state.video,0);
+    results.push({route:'guides/topdon-tc004-mini/',viewport:viewport.name,...state});
+    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(output,'topdon-'+viewport.name+'.png'),Buffer.from(shot.data,'base64'));
+  }
+
   // Validate optional analytics preferences locally without sending tracker requests.
   await send('Page.navigate',{url:base});
   for(let n=0;n<100;n++){if(await evaluate("document.readyState==='complete' && !!document.getElementById('td-analytics-notice')"))break;await delay(100);}

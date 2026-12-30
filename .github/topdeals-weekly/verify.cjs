@@ -49,6 +49,11 @@ async function verify() {
     const response=await fetch(new URL(file,base),{cache:'no-store'});assert.ok(response.ok&&response.headers.get('content-type')?.includes('image/jpeg'),file+' image unavailable');
     const size=(await response.arrayBuffer()).byteLength;assert.ok(size>20000&&size<500000,file+' size unexpected');
   }
+  const topdon=await get('guides/topdon-tc004-mini/');
+  assert.ok(products.some(p=>p.id==='td-topdon-tc004-mini'&&p.guideSlug==='topdon-tc004-mini'&&p.url==='https://www.amazon.co.uk/dp/B0DJD2P3FF?tag=handyhomefb-21'));
+  assert.ok(sitemap.includes('https://gbugiel73.github.io/topdeals73/guides/topdon-tc004-mini/'));
+  assert.ok(topdon.includes('Where Is Your Home Losing Heat?')&&(topdon.match(/tag=handyhomefb-21/g)||[]).length===2);
+  for (const scene of ['radiator','loft','window','door','wall']) {const res=await fetch(new URL('assets/photos/topdon-'+scene+'.jpg',base),{cache:'no-store'});assert.ok(res.ok&&res.headers.get('content-type')?.includes('image/jpeg'));}
   console.log(JSON.stringify({result:'live-verified',catalogueCount:products.length,selected:plan.selected.map(p=>p.id),affiliateClicksMade:false}));
 }
 (async()=>{

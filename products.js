@@ -563,5 +563,30 @@ window.HHP_PRODUCTS = [
     "assetMode": "text-only",
     "seoTitle": "Garlic stuck in the holes of a press",
     "seoContext": "A garlic press with a built-in cleaning grid helps lift pulp after pressing, before normal washing."
+  },
+  {
+    "id": "td-topdon-tc004-mini",
+    "scene": "topdon-radiator-card",
+    "name": "TOPDON TC004 Mini Thermal Imaging Camera",
+    "category": "tools",
+    "label": "Cold rooms and uneven radiators",
+    "description": "Compare surface warmth around radiators, loft hatches, doors and windows before deciding what to repair.",
+    "check": "Thermal patterns are clues, not diagnoses. Check native resolution (128 × 128), variant and current availability on Amazon.",
+    "alt": "AI illustration of an adult checking a radiator with a generic handheld thermal camera",
+    "url": "https://www.amazon.co.uk/dp/B0DJD2P3FF?tag=handyhomefb-21",
+    "tags": [
+      "tools",
+      "gadgets",
+      "draughts",
+      "heating",
+      "insulation",
+      "loft",
+      "radiator",
+      "thermal camera",
+      "heat loss"
+    ],
+    "seoTitle": "Where is your home losing heat?",
+    "seoContext": "A thermal imaging camera can reveal cooler surfaces and uneven radiator warmth. Learn how to check loft hatch insulation, draughts and cold wall corners.",
+    "guideSlug": "topdon-tc004-mini"
   }
 ];
