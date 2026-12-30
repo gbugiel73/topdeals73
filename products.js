@@ -138,7 +138,8 @@ window.HHP_PRODUCTS = [
       "small"
     ],
     "seoTitle": "Foil and cling film taking over a drawer",
-    "seoContext": "An under-shelf kitchen organiser can move suitable food-wrap boxes into an unused cupboard gap."
+    "seoContext": "An under-shelf kitchen organiser can move suitable food-wrap boxes into an unused cupboard gap.",
+    "guideSlug": "joseph-joseph-film-foil-bag-organiser"
   },
   {
     "id": "td-v5-turn",
@@ -158,7 +159,8 @@ window.HHP_PRODUCTS = [
       "spices"
     ],
     "seoTitle": "Hard-to-reach jars in deep kitchen cupboards",
-    "seoContext": "A rotating cupboard organiser brings small containers towards the front without repeatedly moving the front row."
+    "seoContext": "A rotating cupboard organiser brings small containers towards the front without repeatedly moving the front row.",
+    "guideSlug": "joseph-joseph-rotating-organiser"
   },
   {
     "id": "td-v5-tidy",
@@ -442,7 +444,8 @@ window.HHP_PRODUCTS = [
       "cleaning"
     ],
     "seoTitle": "Small kitchen spills: quick surface wipe-downs",
-    "seoContext": "A reusable microfibre cleaning pad is an alternative to a full-size cloth for everyday compatible surfaces."
+    "seoContext": "A reusable microfibre cleaning pad is an alternative to a full-size cloth for everyday compatible surfaces.",
+    "guideSlug": "spontex-scrub-wipe-cleaning-pad"
   },
   {
     "id": "td-joseph-joseph-under-sink-caddy",
@@ -478,7 +481,8 @@ window.HHP_PRODUCTS = [
       "cleaning"
     ],
     "seoTitle": "Crumbs on worktops: compact dry-spill clean-up",
-    "seoContext": "A small dustpan and brush can collect dry crumbs from a kitchen bench without bringing out a full-size broom."
+    "seoContext": "A small dustpan and brush can collect dry crumbs from a kitchen bench without bringing out a full-size broom.",
+    "guideSlug": "oxo-compact-dustpan-brush"
   },
   {
     "id": "td-joseph-joseph-cupboardstore-spice-rack",
@@ -527,7 +531,8 @@ window.HHP_PRODUCTS = [
     "scene": "oxo-detail-brushes",
     "alt": "AI illustration of two differently sized orange and black detail-cleaning brushes beside a sink",
     "seoTitle": "Dirt in grout lines and narrow corners",
-    "seoContext": "A detail cleaning brush set is useful to consider for suitable grout, edges and hard-to-reach gaps."
+    "seoContext": "A detail cleaning brush set is useful to consider for suitable grout, edges and hard-to-reach gaps.",
+    "guideSlug": "oxo-deep-clean-brush-set"
   },
   {
     "id": "td-oxo-pop-square-short-1l",
