@@ -10,7 +10,7 @@ Traffic, affiliate clicks, sales and commission: unavailable until reporting is 
 Best-performing products: unavailable without per-product metrics.
 
 ## Latest queue state
-- Daily delivery: BLOCKED_NO_ELIGIBLE_CANDIDATES
+- Daily delivery: NOT_SCHEDULED
 - Confirmed new products this run: 0
 - Remaining distinct preverified candidates (not guaranteed stock): 0
 - Low-supply warning: REPLENISH BEFORE NEXT RUN
