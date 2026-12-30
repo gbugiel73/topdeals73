@@ -598,5 +598,27 @@ window.HHP_PRODUCTS = [
     "seoTitle": "Where is your home losing heat?",
     "seoContext": "A thermal imaging camera can reveal cooler surfaces and uneven radiator warmth. Learn how to check loft hatch insulation, draughts and cold wall corners.",
     "guideSlug": "topdon-tc004-mini"
+  },
+  {
+    "id": "td-yicen-hinge-repair-plates",
+    "scene": "yicen-hinge-repair-card",
+    "name": "YICEN Cabinet Hinge Repair Plates – 4-piece kit",
+    "category": "tools",
+    "label": "Cupboard hinge repair",
+    "description": "A flat metal plate gives a compatible intact hinge new fixing points around locally damaged screw holes in sound furniture board. The selected listing describes four plates and 36 screws.",
+    "check": "Measure original hinge centres, setback and board thickness. Not suitable for weakened, split or swollen board; use suitable short fixings.",
+    "url": "https://www.amazon.co.uk/dp/B09MLF9Y6G?tag=handyhomefb-21",
+    "alt": "AI illustration of a torn-out cabinet hinge beside a stack of metal hinge-repair plates and short screws",
+    "tags": [
+      "tools",
+      "gadgets",
+      "kitchen",
+      "hinges",
+      "repair",
+      "cupboard"
+    ],
+    "seoTitle": "Fix a ripped-out cupboard hinge without replacing the door",
+    "seoContext": "A hinge repair plate can cover stripped screw holes in sound chipboard. Learn how to check compatibility, mount the plate and refit an intact concealed hinge.",
+    "guideSlug": "yicen-cupboard-hinge-repair-plates"
   }
 ];
