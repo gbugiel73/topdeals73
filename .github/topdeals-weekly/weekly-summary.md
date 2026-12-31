@@ -1,6 +1,6 @@
 # Top Deals weekly summary
 
-Rolling seven days ending 2026-12-30.
+Rolling seven days ending 2026-12-31.
 
 New products confirmed live: 2.
 - OXO Good Grips Vegetable Chopper with Easy-Pour Opening (td-oxo-easy-pour-591)
