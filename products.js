@@ -104,13 +104,13 @@ window.HHP_PRODUCTS = [
   },
   {
     "id": "td-v5-baskets",
-    "scene": "baskets",
+    "scene": "josmimic-cupboard-door-baskets-card",
     "name": "Josmimic Cupboard Door Storage Baskets",
     "category": "organising",
     "label": "Inside the door",
     "description": "Give lightweight sponges and dry cloths a home on the inside of a suitable cupboard door.",
     "check": "Check the finish, load limit and space behind the closed door. Adhesive can mark surfaces.",
-    "alt": "Two white baskets mounted inside a cupboard door",
+    "alt": "AI illustration: two white wire baskets with lightweight dry cloths and a sponge mounted inside a kitchen cupboard door",
     "topic": "sink",
     "url": "https://www.amazon.co.uk/dp/B0H111ZJ57?tag=handyhomefb-21",
     "tags": [
@@ -119,7 +119,8 @@ window.HHP_PRODUCTS = [
       "sink"
     ],
     "seoTitle": "Wasted space inside cupboard doors",
-    "seoContext": "Door-mounted storage baskets give small, lightweight cleaning accessories another place to live."
+    "seoContext": "Door-mounted storage baskets give small, lightweight cleaning accessories another place to live.",
+    "guideSlug": "josmimic-cupboard-door-baskets"
   },
   {
     "id": "td-v5-wrap",
