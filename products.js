@@ -548,10 +548,11 @@ window.HHP_PRODUCTS = [
     "check": "Check the capacity and shelf clearance against the current listing before ordering.",
     "url": "https://www.amazon.co.uk/dp/B077VLKNW6?tag=handyhomefb-21",
     "factoryPublishedOn": "2026-12-18",
-    "scene": "oxo-pop-1l",
-    "alt": "AI illustration of oats in a compact clear square pantry container with a white push-button lid",
+    "scene": "oxo-pop-small-square-short-1l-card",
+    "alt": "AI illustration of a clear square pantry container partly filled with dry rice on a shelf",
     "seoTitle": "Small pantry ingredients in untidy packets",
-    "seoContext": "A clear, compact food storage container helps identify dry pantry ingredients at a glance."
+    "seoContext": "A clear, compact food storage container helps identify dry pantry ingredients at a glance.",
+    "guideSlug": "oxo-pop-small-square-short-1l"
   },
   {
     "id": "td-oxo-easy-pour-591",
@@ -559,12 +560,15 @@ window.HHP_PRODUCTS = [
     "category": "kitchen",
     "label": "Dice and pour from one box",
     "description": "Preparing onions and similar vegetables for a midweek meal. Press the lid to dice a piece of veg, then tip the pieces into the pan through the side opening.",
-    "check": "Firm veg may take a hard push. Cut large pieces down first and clear the grid after use.",
+    "check": "Cut larger pieces down first; do not force the lid. Follow the care instructions and keep fingers away from the grid.",
     "url": "https://www.amazon.co.uk/dp/B01BKWJ86I?tag=handyhomefb-21",
     "factoryPublishedOn": "2026-12-27",
     "assetMode": "text-only",
     "seoTitle": "Vegetables taking too long to chop by hand",
-    "seoContext": "A manual vegetable chopper with a collection box is useful for suitable onions and firm vegetables prepared in smaller pieces."
+    "seoContext": "A manual vegetable chopper with a collection box is useful for suitable onions and firm vegetables prepared in smaller pieces.",
+    "guideSlug": "oxo-easy-pour-chopper",
+    "scene": "oxo-easy-pour-chopper-card",
+    "alt": "AI illustration: Peeled red onion on the open chopping grid of a white manual chopper."
   },
   {
     "id": "td-oxo-garlic-built-in",
@@ -577,7 +581,10 @@ window.HHP_PRODUCTS = [
     "factoryPublishedOn": "2026-12-27",
     "assetMode": "text-only",
     "seoTitle": "Garlic stuck in the holes of a press",
-    "seoContext": "A garlic press with a built-in cleaning grid helps lift pulp after pressing, before normal washing."
+    "seoContext": "A garlic press with a built-in cleaning grid helps lift pulp after pressing, before normal washing.",
+    "guideSlug": "oxo-garlic-press-built-in-cleaner",
+    "scene": "oxo-garlic-press-built-in-cleaner-card",
+    "alt": "AI illustration: An illustrative black-handled hinged metal garlic press rests on a chopping board beside fresh garlic cloves."
   },
   {
     "id": "td-topdon-tc004-mini",
