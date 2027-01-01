@@ -633,5 +633,29 @@ window.HHP_PRODUCTS = [
     "seoTitle": "Fix a ripped-out cupboard hinge without replacing the door",
     "seoContext": "A hinge repair plate can cover stripped screw holes in sound chipboard. Learn how to check compatibility, mount the plate and refit an intact concealed hinge.",
     "guideSlug": "yicen-cupboard-hinge-repair-plates"
+  },
+  {
+    "id": "td-depstech-ds300-dual-lens",
+    "scene": "depstech-ds300-card",
+    "name": "DEPSTECH DS300 Dual-Lens Inspection Camera (5 m, black)",
+    "category": "tools",
+    "label": "See into narrow gaps",
+    "description": "Find dropped small objects and inspect accessible gaps behind furniture before deciding whether anything needs moving. Its own screen shows forward and sideways views.",
+    "check": "Check clearance for the 7.9 mm probe. Fixed head, 5 m semi-rigid cable; microSD card not included. Keep the monitor dry and avoid wiring, hot or moving equipment.",
+    "alt": "AI illustration: a dual-lens inspection camera showing two simulated views of a fallen screw beneath a cupboard.",
+    "url": "https://www.amazon.co.uk/dp/B0928Q3T42?tag=handyhomefb-21",
+    "tags": [
+      "tools",
+      "gadgets",
+      "inspection camera",
+      "borescope",
+      "endoscope",
+      "cupboard",
+      "repair",
+      "furniture"
+    ],
+    "seoTitle": "See what’s hiding behind the cupboard",
+    "seoContext": "Look into safe, existing gaps with a dual-lens inspection camera, rather than dismantling furniture blindly.",
+    "guideSlug": "depstech-ds300-dual-lens"
   }
 ];
