@@ -1,6 +1,26 @@
 /* Top Deals catalogue. */
 window.HHP_PRODUCTS = [
   {
+    "id": "td-songmics-vacuum-storage-bags",
+    "scene": "songmics-vacuum-bags-card",
+    "name": "SONGMICS 15-Pack Vacuum Storage Bags with Electric Pump",
+    "category": "organising",
+    "label": "Bedding and clothes",
+    "description": "Compress suitable spare duvets and seasonal clothes in clear reusable bags using the included rechargeable pump.",
+    "check": "Choose the 15-pack with 4 jumbo bags; measure folded textiles and check whether their care label permits compression.",
+    "alt": "AI illustration: clear vacuum storage bags, folded bedding and a white cordless teal-accented pump",
+    "topic": "small",
+    "url": "https://www.amazon.co.uk/dp/B0GC556ND9?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "small",
+      "gadgets"
+    ],
+    "seoTitle": "Running out of wardrobe space?",
+    "seoContext": "Four sizes of vacuum compression bags can help make bulky suitable textiles easier to store, without a full-size vacuum cleaner.",
+    "guideSlug": "songmics-vacuum-storage-bags"
+  },
+  {
     "id": "td-v5-roll",
     "scene": "roll",
     "name": "Tomorotec Roll-Up Dish Drying Rack",
