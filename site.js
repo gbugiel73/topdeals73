@@ -11,7 +11,7 @@
   ]);
   const paused = catalogue.filter(p => pausedAsins.has(p.id) && p.url.includes('/dp/'+pausedAsins.get(p.id)+'?'));
   const products = catalogue.filter(p => !paused.includes(p));
-  const firstPicks = ["td-songmics-vacuum-storage-bags","td-depstech-ds300-dual-lens","td-topdon-tc004-mini","td-yicen-hinge-repair-plates","karcher-wv1"];
+  const firstPicks = ["td-leebein-ans8050-spin-scrubber","td-songmics-vacuum-storage-bags","td-depstech-ds300-dual-lens","td-topdon-tc004-mini","td-yicen-hinge-repair-plates","karcher-wv1"];
   const ordered = [
     ...firstPicks.map(id => products.find(p => p.id === id)).filter(Boolean),
     ...products.filter(p => !firstPicks.includes(p.id))

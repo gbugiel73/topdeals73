@@ -1,6 +1,27 @@
 /* Top Deals catalogue. */
 window.HHP_PRODUCTS = [
   {
+    "id": "td-leebein-ans8050-spin-scrubber",
+    "scene": "leebein-ans8050-card",
+    "name": "Leebein ANS-8050 Electric Spin Scrubber (All Black)",
+    "category": "cleaning",
+    "label": "Bathroom cleaning",
+    "description": "A cordless rotating scrubber with a detachable telescopic handle helps reach suitable shower tiles, grout lines and bath surfaces without repeatedly kneeling.",
+    "check": "Choose a brush head compatible with the surface and check the exact bundle. Actual running time varies; keep the charging port dry.",
+    "alt": "AI illustration of a black short electric spin scrubber at a bathroom basin with mild soap residue",
+    "topic": "cleaning",
+    "url": "https://www.amazon.co.uk/dp/B0GF1V16L4?tag=handyhomefb-21",
+    "tags": [
+      "cleaning",
+      "bathroom",
+      "gadgets",
+      "grout"
+    ],
+    "seoTitle": "Tired of scrubbing the bathroom by hand?",
+    "seoContext": "An adjustable-length powered brush with interchangeable heads helps reach suitable surfaces around the bath, shower and sink.",
+    "guideSlug": "leebein-electric-spin-scrubber"
+  },
+  {
     "id": "td-songmics-vacuum-storage-bags",
     "scene": "songmics-vacuum-bags-card",
     "name": "SONGMICS 15-Pack Vacuum Storage Bags with Electric Pump",
