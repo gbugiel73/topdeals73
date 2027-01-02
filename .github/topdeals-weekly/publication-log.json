@@ -4462,5 +4462,194 @@
       "commission": null
     },
     "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
+  },
+  {
+    "runId": "53284575585",
+    "runAttempt": 1,
+    "runUrl": "https://github.com/gbugiel73/topdeals73/actions/runs/53284575585",
+    "date": "2027-01-02",
+    "mode": "scheduled",
+    "selected": [],
+    "considered": [
+      {
+        "id": "td-oxo-easy-pour-591",
+        "score": {
+          "parts": {
+            "problem": 23,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 14,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 90
+        },
+        "reason": "duplicate",
+        "linkCheck": {
+          "reachable": false,
+          "skipped": "already-in-catalogue"
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      },
+      {
+        "id": "td-oxo-garlic-built-in",
+        "score": {
+          "parts": {
+            "problem": 21,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 14,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 88
+        },
+        "reason": "duplicate",
+        "linkCheck": {
+          "reachable": false,
+          "skipped": "already-in-catalogue"
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      },
+      {
+        "id": "td-oxo-julienne-719812003665",
+        "score": {
+          "parts": {
+            "problem": 21,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 14,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 88
+        },
+        "reason": "website-approval-or-manual-proof-unverified",
+        "linkCheck": {
+          "reachable": true,
+          "invalid": false,
+          "status": 200
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      },
+      {
+        "id": "td-oxo-avocado-white",
+        "score": {
+          "parts": {
+            "problem": 19,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 14,
+            "price": 10,
+            "commission": 10
+          },
+          "total": 86
+        },
+        "reason": "website-approval-or-manual-proof-unverified",
+        "linkCheck": {
+          "reachable": true,
+          "invalid": false,
+          "status": 200
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      },
+      {
+        "id": "td-philips-gc026-00",
+        "score": {
+          "parts": {
+            "problem": 24,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 14,
+            "price": 10,
+            "commission": 5
+          },
+          "total": 86
+        },
+        "reason": "website-approval-or-manual-proof-unverified",
+        "linkCheck": {
+          "reachable": true,
+          "invalid": false,
+          "status": 200
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      },
+      {
+        "id": "td-vileda-turbo-deep",
+        "score": {
+          "parts": {
+            "problem": 25,
+            "demand": 25,
+            "reviews": 8,
+            "promotion": 15,
+            "price": 7,
+            "commission": 0
+          },
+          "total": 80
+        },
+        "reason": "website-approval-or-manual-proof-unverified",
+        "linkCheck": {
+          "reachable": true,
+          "invalid": false,
+          "status": 200
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-25"
+      },
+      {
+        "id": "td-oxo-deep-clean-brush-set",
+        "score": null,
+        "reason": "duplicate",
+        "linkCheck": {
+          "reachable": false,
+          "skipped": "already-in-catalogue"
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-15"
+      },
+      {
+        "id": "td-oxo-pop-square-short-1l",
+        "score": null,
+        "reason": "duplicate",
+        "linkCheck": {
+          "reachable": false,
+          "skipped": "already-in-catalogue"
+        },
+        "verificationBasis": null,
+        "evidenceObservedAt": "2026-12-15"
+      }
+    ],
+    "publishedProducts": [],
+    "catalogueCount": 38,
+    "queueStatus": {
+      "requestedToday": 2,
+      "alreadyToday": 0,
+      "addedToday": 0,
+      "preverifiedRemaining": 0,
+      "remainingCandidates": [],
+      "lowPool": true,
+      "missedDated": [],
+      "status": "BLOCKED_NO_ELIGIBLE_CANDIDATES"
+    },
+    "stepOutcomes": {
+      "select": "success",
+      "build": "success",
+      "deployment": "success",
+      "live": "success"
+    },
+    "errors": [],
+    "deliveryStatus": "BLOCKED_NO_ELIGIBLE_CANDIDATES",
+    "metrics": {
+      "traffic": null,
+      "affiliateClicks": null,
+      "sales": null,
+      "commission": null
+    },
+    "metricsNote": "No analytics or Amazon reporting credentials connected. Null means unavailable."
   }
 ]
