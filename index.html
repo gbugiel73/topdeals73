@@ -24,6 +24,28 @@
 .wow-visual{width:100%;margin:0 0 20px;position:relative;overflow:hidden;background:var(--sage)}.wow-visual img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}.wow-visual figcaption{padding:5px 8px;color:#364739;background:#f4f2ed;font-size:10px;line-height:1.35;text-transform:uppercase;letter-spacing:.04em;font-weight:700}.quick-picks{display:none}.hero-actions{flex-wrap:wrap}
 @media(max-width:850px){
 .quick-picks{display:block;background:var(--paper);padding:18px 16px 20px;border-bottom:1px solid var(--line)}.quick-heading p{font-size:10px;letter-spacing:.12em;color:#87693e;font-weight:700;margin:0}.quick-heading h2{font:500 24px/1.12 var(--serif);color:var(--forest);margin:5px 0 12px}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quick-link{display:block;border:1px solid var(--line);background:var(--cream);min-width:0}.quick-link img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.quick-link>span{display:block;padding:5px 4px;font-size:12px;line-height:1.35;text-align:center;font-weight:700}.quick-note{margin:8px 0 10px;font-size:10px;color:var(--muted);line-height:1.35}.quick-all{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--forest);color:#fff;padding:10px 12px;font-size:13px;font-weight:700;min-height:44px}.wow-section{padding-block:30px;width:min(1180px,calc(100% - 32px))}.wow-heading{margin-bottom:12px}.wow-heading h2{font-size:32px}.wow-heading>p:last-child{font-size:14px}.wow-disclosure{font-size:11px;line-height:1.45}.wow-card{padding:16px}.wow-visual{margin-bottom:12px}.wow-card h3{font-size:25px;margin-bottom:12px}.wow-card .wow-kicker{margin-bottom:5px}.wow-card .wow-check{padding-top:8px}.wow-rule{margin-bottom:10px}.hero-actions{gap:12px}.hero-actions .guide-link{font-size:13px}}
+
+/* Static buying guide directory — no JavaScript dependency. */
+.td-guide-directory{margin-top:clamp(28px,4vw,52px);padding-block:0}
+.td-guide-directory details{background:var(--paper);border:1px solid var(--line);border-radius:2px}
+.td-guide-directory summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px clamp(18px,3vw,32px);min-height:78px;cursor:pointer;list-style:none;color:var(--forest)}
+.td-guide-directory summary::-webkit-details-marker{display:none}
+.td-guide-directory summary::after{content:"+";display:grid;place-items:center;flex:0 0 36px;height:36px;border:1px solid var(--line);border-radius:50%;font:500 24px/1 var(--sans)}
+.td-guide-directory details[open] summary::after{content:"−"}
+.td-guide-directory summary:hover::after{border-color:var(--forest)}
+.td-guide-directory summary:focus-visible,.td-guide-directory a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.td-directory-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.td-directory-title strong{font:500 clamp(24px,3vw,32px)/1.2 var(--serif);letter-spacing:-.025em}
+.td-directory-title>span{font-size:13px;color:var(--muted)}
+.td-directory-grid{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;padding:26px clamp(18px,3vw,32px) 30px}
+.td-directory-group{min-width:0}
+.td-directory-group h3{font:700 14px/1.4 var(--sans);color:var(--forest);margin:0 0 6px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.td-directory-group ul{list-style:none;padding:0;margin:0}
+.td-directory-group a{display:block;padding:7px 0;line-height:1.4;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a2afa5;overflow-wrap:anywhere}
+.td-directory-group a:hover{color:#8b643e;text-decoration-color:currentColor}
+@media(max-width:880px){.td-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.td-guide-directory summary{padding:14px 16px}.td-directory-grid{grid-template-columns:1fr;gap:24px;padding:18px 16px}.td-directory-group a{min-height:44px;display:flex;align-items:center}}
+
 </style></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -120,7 +142,89 @@
 <aside class="affiliate-note" aria-label="Affiliate disclosure"><strong>Ad · Amazon affiliate links.</strong> As an Amazon Associate I earn from qualifying purchases. We may receive a commission at no extra cost to you.</aside><div class="filters" role="group" aria-label="Filter home finds"><button class="filter-chip" type="button" data-filter="all" aria-pressed="true" id="finds-filter-all">All finds</button><button class="filter-chip" type="button" data-filter="kitchen" aria-pressed="false" id="finds-filter-kitchen">Kitchen</button><button class="filter-chip" type="button" data-filter="small" aria-pressed="false" id="finds-filter-small">Small spaces</button><button class="filter-chip" type="button" data-filter="organising" aria-pressed="false" id="finds-filter-organising">Organisation</button><button class="filter-chip" type="button" data-filter="sink" aria-pressed="false" id="finds-filter-sink">Under the sink</button><button class="filter-chip" type="button" data-filter="spices" aria-pressed="false" id="finds-filter-spices">Spices</button><button class="filter-chip" type="button" data-filter="gadgets" aria-pressed="false" id="finds-filter-gadgets">Gadgets</button><button class="filter-chip" type="button" data-filter="cleaning" aria-pressed="false" id="finds-filter-cleaning">Cleaning</button><button class="filter-chip" type="button" data-filter="tools" aria-pressed="false" id="finds-filter-tools">Tools &amp; DIY</button><button class="filter-chip" type="button" data-filter="walls" aria-pressed="false" id="finds-filter-walls">Walls &amp; hanging</button><button class="filter-chip" type="button" data-filter="draughts" aria-pressed="false" id="finds-filter-draughts">Draughts</button></div><div class="results"><span role="status" id="count"></span><button id="clear" type="button" hidden>Clear filters</button></div>
 <p id="pick-notice" role="status" hidden></p>
 <p class="retailer-note"><a class="text-link" href="guides/snowpea-basic-shoe-dryer/" style="white-space:normal;overflow-wrap:anywhere;display:inline-block;max-width:100%">New guide: help damp shoes dry →</a></p><p class="retailer-note"><a class="text-link" href="guides/leebein-electric-spin-scrubber/" style="white-space:normal;overflow-wrap:anywhere;display:inline-block;max-width:100%">New guide: easier bathroom scrubbing →</a></p><p class="retailer-note"><a class="text-link" href="guides/songmics-vacuum-storage-bags/" style="white-space:normal;overflow-wrap:anywhere;display:inline-block;max-width:100%">New guide: reclaim wardrobe space →</a></p><p class="retailer-note"><a class="text-link" href="guides/depstech-ds300-dual-lens/" style="white-space:normal;overflow-wrap:anywhere;display:inline-block;max-width:100%">New guide: see into hidden gaps →</a></p><div class="product-grid" id="featured-products"></div><noscript>Turn on JavaScript to browse the product cards. All four guides are available without it.</noscript>
-<p class="retailer-note">Check the exact variant, dimensions, availability and terms on Amazon UK before you order.</p><p class="notice-ai">AI illustrations show ways to use the space. They are not photographs of these models or evidence of product testing.</p><a class="text-link" href="#picks">Back to filters ↑</a></div></section><section class="closing section-wrap"><div><p class="eyebrow light">A LITTLE MORE CALM, EVERY DAY</p><h2>Make your home<br><em>work beautifully.</em></h2></div><a class="button button-outline" href="#guides">Get inspired <span aria-hidden="true">→</span></a></section>
+<p class="retailer-note">Check the exact variant, dimensions, availability and terms on Amazon UK before you order.</p><p class="notice-ai">AI illustrations show ways to use the space. They are not photographs of these models or evidence of product testing.</p><a class="text-link" href="#picks">Back to filters ↑</a></div></section>
+    <!-- Static directory of published product guides: keep in sync with sitemap.xml. -->
+    <section class="section-wrap td-guide-directory" aria-label="All buying guides">
+      <details>
+        <summary id="td-guides-summary">
+          <span class="td-directory-title"><strong>All buying guides</strong><span>46 product guides · Browse by category</span></span>
+        </summary>
+        <div class="td-directory-grid">
+          <div class="td-directory-group">
+            <h3>Kitchen &amp; food prep</h3>
+            <ul>
+              <li><a href="guides/ninja-dual-zone-76l/">Ninja Dual Zone 7.6L air fryer</a></li>
+              <li><a href="guides/nutribullet-900/">Nutribullet 900 blender</a></li>
+              <li><a href="guides/bonsenkitchen-sealer/">Bonsenkitchen vacuum sealer</a></li>
+              <li><a href="guides/tefal-ingenio-serenity/">Tefal Ingenio cookware</a></li>
+              <li><a href="guides/tomorotec-roll-up-dish-drying-rack/">Tomorotec roll-up drying rack</a></li>
+              <li><a href="guides/oxo-pop-small-square-short-1l/">OXO POP 1L container</a></li>
+              <li><a href="guides/oxo-easy-pour-chopper/">OXO Easy-Pour vegetable chopper</a></li>
+              <li><a href="guides/oxo-garlic-press-built-in-cleaner/">OXO garlic press with cleaner</a></li>
+            </ul>
+          </div>
+          <div class="td-directory-group">
+            <h3>Storage &amp; organisation</h3>
+            <ul>
+              <li><a href="guides/songmics-vacuum-storage-bags/">SONGMICS vacuum storage bags</a></li>
+              <li><a href="guides/songmics-glora-under-sink-organiser/">SONGMICS under-sink organiser</a></li>
+              <li><a href="guides/copco-three-tier-spice-rack/">Copco three-tier spice rack</a></li>
+              <li><a href="guides/joseph-joseph-drawerstore-cookware/">Joseph Joseph cookware organiser</a></li>
+              <li><a href="guides/lifewit-spice-drawer-organiser/">Lifewit spice drawer organiser</a></li>
+              <li><a href="guides/joseph-joseph-film-foil-bag-organiser/">Joseph Joseph foil &amp; bag organiser</a></li>
+              <li><a href="guides/joseph-joseph-rotating-organiser/">Joseph Joseph rotating organiser</a></li>
+              <li><a href="guides/joseph-joseph-sinkstore-tiered-sink-tidy/">Joseph Joseph tiered sink tidy</a></li>
+              <li><a href="guides/joseph-joseph-food-packet-organiser/">Joseph Joseph food packet organiser</a></li>
+              <li><a href="guides/joseph-joseph-duo-lid-holders/">Joseph Joseph pan lid holders</a></li>
+              <li><a href="guides/joseph-joseph-under-sink-caddy/">Joseph Joseph under-sink caddy</a></li>
+              <li><a href="guides/joseph-joseph-under-shelf-spice-rack/">Joseph Joseph under-shelf spice rack</a></li>
+              <li><a href="guides/josmimic-cupboard-door-baskets/">Josmimic cupboard-door baskets</a></li>
+            </ul>
+          </div>
+          <div class="td-directory-group">
+            <h3>Cleaning &amp; home care</h3>
+            <ul>
+              <li><a href="guides/vax-spotwash-duo/">Vax SpotWash Duo spot cleaner</a></li>
+              <li><a href="guides/oneisall-pg08/">oneisall PG08 pet grooming vacuum</a></li>
+              <li><a href="guides/karcher-k2-classic/">Kärcher K2 Classic pressure washer</a></li>
+              <li><a href="guides/shark-lift-away/">Shark Lift-Away vacuum</a></li>
+              <li><a href="guides/vax-rapid-power-revive/">Vax Rapid Power Revive carpet cleaner</a></li>
+              <li><a href="guides/karcher-wv1/">Kärcher WV 1 window vacuum</a></li>
+              <li><a href="guides/vileda-petpro-electrostatic-brush/">Vileda PetPro handheld brush</a></li>
+              <li><a href="guides/scrub-daddy-dish-wand/">Scrub Daddy dish wand</a></li>
+              <li><a href="guides/oxo-stainless-steel-squeegee/">OXO stainless steel squeegee</a></li>
+              <li><a href="guides/spontex-scrub-wipe-cleaning-pad/">Spontex Scrub &amp; Wipe pad</a></li>
+              <li><a href="guides/oxo-compact-dustpan-brush/">OXO compact dustpan &amp; brush</a></li>
+              <li><a href="guides/oxo-deep-clean-brush-set/">OXO Deep Clean brush set</a></li>
+              <li><a href="guides/leebein-electric-spin-scrubber/">Leebein electric spin scrubber</a></li>
+            </ul>
+          </div>
+          <div class="td-directory-group">
+            <h3>DIY &amp; home comfort</h3>
+            <ul>
+              <li><a href="guides/pro-breeze-12l-dehumidifier/">Pro Breeze 12L dehumidifier</a></li>
+              <li><a href="guides/topdon-tc004-mini/">TOPDON TC004 Mini thermal camera</a></li>
+              <li><a href="guides/tesamoll-e-profile/">tesamoll E-Profile draught seal</a></li>
+              <li><a href="guides/command-medium-picture-hanging-strips/">Command picture hanging strips</a></li>
+              <li><a href="guides/yicen-cupboard-hinge-repair-plates/">YICEN cupboard hinge repair plates</a></li>
+              <li><a href="guides/depstech-ds300-dual-lens/">DEPSTECH DS300 inspection camera</a></li>
+            </ul>
+          </div>
+          <div class="td-directory-group">
+            <h3>Everyday essentials</h3>
+            <ul>
+              <li><a href="guides/lamicall-tyre-inflator/">Lamicall tyre inflator</a></li>
+              <li><a href="guides/tefal-aerosteam/">Tefal AeroSteam garment steamer</a></li>
+              <li><a href="guides/snowpea-basic-shoe-dryer/">Snowpea Basic shoe dryer</a></li>
+              <li><a href="guides/jbl-charge-6/">JBL Charge 6 speaker</a></li>
+              <li><a href="guides/kindle-colorsoft/">Kindle Colorsoft</a></li>
+              <li><a href="guides/apple-airpods-5/">Apple AirPods 5</a></li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+<section class="closing section-wrap"><div><p class="eyebrow light">A LITTLE MORE CALM, EVERY DAY</p><h2>Make your home<br><em>work beautifully.</em></h2></div><a class="button button-outline" href="#guides">Get inspired <span aria-hidden="true">→</span></a></section>
   </main>
   <footer class="site-footer"><a class="footer-brand" href="index.html">Top Deals</a><p>Practical ideas for UK homes.</p><div><a href="index.html#guides">Kitchen guides</a><a href="index.html#picks">Home finds</a><a href="privacy.html">Privacy &amp; cookies</a></div><small>AI illustrations show possible layouts. They do not show the actual products or demonstrate hands-on testing.</small><small>© 2026 TopDeals73</small></footer>
 <script src="products.js?v=20270102-snowpea" defer></script><script src="site.js?v=20270102-snowpea" defer></script><script src="analytics.js?v=1-20261229" defer></script></body></html>
