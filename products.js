@@ -1,6 +1,26 @@
 /* Top Deals catalogue. */
 window.HHP_PRODUCTS = [
   {
+    "id": "td-snowpea-basic-shoe-dryer",
+    "scene": "snowpea-basic-shoe-dryer-card",
+    "name": "Snowpea Basic Electric Shoe Dryer (Regular White)",
+    "category": "organising",
+    "label": "Footwear care",
+    "description": "A pair of compact heated inserts with selectable 3, 6 or 9-hour timer helps dry suitable damp trainers and sports boots.",
+    "check": "Basic has no fan and a fixed 17 cm insert. Check footwear care instructions and fit; never use in soaking-wet shoes or standing water.",
+    "alt": "AI illustration of two white perforated shoe dryer inserts beside adult trainers on a dry bench",
+    "topic": "small",
+    "url": "https://www.amazon.co.uk/dp/B08MFDHJ1J?tag=handyhomefb-21",
+    "tags": [
+      "organising",
+      "small",
+      "gadgets"
+    ],
+    "seoTitle": "Damp trainers and football boots after rainy days?",
+    "seoContext": "Low-power heated inserts can help dry compatible damp footwear gradually in a ventilated indoor space. Drying time varies.",
+    "guideSlug": "snowpea-basic-shoe-dryer"
+  },
+  {
     "id": "td-leebein-ans8050-spin-scrubber",
     "scene": "leebein-ans8050-card",
     "name": "Leebein ANS-8050 Electric Spin Scrubber (All Black)",
